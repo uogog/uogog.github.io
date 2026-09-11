@@ -13,147 +13,32 @@
 
 
 <meta name="author" content="UOGOG">
-<meta name="description" content="默认参数只能从右到左一个一个指定
-对于派生类，可以用一个基类的引用来引用这个实现多态
-函数重载，要看能不能区别函数，但是const，volatile，&amp;这3个不影响区别
-函数模板，template只作用于下一个函数，使用时确定会用实例化和具体化
-在用函数模板和函数重载时，几乎一定会出现一个函数调用能用几个定义好的函数，
-这个要看最佳匹配，优先常规函数，再是提升转换，规则转换，最后用户定义的转换
-在模板的使用中，有decltype这个关键字，用于自动推断类型
-decltypr(A) x; // x是A的类型
-decltypr(func()) x; // x是返回值的类类型
-decltypr((A)) x; // x是A的引用类型
-decltypr(10&#43;1.0) x; // x是表达试的类型
-还需要后置返回值
-template&lt;class T1,class T2&gt;
-auto func(T1 x,T2 y) -&gt; decltype(x&#43;y){
-}
-
-  名称
-  
-    
-    链接到标题
-  
-
-cin &gt;&gt; , cin.get() , cin.getline() , getline() — C&#43;&#43; 标准输入函数
-
-  概述
-  
-    
-    链接到标题
-  
-
-
-	
-			
-					函数
-					返回值
-					读到的内容
-					是否读走 \n
-					是否储存 \n
-			
-	
-	
-			
-					cin &gt;&gt; var
-					istream&amp;
-					跳过前导空白，读到空白前
-					否
-					—
-			
-			
-					cin.get()
-					int
-					一个字符（含 \n）
-					—
-					—
-			
-			
-					cin.get(ch)
-					istream&amp;
-					一个字符（含 \n）
-					—
-					—
-			
-			
-					cin.get(buf, len)
-					istream&amp;
-					一行，最多 len-1 个字符
-					否
-					否
-			
-			
-					cin.get(buf, len, delim)
-					istream&amp;
-					读到 delim 前，最多 len-1 个字符
-					否
-					否
-			
-			
-					cin.getline(buf, len)
-					istream&amp;
-					一行，最多 len-1 个字符
-					是
-					否
-			
-			
-					cin.getline(buf, len, delim)
-					istream&amp;
-					读到 delim 前，最多 len-1 个字符
-					是
-					否
-			
-			
-					getline(cin, str)
-					istream&amp;
-					一行
-					是
-					否
-			
-			
-					getline(cin, str, delim)
-					istream&amp;
-					读到 delim 前
-					是
-					否
-			
-	
-
-
-
-  istream 如何转换为 bool
-  
-    
-    链接到标题
-  
-
-istream 可在 if / while 中直接作为条件判断，通过 explicit operator bool()（C&#43;&#43;11 起）。">
+<meta name="description" content="C&#43;&#43; 语法与标准输入函数记录">
 <meta name="keywords" content="blog,developer,personal">
 
 
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="C&#43;&#43;">
-	<meta name="twitter:description" content="默认参数只能从右到左一个一个指定 对于派生类，可以用一个基类的引用来引用这个实现多态 函数重载，要看能不能区别函数，但是const，volatile，&amp;这3个不影响区别 函数模板，template只作用于下一个函数，使用时确定会用实例化和具体化 在用函数模板和函数重载时，几乎一定会出现一个函数调用能用几个定义好的函数， 这个要看最佳匹配，优先常规函数，再是提升转换，规则转换，最后用户定义的转换 在模板的使用中，有decltype这个关键字，用于自动推断类型 decltypr(A) x; // x是A的类型 decltypr(func()) x; // x是返回值的类类型 decltypr((A)) x; // x是A的引用类型 decltypr(10&#43;1.0) x; // x是表达试的类型 还需要后置返回值 template&lt;class T1,class T2&gt; auto func(T1 x,T2 y) -&gt; decltype(x&#43;y){ }
-名称 链接到标题 cin &gt;&gt; , cin.get() , cin.getline() , getline() — C&#43;&#43; 标准输入函数
-概述 链接到标题 函数 返回值 读到的内容 是否读走 \n 是否储存 \n cin &gt;&gt; var istream&amp; 跳过前导空白，读到空白前 否 — cin.get() int 一个字符（含 \n） — — cin.get(ch) istream&amp; 一个字符（含 \n） — — cin.get(buf, len) istream&amp; 一行，最多 len-1 个字符 否 否 cin.get(buf, len, delim) istream&amp; 读到 delim 前，最多 len-1 个字符 否 否 cin.getline(buf, len) istream&amp; 一行，最多 len-1 个字符 是 否 cin.getline(buf, len, delim) istream&amp; 读到 delim 前，最多 len-1 个字符 是 否 getline(cin, str) istream&amp; 一行 是 否 getline(cin, str, delim) istream&amp; 读到 delim 前 是 否 istream 如何转换为 bool 链接到标题 istream 可在 if / while 中直接作为条件判断，通过 explicit operator bool()（C&#43;&#43;11 起）。">
+	<meta name="twitter:description" content="C&#43;&#43; 语法与标准输入函数记录">
 
-<meta property="og:url" content="https://uogog.github.io/posts/c&#43;&#43;/">
+<meta property="og:url" content="https://uogog.github.io/posts/cpp/">
 	<meta property="og:site_name" content="UOG的BLOG">
 	<meta property="og:title" content="C&#43;&#43;">
-	<meta property="og:description" content="默认参数只能从右到左一个一个指定 对于派生类，可以用一个基类的引用来引用这个实现多态 函数重载，要看能不能区别函数，但是const，volatile，&amp;这3个不影响区别 函数模板，template只作用于下一个函数，使用时确定会用实例化和具体化 在用函数模板和函数重载时，几乎一定会出现一个函数调用能用几个定义好的函数， 这个要看最佳匹配，优先常规函数，再是提升转换，规则转换，最后用户定义的转换 在模板的使用中，有decltype这个关键字，用于自动推断类型 decltypr(A) x; // x是A的类型 decltypr(func()) x; // x是返回值的类类型 decltypr((A)) x; // x是A的引用类型 decltypr(10&#43;1.0) x; // x是表达试的类型 还需要后置返回值 template&lt;class T1,class T2&gt; auto func(T1 x,T2 y) -&gt; decltype(x&#43;y){ }
-名称 链接到标题 cin &gt;&gt; , cin.get() , cin.getline() , getline() — C&#43;&#43; 标准输入函数
-概述 链接到标题 函数 返回值 读到的内容 是否读走 \n 是否储存 \n cin &gt;&gt; var istream&amp; 跳过前导空白，读到空白前 否 — cin.get() int 一个字符（含 \n） — — cin.get(ch) istream&amp; 一个字符（含 \n） — — cin.get(buf, len) istream&amp; 一行，最多 len-1 个字符 否 否 cin.get(buf, len, delim) istream&amp; 读到 delim 前，最多 len-1 个字符 否 否 cin.getline(buf, len) istream&amp; 一行，最多 len-1 个字符 是 否 cin.getline(buf, len, delim) istream&amp; 读到 delim 前，最多 len-1 个字符 是 否 getline(cin, str) istream&amp; 一行 是 否 getline(cin, str, delim) istream&amp; 读到 delim 前 是 否 istream 如何转换为 bool 链接到标题 istream 可在 if / while 中直接作为条件判断，通过 explicit operator bool()（C&#43;&#43;11 起）。">
+	<meta property="og:description" content="C&#43;&#43; 语法与标准输入函数记录">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-07-27T15:25:39+08:00">
 		<meta property="article:modified_time" content="2026-07-27T15:25:39+08:00">
+		<meta property="article:tag" content="C&#43;&#43;">
+		<meta property="article:tag" content="编程">
+		<meta property="article:tag" content="输入输出">
 
 
 
 
-<link rel="canonical" href="https://uogog.github.io/posts/c&#43;&#43;/">
+<link rel="canonical" href="https://uogog.github.io/posts/cpp/">
 
 
 <link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -257,7 +142,7 @@ istream 可在 if / while 中直接作为条件判断，通过 explicit operator
       <header>
         <div class="post-title">
           <h1 class="title">
-            <a class="title-link" href="https://uogog.github.io/posts/c&#43;&#43;/">
+            <a class="title-link" href="https://uogog.github.io/posts/cpp/">
               C&#43;&#43;
             </a>
           </h1>
@@ -275,9 +160,28 @@ istream 可在 if / while 中直接作为条件判断，通过 explicit operator
               阅读时间：5 分钟
             </span>
           </div>
-          
-          
-          
+          <div class="authors">
+  <i class="fa-solid fa-user" aria-hidden="true"></i>
+    <a href="/authors/uogog/">Uogog</a></div>
+
+          <div class="categories">
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+    <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a></div>
+
+          <div class="tags">
+  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+    <span class="tag">
+      <a href="/tags/c&#43;&#43;/">C&#43;&#43;</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/%E7%BC%96%E7%A8%8B/">编程</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA/">输入输出</a>
+    </span></div>
+
         </div>
       </header>
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>机器人 on UOG的BLOG</title>
+		<link>https://uogog.github.io/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/</link>
+		<description>Recent content in 机器人 on UOG的BLOG</description>
+		<generator>Hugo</generator>
+		<language>zh-cn</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 06 Aug 2026 21:09:25 +0800</lastBuildDate>
+		
+			<atom:link href="https://uogog.github.io/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>ROS2 学习</title>
+				<link>https://uogog.github.io/posts/ros2/</link>
+				<pubDate>Thu, 06 Aug 2026 21:09:25 +0800</pubDate>
+				<guid>https://uogog.github.io/posts/ros2/</guid>
+				<description>&lt;p&gt;一般项目结构：&#xA;.&#xA;├── build&#xA;├── install&#xA;├── log&#xA;└── src&#xA;只有src是自己要写的，其他都是colcon构建的，不要随便改动&lt;/p&gt;&#xA;&lt;p&gt;一般创建workspace流程&#xA;先用&#xA;rosdep install -i &amp;ndash;from-path src &amp;ndash;rosdistro lyrical -y&#xA;保证src里的依赖没问题&lt;/p&gt;&#xA;&lt;p&gt;然后&#xA;colcon build&#xA;&amp;ndash;packages-up-to builds the package you want, plus all its dependencies, but not the whole workspace (saves time)&#xA;&amp;ndash;symlink-install saves you from having to rebuild every time you tweak python scripts&#xA;&amp;ndash;event-handlers console_direct+ shows console output while building (can otherwise be found in the log directory)&#xA;&amp;ndash;executor sequential processes the packages one by one instead of using parallelism&#xA;构建workspcae&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

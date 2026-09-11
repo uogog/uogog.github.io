@@ -3,7 +3,7 @@
 
 <head>
   <title>
-   · UOG的BLOG
+  设计模式 · UOG的BLOG
 </title>
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,85 +13,27 @@
 
 
 <meta name="author" content="UOGOG">
-<meta name="description" content="
-  参考网站
-  
-    
-    链接到标题
-  
-
-https://refactoring.guru/store
-
-  分类
-  
-    
-    链接到标题
-  
-
-所有设计模式按目的分成3种
-
-行为模式：如何划分类的职责
-结构模式：如何用类来组成大类
-创造模式：如何创造新类，就是新类创造的准则
-
-这种分类有重叠的部分在，就是有的设计模式你说他是行为模式也行，说他是结构模式也行这种。
-有个大致概念就好。
-A pattern isn’t just a recipe for structuring your code in a specific way. It can also communicate to other developers the problem the pattern solves.
-假如一个类想用多个模式，就直接在抽象类里多列几个纯虚函数就好。
-prototype&#43;Observer. 就是在subcriber那个抽象类里写clone和update两个纯虚函数。
-注意，抽象模式是为了大型项目开发中，人与人代码方法协作的，所以用法和写法都要懂，不要只懂怎么设计，却忘了怎么用(大部分的使用其实不用记，但有些模式的使用就是需要client配合)。
-有些一般原则，不一定对，但大部分是这样：要用谁就用一个成员指向相应对象。要细化谁就继承谁。e.g. facade里，要用子系统，就指向一个，要让人家（）用
-
-  template pattern
-  
-    
-    链接到标题
-  
-
-类别：行为模式（多是设计成员函数的）
-模板模式: 其实就是基本的虚函数，多态的应用，加入要实现动物叫唤函数，狗对象是狗叫，猫对象猫叫。
-
-  适用条件
-  
-    
-    链接到标题
-  
-
-设计时：
-Use the Template Method pattern when you want to let clients extend only particular steps of an algorithm, but not the whole algorithm or its structure.">
+<meta name="description" content="设计模式学习笔记">
 <meta name="keywords" content="blog,developer,personal">
 
 
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="UOG的BLOG">
-	<meta name="twitter:description" content="参考网站 链接到标题 https://refactoring.guru/store
-分类 链接到标题 所有设计模式按目的分成3种
-行为模式：如何划分类的职责 结构模式：如何用类来组成大类 创造模式：如何创造新类，就是新类创造的准则 这种分类有重叠的部分在，就是有的设计模式你说他是行为模式也行，说他是结构模式也行这种。 有个大致概念就好。
-A pattern isn’t just a recipe for structuring your code in a specific way. It can also communicate to other developers the problem the pattern solves.
-假如一个类想用多个模式，就直接在抽象类里多列几个纯虚函数就好。 prototype&#43;Observer. 就是在subcriber那个抽象类里写clone和update两个纯虚函数。
-注意，抽象模式是为了大型项目开发中，人与人代码方法协作的，所以用法和写法都要懂，不要只懂怎么设计，却忘了怎么用(大部分的使用其实不用记，但有些模式的使用就是需要client配合)。
-有些一般原则，不一定对，但大部分是这样：要用谁就用一个成员指向相应对象。要细化谁就继承谁。e.g. facade里，要用子系统，就指向一个，要让人家（）用
-template pattern 链接到标题 类别：行为模式（多是设计成员函数的） 模板模式: 其实就是基本的虚函数，多态的应用，加入要实现动物叫唤函数，狗对象是狗叫，猫对象猫叫。
-适用条件 链接到标题 设计时： Use the Template Method pattern when you want to let clients extend only particular steps of an algorithm, but not the whole algorithm or its structure.">
+	<meta name="twitter:title" content="设计模式">
+	<meta name="twitter:description" content="设计模式学习笔记">
 
 <meta property="og:url" content="https://uogog.github.io/posts/design_pattern/">
 	<meta property="og:site_name" content="UOG的BLOG">
-	<meta property="og:title" content="UOG的BLOG">
-	<meta property="og:description" content="参考网站 链接到标题 https://refactoring.guru/store
-分类 链接到标题 所有设计模式按目的分成3种
-行为模式：如何划分类的职责 结构模式：如何用类来组成大类 创造模式：如何创造新类，就是新类创造的准则 这种分类有重叠的部分在，就是有的设计模式你说他是行为模式也行，说他是结构模式也行这种。 有个大致概念就好。
-A pattern isn’t just a recipe for structuring your code in a specific way. It can also communicate to other developers the problem the pattern solves.
-假如一个类想用多个模式，就直接在抽象类里多列几个纯虚函数就好。 prototype&#43;Observer. 就是在subcriber那个抽象类里写clone和update两个纯虚函数。
-注意，抽象模式是为了大型项目开发中，人与人代码方法协作的，所以用法和写法都要懂，不要只懂怎么设计，却忘了怎么用(大部分的使用其实不用记，但有些模式的使用就是需要client配合)。
-有些一般原则，不一定对，但大部分是这样：要用谁就用一个成员指向相应对象。要细化谁就继承谁。e.g. facade里，要用子系统，就指向一个，要让人家（）用
-template pattern 链接到标题 类别：行为模式（多是设计成员函数的） 模板模式: 其实就是基本的虚函数，多态的应用，加入要实现动物叫唤函数，狗对象是狗叫，猫对象猫叫。
-适用条件 链接到标题 设计时： Use the Template Method pattern when you want to let clients extend only particular steps of an algorithm, but not the whole algorithm or its structure.">
+	<meta property="og:title" content="设计模式">
+	<meta property="og:description" content="设计模式学习笔记">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-08-21T14:51:36+08:00">
 		<meta property="article:modified_time" content="2026-08-21T14:51:36+08:00">
+		<meta property="article:tag" content="设计模式">
+		<meta property="article:tag" content="C&#43;&#43;">
+		<meta property="article:tag" content="编程">
 
 
 
@@ -201,7 +143,7 @@ template pattern 链接到标题 类别：行为模式（多是设计成员函�
         <div class="post-title">
           <h1 class="title">
             <a class="title-link" href="https://uogog.github.io/posts/design_pattern/">
-              
+              设计模式
             </a>
           </h1>
         </div>
@@ -215,12 +157,31 @@ template pattern 链接到标题 类别：行为模式（多是设计成员函�
             </span>
             <span class="reading-time">
               <i class="fa-solid fa-clock" aria-hidden="true"></i>
-              阅读时间：16 分钟
+              阅读时间：17 分钟
             </span>
           </div>
-          
-          
-          
+          <div class="authors">
+  <i class="fa-solid fa-user" aria-hidden="true"></i>
+    <a href="/authors/uogog/">Uogog</a></div>
+
+          <div class="categories">
+  <i class="fa-solid fa-folder" aria-hidden="true"></i>
+    <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a></div>
+
+          <div class="tags">
+  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+    <span class="tag">
+      <a href="/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">设计模式</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/c&#43;&#43;/">C&#43;&#43;</a>
+    </span>
+      <span class="separator">•</span>
+    <span class="tag">
+      <a href="/tags/%E7%BC%96%E7%A8%8B/">编程</a>
+    </span></div>
+
         </div>
       </header>
 
@@ -654,6 +615,29 @@ the objects contain duplicate states which can be extracted and shared between m
 <p>The State pattern lets you extract branches of these conditionals into methods of corresponding state classes. While doing so, you can also clean temporary fields and helper methods involved in state-specific code out of your main class.</p>
 <p>Use State when you have a lot of duplicate code across similar states and transitions of a condition-based state machine.</p>
 <p>The State pattern lets you compose hierarchies of state classes and reduce duplication by extracting common code into abstract base classes.</p>
+<h1 id="memento">
+  Memento
+  <a class="heading-link" href="#memento">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h1>
+<p>类别：行为模式
+备忘录（便签，那种一层一层撕下来的，我的理解了）模式：这个是为了实现类似于文档编辑中undo，reverse操作的设计模式。</p>
+<p>具体实现时，需要一个memento虚类，主要实现按名字索引，存储状态，返回状态，返回时间（就是状态的标签）。
+然后一个具体的功能类（就是具体做业务流程的类），这个类要有restore和save功能，就用memento实现。
+再来一个caretaker类，包含功能类的引用和memento类指针组，专门用于实现undo和backup功能（这个类起到了隔离作用，用户用这个类的功能来实现状态的undo和restore）。</p>
+<h2 id="适用条件-15">
+  适用条件
+  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-15">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h2>
+<p>Use the Memento pattern when you want to produce snapshots of the object’s state to be able to restore a previous state of the object.</p>
+<p>The Memento pattern lets you make full copies of an object’s state, including private fields, and store them separately from the object. While most people remember this pattern thanks to the “undo” use case, it’s also indispensable when dealing with transactions (i.e., if you need to roll back an operation on error).</p>
+<p>Use the pattern when direct access to the object’s fields/getters/setters violates its encapsulation.</p>
+<p>The Memento makes the object itself responsible for creating a snapshot of its state. No other object can read the snapshot, making the original object’s state data safe and secure.</p>
 
       </div>
 
