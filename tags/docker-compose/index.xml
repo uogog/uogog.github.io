@@ -14,7 +14,7 @@
 		
 			<atom:link href="https://uogog.github.io/tags/docker-compose/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>docker_learn4_compose</title>
+				<title>Docker Compose 学习</title>
 				<link>https://uogog.github.io/posts/docker_compose/</link>
 				<pubDate>Sat, 04 Apr 2026 17:04:13 +0800</pubDate>
 				<guid>https://uogog.github.io/posts/docker_compose/</guid>

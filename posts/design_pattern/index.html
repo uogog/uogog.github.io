@@ -157,7 +157,7 @@
             </span>
             <span class="reading-time">
               <i class="fa-solid fa-clock" aria-hidden="true"></i>
-              阅读时间：17 分钟
+              阅读时间：18 分钟
             </span>
           </div>
           <div class="authors">
@@ -638,6 +638,51 @@ the objects contain duplicate states which can be extracted and shared between m
 <p>The Memento pattern lets you make full copies of an object’s state, including private fields, and store them separately from the object. While most people remember this pattern thanks to the “undo” use case, it’s also indispensable when dealing with transactions (i.e., if you need to roll back an operation on error).</p>
 <p>Use the pattern when direct access to the object’s fields/getters/setters violates its encapsulation.</p>
 <p>The Memento makes the object itself responsible for creating a snapshot of its state. No other object can read the snapshot, making the original object’s state data safe and secure.</p>
+<h1 id="composite">
+  Composite
+  <a class="heading-link" href="#composite">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h1>
+<p>类别：结构模式
+组合模式：组合模式是解决树状结构难以访问，对外保证只用简单方法就可以使用树状结构的一个模式。就是这个类一定要是可以用树表达的。</p>
+<p>其实就是树的应用了，比如说，一个高纬度箱子，里面可以继续装箱子或实际物品，然后要计算一个箱子装的所有东西的价值，现在就要用树了，要用户自己写便利不现实，就弄一个有getvalue的基类，所有物体和箱子都继承这个，然后箱子要有基类指针组，然后就是leetcode哪里那套了。</p>
+<h2 id="适用条件-16">
+  适用条件
+  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-16">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h2>
+<p>Applicability</p>
+<p>Use the Composite pattern when you have to implement a tree-like object structure.</p>
+<p>The Composite pattern provides you with two basic element types that share a common interface: simple leaves and complex containers. A container can be composed of both leaves and other containers. This lets you construct a nested recursive object structure that resembles a tree.</p>
+<p>Use the pattern when you want the client code to treat both simple and complex elements uniformly.</p>
+<p>All elements defined by the Composite pattern share a common interface. Using this interface, the client doesn’t have to worry about the concrete class of the objects it works with.</p>
+<h1 id="iterator">
+  Iterator
+  <a class="heading-link" href="#iterator">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h1>
+<p>类别：结构模式
+迭代器：将复杂的内部结构弄得可以用getnext和hasleft两个函数遍历出来，其实就是封装遍历过程。</p>
+<p>我比较在意的是为什么示例中为什么又用了友元，这个的事件我大概率会用工厂给他包含就好。</p>
+<h2 id="适用条件-17">
+  适用条件
+  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-17">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h2>
+<p>Use the Iterator pattern when your collection has a complex data structure under the hood, but you want to hide its complexity from clients (either for convenience or security reasons).</p>
+<p>The iterator encapsulates the details of working with a complex data structure, providing the client with several simple methods of accessing the collection elements. While this approach is very convenient for the client, it also protects the collection from careless or malicious actions which the client would be able to perform if working with the collection directly.</p>
+<p>Use the pattern to reduce duplication of the traversal code across your app.</p>
+<p>The code of non-trivial iteration algorithms tends to be very bulky. When placed within the business logic of an app, it may blur the responsibility of the original code and make it less maintainable. Moving the traversal code to designated iterators can help you make the code of the application more lean and clean.</p>
+<p>Use the Iterator when you want your code to be able to traverse different data structures or when types of these structures are unknown beforehand.</p>
+<p>The pattern provides a couple of generic interfaces for both collections and iterators. Given that your code now uses these interfaces, it’ll still work if you pass it various kinds of collections and iterators that implement these interfaces.</p>
 
       </div>
 
