@@ -157,7 +157,7 @@
             </span>
             <span class="reading-time">
               <i class="fa-solid fa-clock" aria-hidden="true"></i>
-              阅读时间：18 分钟
+              阅读时间：21 分钟
             </span>
           </div>
           <div class="authors">
@@ -683,6 +683,77 @@ the objects contain duplicate states which can be extracted and shared between m
 <p>The code of non-trivial iteration algorithms tends to be very bulky. When placed within the business logic of an app, it may blur the responsibility of the original code and make it less maintainable. Moving the traversal code to designated iterators can help you make the code of the application more lean and clean.</p>
 <p>Use the Iterator when you want your code to be able to traverse different data structures or when types of these structures are unknown beforehand.</p>
 <p>The pattern provides a couple of generic interfaces for both collections and iterators. Given that your code now uses these interfaces, it’ll still work if you pass it various kinds of collections and iterators that implement these interfaces.</p>
+<h1 id="chain-of-responsibility">
+  chain of responsibility
+  <a class="heading-link" href="#chain-of-responsibility">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h1>
+<p>类别：行为模式
+责任链模式：其实咋一看实现和decorator很想，几乎没啥区别，也是派生类即包含又继承基类。但是区别还是有的，decorator是完全包含前面的方法，但责任链可以按心情看用不用前面的东西，或者直接停止。</p>
+<h2 id="适用条件-18">
+  适用条件
+  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-18">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h2>
+<p>当程序需要以不同方式处理不同类型的请求，但具体请求类型及其顺序事先未知时，可以使用责任链模式。</p>
+<p>该模式允许你将多个处理器连接到一条链中，并在收到请求时“询问”每个处理器是否能处理该请求。这样所有处理员都有机会处理请求。</p>
+<p>当必须按特定顺序执行多个处理程序时，使用该模式。</p>
+<p>由于你可以任意顺序连接链中的处理器，所有请求都会按你计划的方式通过链条。</p>
+<p>当处理器集合及其顺序在运行时应当发生变化时，使用CoR模式。</p>
+<p>如果你在处理程序类中为引用字段提供设置器，你就能动态插入、删除或重排处理程序。</p>
+<h1 id="command">
+  command
+  <a class="heading-link" href="#command">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h1>
+<p>类别：行为模式
+命令模式：咋一看，是&quot;啊啊啊，我真的要控制你了&quot;这种感觉。其实完全是两码事了，本质是职责分离，一个类的功能要足够小。例子是，一个按钮，可以是复制按钮，可以是重置按钮，然后复制操作又可以用其他方法触发，比如ctrl+c（或者p）。这时最好是让按钮包含一个command类，command里写去调用复制功能的代码。</p>
+<h2 id="适用条件-19">
+  适用条件
+  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-19">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h2>
+<p>Use the Command pattern when you want to parameterize objects with operations.</p>
+<p>The Command pattern can turn a specific method call into a stand-alone object. This change opens up a lot of interesting uses: you can pass commands as method arguments, store them inside other objects, switch linked commands at runtime, etc.</p>
+<p>Here’s an example: you’re developing a GUI component such as a context menu, and you want your users to be able to configure menu items that trigger operations when an end user clicks an item.</p>
+<p>Use the Command pattern when you want to queue operations, schedule their execution, or execute them remotely.</p>
+<p>As with any other object, a command can be serialized, which means converting it to a string that can be easily written to a file or a database. Later, the string can be restored as the initial command object. Thus, you can delay and schedule command execution. But there’s even more! In the same way, you can queue, log or send commands over the network.</p>
+<p>Use the Command pattern when you want to implement reversible operations.</p>
+<p>Although there are many ways to implement undo/redo, the Command pattern is perhaps the most popular of all.</p>
+<p>To be able to revert operations, you need to implement the history of performed operations. The command history is a stack that contains all executed command objects along with related backups of the application’s state.</p>
+<p>This method has two drawbacks. First, it isn’t that easy to save an application’s state because some of it can be private. This problem can be mitigated with the Memento pattern.</p>
+<p>Second, the state backups may consume quite a lot of RAM. Therefore, sometimes you can resort to an alternative implementation: instead of restoring the past state, the command performs the inverse operation. The reverse operation also has a price: it may turn out to be hard or even impossible to implement.</p>
+<h1 id="vistord">
+  vistord
+  <a class="heading-link" href="#vistord">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h1>
+<p>类别：行为模式
+拜访者模式：其实是允许向已经定义好的class里（用最小的类修改）加功能函数的一个方法~~（有意思的是，要我说，其实无论怎么样，加功能，改类，就是容易出bug，搞个这个模式复杂化后应该更容易出问题才是）~~。</p>
+<p>具体做法中，让功能类继承一个accept函数，用于接受一个vistor，这个accept就只用调用vistor里的访问功能类的函数就对了。相当于让vistor里的函数可以让本来功能类使用。vistor类里的函数可能得要写多个vistor函数，因为可能需要访问多种不一样的class，那就需要多种函数了。</p>
+<h2 id="适用条件-20">
+  适用条件
+  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-20">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h2>
+<p>Use the Visitor when you need to perform an operation on all elements of a complex object structure (for example, an object tree).</p>
+<p>The Visitor pattern lets you execute an operation over a set of objects with different classes by having a visitor object implement several variants of the same operation, which correspond to all target classes.</p>
+<p>Use the Visitor to clean up the business logic of auxiliary behaviors.</p>
+<p>The pattern lets you make the primary classes of your app more focused on their main jobs by extracting all other behaviors into a set of visitor classes.</p>
+<p>Use the pattern when a behavior makes sense only in some classes of a class hierarchy, but not in others.</p>
+<p>You can extract this behavior into a separate visitor class and implement only those visiting methods that accept objects of relevant classes, leaving the rest empty.</p>
 
       </div>
 
