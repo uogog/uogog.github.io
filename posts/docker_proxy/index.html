@@ -189,14 +189,7 @@
 
       <div class="post-content">
         
-        <h1 id="docker-代理配置">
-  Docker 代理配置
-  <a class="heading-link" href="#docker-%e4%bb%a3%e7%90%86%e9%85%8d%e7%bd%ae">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h1>
-<p>Docker 代理分为两类：<strong>容器运行代理</strong>（容器访问外网）和 <strong>Pull/Push 代理</strong>（dockerd 拉取/推送镜像）。</p>
+        <p>Docker 代理分为两类：<strong>容器运行代理</strong>（容器访问外网）和 <strong>Pull/Push 代理</strong>（dockerd 拉取/推送镜像）。</p>
 <hr>
 <h2 id="一容器运行代理">
   一、容器运行代理
@@ -324,13 +317,13 @@
 			</tr>
 	</tbody>
 </table>
-<h1 id="kind-代理配置">
+<h2 id="kind-代理配置">
   kind 代理配置
   <a class="heading-link" href="#kind-%e4%bb%a3%e7%90%86%e9%85%8d%e7%bd%ae">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <p>kind 起的cluster其实是多个本地容器，其实不能管理多个主机，只能拿来学习和测试。</p>
 <p>所以想要kind走代理（kubuctl deploy 就是cri pull时），要么用
 <code>docker exec -it kind-control-plane bash</code>进容器改systemctl 来改cri的环境

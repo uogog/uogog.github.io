@@ -3,7 +3,7 @@
 
 <head>
   <title>
-  xv6-fs实验 · UOG的BLOG
+  xv6 文件系统实验 · UOG的BLOG
 </title>
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,12 +19,12 @@
 
 
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="xv6-fs实验">
+	<meta name="twitter:title" content="xv6 文件系统实验">
 	<meta name="twitter:description" content="xv6-fs实验,只完成了test1">
 
 <meta property="og:url" content="https://uogog.github.io/posts/xv6_fs/">
 	<meta property="og:site_name" content="UOG的BLOG">
-	<meta property="og:title" content="xv6-fs实验">
+	<meta property="og:title" content="xv6 文件系统实验">
 	<meta property="og:description" content="xv6-fs实验,只完成了test1">
 	<meta property="og:locale" content="zh_cn">
 	<meta property="og:type" content="article">
@@ -144,7 +144,7 @@
         <div class="post-title">
           <h1 class="title">
             <a class="title-link" href="https://uogog.github.io/posts/xv6_fs/">
-              xv6-fs实验
+              xv6 文件系统实验
             </a>
           </h1>
         </div>
@@ -191,13 +191,13 @@
 
       <div class="post-content">
         
-        <h1 id="实验一-bigfile">
+        <h2 id="实验一-bigfile">
   实验一 bigfile
   <a class="heading-link" href="#%e5%ae%9e%e9%aa%8c%e4%b8%80-bigfile">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <p>其实这个实验的要求并不难，主要是要理解xv6的文件系统的实现细节。<br>
 几个我认为的重点:</p>
 <ul>
@@ -278,25 +278,25 @@
 </span></span><span class="line"><span class="cl">  <span class="p">}</span>
 </span></span><span class="line"><span class="cl">  <span class="nf">panic</span><span class="p">(</span><span class="s">&#34;bmap: out of range&#34;</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span></code></pre></div><h1 id="实验二-symlink">
+</span></span></code></pre></div><h2 id="实验二-symlink">
   实验二 symlink
   <a class="heading-link" href="#%e5%ae%9e%e9%aa%8c%e4%ba%8c-symlink">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <p>这个实验主要是多个细节点要想好<br>
 我现在其实也没有想太好，虽然弄出来了，但是感觉有点乱，主要是因为我没有把整个文件系统的实现细节弄清楚，所以在实现这个功能的时候有点乱，感觉有点像在拼图一样，虽然最后拼出来了，但是感觉不是很清晰。<br>
 整体sys_symlink的实现可以参照create的实现，主要是要弄清楚create的实现细节，尤其是普通文件的实现细节，其中得自己注意inode的创建，日志（log）的处理，文件夹操作（dirlookup，namex）和已有软连接文件重复创建。这好些细节。<br>
 然后就是sys_open的代码增加，注意不要搞个死循环。</p>
 <p>我应该花时间梳理一下整个文件系统的实现细节，看看函数的设计。最好画个图。现在没时间了，先把这个实验写完了再说。</p>
-<h2 id="symlink的实现">
+<h3 id="symlink的实现">
   symlink的实现
   <a class="heading-link" href="#symlink%e7%9a%84%e5%ae%9e%e7%8e%b0">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="n">uint64</span> <span class="nf">sys_symlink</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">  <span class="c1">// printf(&#34;symlink loaded!\n\n&#34;);
 </span></span></span><span class="line"><span class="cl">  <span class="c1">// 这里DIRSIZE就是文件名字的长度
@@ -356,13 +356,13 @@
 </span></span><span class="line"><span class="cl">  <span class="nf">end_op</span><span class="p">();</span>
 </span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="o">-</span><span class="mi">1</span><span class="p">;</span>
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span></code></pre></div><h2 id="open的修改">
+</span></span></code></pre></div><h3 id="open的修改">
   open的修改
   <a class="heading-link" href="#open%e7%9a%84%e4%bf%ae%e6%94%b9">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <p>这里是不是不需要end_op()这个，毕竟循环找连接的目标文件并不需要写，真正的写放在symlink里了，open里只是读而已。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">omode</span> <span class="o">&amp;</span> <span class="n">O_NOFOLLOW</span><span class="p">))</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="kt">int</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
@@ -387,13 +387,13 @@
 </span></span><span class="line"><span class="cl">    <span class="p">}</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">  <span class="p">}</span>
-</span></span></code></pre></div><h1 id="结果">
+</span></span></code></pre></div><h2 id="结果">
   结果
   <a class="heading-link" href="#%e7%bb%93%e6%9e%9c">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <p><img src="/images/xv6_fs.png" alt="结果"></p>
 
       </div>
@@ -422,7 +422,7 @@
         
           
             <li>
-              <a href="/posts/xv6_lock/">xv6_lock实验</a>
+              <a href="/posts/xv6_lock/">xv6 锁实验</a>
             </li>
           
         

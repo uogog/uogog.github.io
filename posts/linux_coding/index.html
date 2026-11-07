@@ -213,40 +213,40 @@
 
       <div class="post-content">
         
-        <h1 id="linux-c-常用函数速查">
+        <h2 id="linux-c-常用函数速查">
   Linux C 常用函数速查
   <a class="heading-link" href="#linux-c-%e5%b8%b8%e7%94%a8%e5%87%bd%e6%95%b0%e9%80%9f%e6%9f%a5">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <p>以下总结 Linux 环境下编程常用函数的原型、用法与注意事项。每个函数注明头文件。</p>
 <hr>
-<h2 id="遇到忘了的函数可以做以下操作">
+<h3 id="遇到忘了的函数可以做以下操作">
   遇到忘了的函数，可以做以下操作
   <a class="heading-link" href="#%e9%81%87%e5%88%b0%e5%bf%98%e4%ba%86%e7%9a%84%e5%87%bd%e6%95%b0%e5%8f%af%e4%bb%a5%e5%81%9a%e4%bb%a5%e4%b8%8b%e6%93%8d%e4%bd%9c">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1">#install man-pages</span>
 </span></span><span class="line"><span class="cl">man -k &lt;大概的名字&gt; <span class="c1"># 你如果连个大概名字也没印象，那最好上网搜搜了.</span>
 </span></span></code></pre></div><hr>
-<h1 id="容易犯的错误">
+<h2 id="容易犯的错误">
   容易犯的错误
   <a class="heading-link" href="#%e5%ae%b9%e6%98%93%e7%8a%af%e7%9a%84%e9%94%99%e8%af%af">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <p>这些是我（和我见过的很多人）反复踩坑的点，放在最前面提醒自己。</p>
-<h2 id="malloc-后忘记-free跨函数">
+<h3 id="malloc-后忘记-free跨函数">
   malloc 后忘记 free（跨函数）
   <a class="heading-link" href="#malloc-%e5%90%8e%e5%bf%98%e8%ae%b0-free%e8%b7%a8%e5%87%bd%e6%95%b0">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="c1">// bad — 函数内分配，调用方忘记释放
 </span></span></span><span class="line"><span class="cl"><span class="kt">char</span> <span class="o">*</span><span class="nf">make_message</span><span class="p">(</span><span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">name</span><span class="p">)</span> <span class="p">{</span>
 </span></span><span class="line"><span class="cl">    <span class="kt">char</span> <span class="o">*</span><span class="n">buf</span> <span class="o">=</span> <span class="nf">malloc</span><span class="p">(</span><span class="mi">256</span><span class="p">);</span>
@@ -276,13 +276,13 @@
 </span></span></code></pre></div><ol start="4">
 <li><strong>用工具查</strong>: <code>valgrind --leak-check=full ./a.out</code>，养成跑完程序随手 valgrind 的习惯。</li>
 </ol>
-<h2 id="read-返回值不检查或检查不完整">
+<h3 id="read-返回值不检查或检查不完整">
   <code>read()</code> 返回值不检查或检查不完整
   <a class="heading-link" href="#read-%e8%bf%94%e5%9b%9e%e5%80%bc%e4%b8%8d%e6%a3%80%e6%9f%a5%e6%88%96%e6%a3%80%e6%9f%a5%e4%b8%8d%e5%ae%8c%e6%95%b4">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="c1">// bad 1 — 完全不检查
 </span></span></span><span class="line"><span class="cl"><span class="nf">read</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="n">buf</span><span class="p">,</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">buf</span><span class="p">));</span>
 </span></span><span class="line"><span class="cl">
@@ -341,20 +341,20 @@
 <li><code>EAGAIN/EWOULDBLOCK</code>（非阻塞模式下暂无数据）不算错误，可 <code>continue</code> 或用 epoll/poll 等下次就绪。</li>
 </ul>
 <hr>
-<h1 id="命令行选项">
+<h2 id="命令行选项">
   命令行选项
   <a class="heading-link" href="#%e5%91%bd%e4%bb%a4%e8%a1%8c%e9%80%89%e9%a1%b9">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
-<h2 id="getopt--解析命令行选项">
+</h2>
+<h3 id="getopt--解析命令行选项">
   getopt — 解析命令行选项
   <a class="heading-link" href="#getopt--%e8%a7%a3%e6%9e%90%e5%91%bd%e4%bb%a4%e8%a1%8c%e9%80%89%e9%a1%b9">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">getopt</span><span class="p">(</span><span class="kt">int</span> <span class="n">argc</span><span class="p">,</span> <span class="kt">char</span> <span class="o">*</span><span class="k">const</span> <span class="n">argv</span><span class="p">[],</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">optstring</span><span class="p">);</span>
@@ -364,52 +364,52 @@
 </span></span></code></pre></div><p><strong>功能</strong>：解析 <code>-x</code> 短选项，支持带参数 <code>-x val</code>。循环调用直到返回 <code>-1</code>。</p>
 <p><strong>注意</strong>：每次调用修改 <code>optind</code>；解析完所有选项后 <code>optind</code> 指向第一个非选项参数的位置。多线程不安全。</p>
 <hr>
-<h1 id="错误处理">
+<h2 id="错误处理">
   错误处理
   <a class="heading-link" href="#%e9%94%99%e8%af%af%e5%a4%84%e7%90%86">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
-<h2 id="strerror--错误码转字符串">
+</h2>
+<h3 id="strerror--错误码转字符串">
   strerror — 错误码转字符串
   <a class="heading-link" href="#strerror--%e9%94%99%e8%af%af%e7%a0%81%e8%bd%ac%e5%ad%97%e7%ac%a6%e4%b8%b2">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;string.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">char</span> <span class="o">*</span><span class="nf">strerror</span><span class="p">(</span><span class="kt">int</span> <span class="n">errnum</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：将 <code>errno</code> 值转为可读的错误字符串。</p>
 <p><strong>注意</strong>：返回的指针是静态 buffer，<strong>非线程安全</strong>。多线程用 <code>strerror_r()</code>。不要修改返回的字符串。</p>
 <hr>
-<h1 id="进程管理">
+<h2 id="进程管理">
   进程管理
   <a class="heading-link" href="#%e8%bf%9b%e7%a8%8b%e7%ae%a1%e7%90%86">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
-<h2 id="fork--创建子进程">
+</h2>
+<h3 id="fork--创建子进程">
   fork — 创建子进程
   <a class="heading-link" href="#fork--%e5%88%9b%e5%bb%ba%e5%ad%90%e8%bf%9b%e7%a8%8b">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">pid_t</span> <span class="nf">fork</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：创建子进程，子进程是父进程的<strong>写时复制</strong>副本。父进程中返回子进程 PID，子进程中返回 0，失败返回 -1。</p>
 <p><strong>注意</strong>：<code>fork</code> 后父子并发执行，调度顺序不确定。fd 默认共享（偏移量也共享）——注意 <code>FD_CLOEXEC</code>。<code>fork</code> 在大型进程中开销大（页表复制），高并发场景可考虑 <code>vfork</code> 或 <code>clone</code>。子进程只复制调用线程，其他线程不复制。</p>
-<h2 id="exec-系列--替换进程映像">
+<h3 id="exec-系列--替换进程映像">
   exec 系列 — 替换进程映像
   <a class="heading-link" href="#exec-%e7%b3%bb%e5%88%97--%e6%9b%bf%e6%8d%a2%e8%bf%9b%e7%a8%8b%e6%98%a0%e5%83%8f">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">execl</span><span class="p">(</span><span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">path</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">arg</span><span class="p">,</span> <span class="p">...,</span> <span class="p">(</span><span class="kt">char</span> <span class="o">*</span><span class="p">)</span> <span class="nb">NULL</span><span class="p">);</span>
@@ -447,13 +447,13 @@
 	</tbody>
 </table>
 <p><strong>注意</strong>：<code>exec</code> 后 <code>FD_CLOEXEC</code> 标记的 fd 会被关闭，其余的保留。<code>execlp</code> 和 <code>execvp</code> 如果 <code>file</code> 不含 <code>/</code>，会遍历 <code>PATH</code> 查找，找不到才失败。</p>
-<h2 id="wait--waitpid--等待子进程状态改变">
+<h3 id="wait--waitpid--等待子进程状态改变">
   wait / waitpid — 等待子进程状态改变
   <a class="heading-link" href="#wait--waitpid--%e7%ad%89%e5%be%85%e5%ad%90%e8%bf%9b%e7%a8%8b%e7%8a%b6%e6%80%81%e6%94%b9%e5%8f%98">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/wait.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">pid_t</span> <span class="nf">wait</span><span class="p">(</span><span class="kt">int</span> <span class="o">*</span><span class="n">wstatus</span><span class="p">);</span>
@@ -516,44 +516,44 @@
 </table>
 <p><strong>注意</strong>：<strong>必须</strong> <code>wait()</code> 回收子进程，否则产生僵尸进程。<code>SIGCHLD</code> 默认忽略，子进程仍产生僵尸（除非显式设为 <code>SIG_IGN</code> 或 <code>SA_NOCLDWAIT</code>）。如果 <code>SIGCHLD</code> 设为 <code>SIG_IGN</code>，子进程自动回收不产生僵尸。</p>
 <hr>
-<h1 id="进程组会话与终端">
+<h2 id="进程组会话与终端">
   进程组、会话与终端
   <a class="heading-link" href="#%e8%bf%9b%e7%a8%8b%e7%bb%84%e4%bc%9a%e8%af%9d%e4%b8%8e%e7%bb%88%e7%ab%af">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
-<h2 id="进程组">
+</h2>
+<h3 id="进程组">
   进程组
   <a class="heading-link" href="#%e8%bf%9b%e7%a8%8b%e7%bb%84">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <ul>
 <li>一个或多个进程的集合，由 <code>setpgid()</code> 设置。<code>getpgid(pid)</code> / <code>getpgrp()</code> 获取。</li>
 <li>shell 为每条管道的各个进程建立进程组。前台进程组接收终端输入和信号（<code>Ctrl+C → SIGINT</code> 发往前台进程组全体）。</li>
 <li><code>kill(-pgid, sig)</code> 向整个进程组发信号（负号表示进程组）。</li>
 </ul>
-<h2 id="会话">
+<h3 id="会话">
   会话
   <a class="heading-link" href="#%e4%bc%9a%e8%af%9d">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <ul>
 <li><code>setsid()</code> 创建新会话：调用进程成为 session leader 和新进程组的 leader，脱离控制终端。</li>
 <li><strong>daemon 启动的标准第一步</strong>：<code>fork</code> → 父进程退出 → 子进程 <code>setsid()</code>。</li>
 <li>一个会话最多一个控制终端。session leader 打开终端设备时终端成为控制终端。</li>
 </ul>
-<h2 id="子进程">
+<h3 id="子进程">
   子进程
   <a class="heading-link" href="#%e5%ad%90%e8%bf%9b%e7%a8%8b">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <ul>
 <li><code>fork</code> 后父子并发执行，调度顺序不保证。父子关系影响：
 <ul>
@@ -565,33 +565,33 @@
 <li><strong>僵尸进程</strong>占 PCB 但不占内存/CPU，大量僵尸会耗尽 PID（因为内核需保留 exit_code 等信息）。解决：<code>wait()</code> 或 <code>SIGCHLD</code> 设为 <code>SIG_IGN</code>。</li>
 </ul>
 <hr>
-<h1 id="信号">
+<h2 id="信号">
   信号
   <a class="heading-link" href="#%e4%bf%a1%e5%8f%b7">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
-<h2 id="signal--注册信号处理函数已过时">
+</h2>
+<h3 id="signal--注册信号处理函数已过时">
   signal — 注册信号处理函数（已过时）
   <a class="heading-link" href="#signal--%e6%b3%a8%e5%86%8c%e4%bf%a1%e5%8f%b7%e5%a4%84%e7%90%86%e5%87%bd%e6%95%b0%e5%b7%b2%e8%bf%87%e6%97%b6">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;signal.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">typedef</span> <span class="nf">void</span> <span class="p">(</span><span class="o">*</span><span class="kt">sighandler_t</span><span class="p">)(</span><span class="kt">int</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="kt">sighandler_t</span> <span class="nf">signal</span><span class="p">(</span><span class="kt">int</span> <span class="n">signum</span><span class="p">,</span> <span class="kt">sighandler_t</span> <span class="n">handler</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：为 <code>signum</code> 设置处理函数。<code>handler</code> 可以是 <code>SIG_IGN</code>（忽略）、<code>SIG_DFL</code>（默认）或自定义函数指针。</p>
 <p><strong>注意</strong>：<strong>不要用</strong> <code>signal()</code>，用 <code>sigaction()</code>。<code>signal</code> 在不同 UNIX 实现中行为不一致（SysV 一次性注册 vs BSD 持久注册）。Linux 上 <code>signal</code> 等同于 BSD 语义，但缺乏对信号屏蔽字的控制。</p>
-<h2 id="sigaction--可靠的信号处理">
+<h3 id="sigaction--可靠的信号处理">
   sigaction — 可靠的信号处理
   <a class="heading-link" href="#sigaction--%e5%8f%af%e9%9d%a0%e7%9a%84%e4%bf%a1%e5%8f%b7%e5%a4%84%e7%90%86">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;signal.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">sigaction</span><span class="p">(</span><span class="kt">int</span> <span class="n">signum</span><span class="p">,</span> <span class="k">const</span> <span class="k">struct</span> <span class="n">sigaction</span> <span class="o">*</span><span class="n">act</span><span class="p">,</span> <span class="k">struct</span> <span class="n">sigaction</span> <span class="o">*</span><span class="n">oldact</span><span class="p">);</span>
@@ -632,37 +632,37 @@
 	</tbody>
 </table>
 <p><strong>注意</strong>：<code>sa_mask</code> 在 handler 执行期间临时加入进程屏蔽字，handler 返回后自动还原。<code>SIGKILL</code> 和 <code>SIGSTOP</code> 不能自定义处理。</p>
-<h2 id="kill--发送信号">
+<h3 id="kill--发送信号">
   kill — 发送信号
   <a class="heading-link" href="#kill--%e5%8f%91%e9%80%81%e4%bf%a1%e5%8f%b7">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;signal.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">kill</span><span class="p">(</span><span class="kt">pid_t</span> <span class="n">pid</span><span class="p">,</span> <span class="kt">int</span> <span class="n">sig</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：向进程发送信号。<code>pid</code> 语义和 <code>waitpid</code> 相同（<code>&gt;0</code> 指定进程，<code>0</code> 进程组广播，<code>-1</code> 所有进程，<code>&lt;-1</code> 指定进程组）。<code>sig=0</code> 时不发信号，只做权限检查（检测进程是否存在）。</p>
 <p><strong>注意</strong>：<code>kill</code> 不是&quot;杀死&quot;，只是发信号。<code>SIGTERM</code>/<code>SIGKILL</code> 才是终止信号。普通用户只能向自己的进程发信号。</p>
-<h2 id="alarm--定时发送-sigalrm">
+<h3 id="alarm--定时发送-sigalrm">
   alarm — 定时发送 SIGALRM
   <a class="heading-link" href="#alarm--%e5%ae%9a%e6%97%b6%e5%8f%91%e9%80%81-sigalrm">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">unsigned</span> <span class="kt">int</span> <span class="nf">alarm</span><span class="p">(</span><span class="kt">unsigned</span> <span class="kt">int</span> <span class="n">seconds</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：<code>seconds</code> 秒后向本进程发 <code>SIGALRM</code>。重复调用会重置计时，返回上次剩余秒数。<code>alarm(0)</code> 取消定时。</p>
 <p><strong>注意</strong>：<strong>只能设一个定时器</strong>。<code>alarm</code> 和 <code>sleep</code>/<code>setitimer</code> 可能相互干扰——它们共享同一内核定时器。不能用于高精度需求（精度 1 秒）。</p>
-<h2 id="setitimer--更精确的间隔定时器">
+<h3 id="setitimer--更精确的间隔定时器">
   setitimer — 更精确的间隔定时器
   <a class="heading-link" href="#setitimer--%e6%9b%b4%e7%b2%be%e7%a1%ae%e7%9a%84%e9%97%b4%e9%9a%94%e5%ae%9a%e6%97%b6%e5%99%a8">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/time.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">setitimer</span><span class="p">(</span><span class="kt">int</span> <span class="n">which</span><span class="p">,</span> <span class="k">const</span> <span class="k">struct</span> <span class="n">itimerval</span> <span class="o">*</span><span class="n">new_value</span><span class="p">,</span> <span class="k">struct</span> <span class="n">itimerval</span> <span class="o">*</span><span class="n">old_value</span><span class="p">);</span>
@@ -700,13 +700,13 @@
 	</tbody>
 </table>
 <p><strong>注意</strong>：<code>ITIMER_VIRTUAL</code> 和 <code>ITIMER_PROF</code> 用于性能剖析（profiling）。<code>ITIMER_REAL</code> 和 <code>alarm</code> 共享 <code>SIGALRM</code>，同时只能用一个。微秒精度受系统时钟粒度限制（通常 4ms / 250Hz）。</p>
-<h2 id="sigprocmask--检查修改信号屏蔽字">
+<h3 id="sigprocmask--检查修改信号屏蔽字">
   sigprocmask — 检查/修改信号屏蔽字
   <a class="heading-link" href="#sigprocmask--%e6%a3%80%e6%9f%a5%e4%bf%ae%e6%94%b9%e4%bf%a1%e5%8f%b7%e5%b1%8f%e8%94%bd%e5%ad%97">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;signal.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">sigprocmask</span><span class="p">(</span><span class="kt">int</span> <span class="n">how</span><span class="p">,</span> <span class="k">const</span> <span class="kt">sigset_t</span> <span class="o">*</span><span class="n">set</span><span class="p">,</span> <span class="kt">sigset_t</span> <span class="o">*</span><span class="n">oldset</span><span class="p">);</span>
@@ -735,13 +735,13 @@
 	</tbody>
 </table>
 <p><strong>注意</strong>：<code>oldset</code> 可传 <code>NULL</code>。<code>SIGKILL</code> 和 <code>SIGSTOP</code> 不能被阻塞。子进程通过 <code>fork</code> 继承父进程屏蔽字，<code>exec</code> 后屏蔽字保留（但 handler 重置为默认）。</p>
-<h2 id="sigset-操作函数--操作信号集">
+<h3 id="sigset-操作函数--操作信号集">
   sigset 操作函数 — 操作信号集
   <a class="heading-link" href="#sigset-%e6%93%8d%e4%bd%9c%e5%87%bd%e6%95%b0--%e6%93%8d%e4%bd%9c%e4%bf%a1%e5%8f%b7%e9%9b%86">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;signal.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">sigemptyset</span><span class="p">(</span><span class="kt">sigset_t</span> <span class="o">*</span><span class="n">set</span><span class="p">);</span>
@@ -752,13 +752,13 @@
 </span></span></code></pre></div><p><strong>功能</strong>：<code>sigset_t</code> 不可跨平台直接用位运算操作，必须用以上函数。<code>sigemptyset</code> 清空，<code>sigfillset</code> 填满所有信号。</p>
 <p><strong>注意</strong>：信号集使用前<strong>必须</strong>用 <code>sigemptyset</code> 或 <code>sigfillset</code> 初始化，否则行为未定义。<code>sigismember</code> 返回 1 表示在集合中，0 表示不在，-1 出错。</p>
 <hr>
-<h2 id="慢速系统调用与信号">
+<h3 id="慢速系统调用与信号">
   慢速系统调用与信号
   <a class="heading-link" href="#%e6%85%a2%e9%80%9f%e7%b3%bb%e7%bb%9f%e8%b0%83%e7%94%a8%e4%b8%8e%e4%bf%a1%e5%8f%b7">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <p><strong>慢速系统调用</strong>指可能永久阻塞的调用：<code>read</code>（pipe/tty/网络）、<code>write</code>、<code>open</code>（FIFO）、<code>pause</code>、<code>wait</code>、<code>accept</code>、<code>connect</code> 等。</p>
 <p><strong>核心问题</strong>：慢速系统调用被信号中断后返回 <code>-1</code>，<code>errno = EINTR</code>。必须显式处理：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="c1">// 典型写法
@@ -767,105 +767,105 @@
 </span></span><span class="line"><span class="cl"><span class="p">}</span> <span class="k">while</span> <span class="p">(</span><span class="n">n</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="o">&amp;&amp;</span> <span class="n">errno</span> <span class="o">==</span> <span class="n">EINTR</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>SA_RESTART</strong>：设置后，被信号中断的慢速系统调用由内核自动重启，handler 中不需要手写重试。但 <code>select</code>、<code>poll</code>、<code>sleep</code>、<code>connect</code> 即使设置了 <code>SA_RESTART</code> 也不会自动重启——这是 POSIX 规定。</p>
 <hr>
-<h1 id="线程">
+<h2 id="线程">
   线程
   <a class="heading-link" href="#%e7%ba%bf%e7%a8%8b">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
-<h2 id="线程概念">
+</h2>
+<h3 id="线程概念">
   线程概念
   <a class="heading-link" href="#%e7%ba%bf%e7%a8%8b%e6%a6%82%e5%bf%b5">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <p>线程是进程中独立的执行流，同进程的线程共享地址空间、fd 表、信号处理设置、cwd 等。Linux 上线程由 <code>clone(CLONE_VM | CLONE_FS | CLONE_FILES | CLONE_SIGHAND | ...)</code> 实现，内核用 <code>task_struct</code> 表示每个线程，<code>tgid</code> 相同的 task 属于同一进程。</p>
 <blockquote>
 <p>线程间通信直接通过共享内存即可，无需 IPC。每个线程有独立的栈、<code>errno</code>、信号屏蔽字。</p>
 </blockquote>
-<h2 id="pthread_create--创建线程">
+<h3 id="pthread_create--创建线程">
   pthread_create — 创建线程
   <a class="heading-link" href="#pthread_create--%e5%88%9b%e5%bb%ba%e7%ba%bf%e7%a8%8b">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;pthread.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">pthread_create</span><span class="p">(</span><span class="kt">pthread_t</span> <span class="o">*</span><span class="kr">thread</span><span class="p">,</span> <span class="k">const</span> <span class="kt">pthread_attr_t</span> <span class="o">*</span><span class="n">attr</span><span class="p">,</span>
 </span></span><span class="line"><span class="cl">                   <span class="kt">void</span> <span class="o">*</span><span class="p">(</span><span class="o">*</span><span class="n">start_routine</span><span class="p">)(</span><span class="kt">void</span> <span class="o">*</span><span class="p">),</span> <span class="kt">void</span> <span class="o">*</span><span class="n">arg</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：创建新线程执行 <code>start_routine(arg)</code>。成功返回 0。</p>
 <p><strong>注意</strong>：编译必须加 <code>-pthread</code>（同时链接 libpthread 并定义 <code>_REENTRANT</code> 等宏）。新线程的调度顺序不保证。<code>attr</code> 传 <code>NULL</code> 用默认属性（joinable + 默认栈大小）。<code>start_routine</code> 通过 return 或 <code>pthread_exit</code> 返回值。</p>
-<h2 id="pthread_exit--线程退出">
+<h3 id="pthread_exit--线程退出">
   pthread_exit — 线程退出
   <a class="heading-link" href="#pthread_exit--%e7%ba%bf%e7%a8%8b%e9%80%80%e5%87%ba">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;pthread.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="nf">pthread_exit</span><span class="p">(</span><span class="kt">void</span> <span class="o">*</span><span class="n">retval</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：终止调用线程，<code>retval</code> 作为返回值传给 <code>pthread_join</code>。不会影响进程中的其他线程。</p>
 <p><strong>注意</strong>：线程函数直接 <code>return</code> 等价于 <code>pthread_exit(返回值)</code>。不要在线程函数中 <code>exit()</code>——那会终止整个进程。不要返回指向线程栈的指针（线程退出后栈被回收）。</p>
-<h2 id="pthread_join--等待线程终止并回收">
+<h3 id="pthread_join--等待线程终止并回收">
   pthread_join — 等待线程终止并回收
   <a class="heading-link" href="#pthread_join--%e7%ad%89%e5%be%85%e7%ba%bf%e7%a8%8b%e7%bb%88%e6%ad%a2%e5%b9%b6%e5%9b%9e%e6%94%b6">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;pthread.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">pthread_join</span><span class="p">(</span><span class="kt">pthread_t</span> <span class="kr">thread</span><span class="p">,</span> <span class="kt">void</span> <span class="o">**</span><span class="n">retval</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：阻塞等待指定线程结束，获取其返回值。类似于进程的 <code>waitpid</code>。</p>
 <p><strong>注意</strong>：<strong>必须</strong> <code>join</code> 或 <code>detach</code> 每个线程，否则资源泄漏（类似僵尸进程）。线程必须是 joinable 的（默认），已 detach 的线程不能 join。多个线程不能 join 同一个线程。</p>
-<h2 id="pthread_self--获取本线程-id">
+<h3 id="pthread_self--获取本线程-id">
   pthread_self — 获取本线程 ID
   <a class="heading-link" href="#pthread_self--%e8%8e%b7%e5%8f%96%e6%9c%ac%e7%ba%bf%e7%a8%8b-id">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;pthread.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">pthread_t</span> <span class="nf">pthread_self</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：返回调用线程的 ID，类似 <code>getpid()</code> 之于进程。</p>
 <p><strong>注意</strong>：<code>pthread_t</code> 是不透明类型，<strong>不要</strong>用 <code>==</code> 比较——用 <code>pthread_equal()</code>。不要手动解析 <code>pthread_t</code> 的值。</p>
-<h2 id="pthread_detach--分离线程">
+<h3 id="pthread_detach--分离线程">
   pthread_detach — 分离线程
   <a class="heading-link" href="#pthread_detach--%e5%88%86%e7%a6%bb%e7%ba%bf%e7%a8%8b">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;pthread.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">pthread_detach</span><span class="p">(</span><span class="kt">pthread_t</span> <span class="kr">thread</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：将线程标记为 detached 状态。线程退出时内核自动回收其资源，<strong>无需</strong> <code>pthread_join</code> 回收。</p>
 <p><strong>注意</strong>：已 detach 的线程不能再 join。<code>pthread_detach(pthread_self())</code> 是常见写法让线程&quot;自生自灭&quot;。join 和 detach 必须二选一，否则资源泄漏。</p>
-<h2 id="pthread_cancel--取消线程">
+<h3 id="pthread_cancel--取消线程">
   pthread_cancel — 取消线程
   <a class="heading-link" href="#pthread_cancel--%e5%8f%96%e6%b6%88%e7%ba%bf%e7%a8%8b">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;pthread.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">pthread_cancel</span><span class="p">(</span><span class="kt">pthread_t</span> <span class="kr">thread</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：向指定线程发送取消请求。目标线程在到达<strong>取消点</strong>（cancellation point）时才终止。默认取消类型为 deferred（延迟取消）。</p>
 <p><strong>常见取消点</strong>：<code>read</code>、<code>write</code>、<code>sleep</code>、<code>pthread_cond_wait</code>、<code>pthread_join</code>、<code>accept</code> 等阻塞函数。</p>
 <p><strong>注意</strong>：纯计算循环无取消点，需手动 <code>pthread_testcancel()</code> 插入取消点。<code>pthread_setcancelstate</code> 可关闭取消（<code>PTHREAD_CANCEL_DISABLE</code>），<code>pthread_setcanceltype</code> 可设为异步取消（<code>PTHREAD_CANCEL_ASYNCHRONOUS</code>——危险，不推荐）。取消线程时应用 <code>pthread_cleanup_push/pop</code> 注册清理函数以释放锁和内存。</p>
-<h2 id="pthread_attr--线程属性">
+<h3 id="pthread_attr--线程属性">
   pthread_attr — 线程属性
   <a class="heading-link" href="#pthread_attr--%e7%ba%bf%e7%a8%8b%e5%b1%9e%e6%80%a7">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;pthread.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">pthread_attr_init</span><span class="p">(</span><span class="kt">pthread_attr_t</span> <span class="o">*</span><span class="n">attr</span><span class="p">);</span>
@@ -876,20 +876,20 @@
 <p><strong><code>detachstate</code> 取值</strong>：<code>PTHREAD_CREATE_JOINABLE</code>（默认）或 <code>PTHREAD_CREATE_DETACHED</code>（创建即分离，无需再调 <code>pthread_detach</code>）。</p>
 <p><strong>注意</strong>：<code>pthread_attr_destroy</code> 必须与 <code>init</code> 配对，否则内存泄漏。attr 还可设置栈大小（<code>pthread_attr_setstacksize</code>）、栈地址（<code>pthread_attr_setstack</code>）、调度策略（<code>pthread_attr_setschedpolicy</code>）等。</p>
 <hr>
-<h2 id="互斥锁-mutex">
+<h3 id="互斥锁-mutex">
   互斥锁 (mutex)
   <a class="heading-link" href="#%e4%ba%92%e6%96%a5%e9%94%81-mutex">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
-<h3 id="pthread_mutex_init--lock--unlock--trylock--destroy">
+</h3>
+<h4 id="pthread_mutex_init--lock--unlock--trylock--destroy">
   pthread_mutex_init / lock / unlock / trylock / destroy
   <a class="heading-link" href="#pthread_mutex_init--lock--unlock--trylock--destroy">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h3>
+</h4>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;pthread.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">pthread_mutex_t</span> <span class="n">lock</span> <span class="o">=</span> <span class="n">PTHREAD_MUTEX_INITIALIZER</span><span class="p">;</span>  <span class="c1">// 静态初始化
@@ -908,13 +908,13 @@
 <li><code>attr</code> 可设锁类型：<code>PTHREAD_MUTEX_ERRORCHECK</code>（检查死锁）、<code>PTHREAD_MUTEX_RECURSIVE</code>（递归锁）。</li>
 </ul>
 <hr>
-<h2 id="读写锁-rwlock">
+<h3 id="读写锁-rwlock">
   读写锁 (rwlock)
   <a class="heading-link" href="#%e8%af%bb%e5%86%99%e9%94%81-rwlock">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;pthread.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">pthread_rwlock_t</span> <span class="n">rwlock</span> <span class="o">=</span> <span class="n">PTHREAD_RWLOCK_INITIALIZER</span><span class="p">;</span>
@@ -929,13 +929,13 @@
 </span></span></code></pre></div><p><strong>功能</strong>：允许多个读者并发访问，写者独占。<code>rdlock</code> 可多个线程同时持有，<code>wrlock</code> 写者独占。<code>unlock</code> 统一释放（无论读锁写锁）。</p>
 <p><strong>注意</strong>：写者优先还是读者优先由实现决定（可能导致写者饥饿）。大量写操作的场景读写锁不如互斥锁——读写锁内部开销更大。<code>tryrdlock</code>/<code>trywrlock</code> 不阻塞，失败返回 <code>EBUSY</code>。</p>
 <hr>
-<h2 id="条件变量-cond">
+<h3 id="条件变量-cond">
   条件变量 (cond)
   <a class="heading-link" href="#%e6%9d%a1%e4%bb%b6%e5%8f%98%e9%87%8f-cond">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;pthread.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">pthread_cond_t</span> <span class="n">cond</span> <span class="o">=</span> <span class="n">PTHREAD_COND_INITIALIZER</span><span class="p">;</span>
@@ -956,13 +956,13 @@
 <li><code>signal</code> 后要不要立即 <code>unlock</code>？先 signal 再 unlock 更高效（被唤醒线程不需再次睡眠）。</li>
 </ul>
 <hr>
-<h2 id="posix-信号量-sem">
+<h3 id="posix-信号量-sem">
   POSIX 信号量 (sem)
   <a class="heading-link" href="#posix-%e4%bf%a1%e5%8f%b7%e9%87%8f-sem">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;semaphore.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">sem_init</span><span class="p">(</span><span class="kt">sem_t</span> <span class="o">*</span><span class="n">sem</span><span class="p">,</span> <span class="kt">int</span> <span class="n">pshared</span><span class="p">,</span> <span class="kt">unsigned</span> <span class="kt">int</span> <span class="n">value</span><span class="p">);</span>
@@ -972,13 +972,13 @@
 </span></span></code></pre></div><p><strong>功能</strong>：<code>sem_wait</code>（P 操作）对信号量减 1，若值为 0 则阻塞；<code>sem_post</code>（V 操作）加 1。<code>pshared=0</code> 表示线程间共享，<code>pshared≠0</code> 表示进程间共享（需放在共享内存中）。</p>
 <p><strong>注意</strong>：链接需加 <code>-pthread</code>。信号量和条件变量的关键区别：条件变量需要 mutex 配合，信号量自带计数；条件变量适合通知模式，信号量适合资源计数（如连接池）。<code>sem_wait</code> 可能被信号中断。</p>
 <hr>
-<h2 id="线程综合示例生产者-消费者">
+<h3 id="线程综合示例生产者-消费者">
   线程综合示例：生产者-消费者
   <a class="heading-link" href="#%e7%ba%bf%e7%a8%8b%e7%bb%bc%e5%90%88%e7%a4%ba%e4%be%8b%e7%94%9f%e4%ba%a7%e8%80%85-%e6%b6%88%e8%b4%b9%e8%80%85">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;stdio.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;pthread.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
@@ -1035,20 +1035,20 @@
 <p><strong>要点回顾</strong>：① <code>pthread_cond_wait</code> 前必须拿到 mutex；② 判断条件必用 <code>while</code> 防虚假唤醒；③ 先 signal 再 unlock 更优（被唤醒线程不需二次睡眠）；④ 每个线程必须 <code>join</code> 或 <code>detach</code>；⑤ 编译需加 <code>-pthread</code>。</p>
 </blockquote>
 <hr>
-<h1 id="网络编程">
+<h2 id="网络编程">
   网络编程
   <a class="heading-link" href="#%e7%bd%91%e7%bb%9c%e7%bc%96%e7%a8%8b">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
-<h2 id="字节序转换--htonl--htons--ntohl--ntohs">
+</h2>
+<h3 id="字节序转换--htonl--htons--ntohl--ntohs">
   字节序转换 — htonl / htons / ntohl / ntohs
   <a class="heading-link" href="#%e5%ad%97%e8%8a%82%e5%ba%8f%e8%bd%ac%e6%8d%a2--htonl--htons--ntohl--ntohs">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;arpa/inet.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">uint32_t</span> <span class="nf">htonl</span><span class="p">(</span><span class="kt">uint32_t</span> <span class="n">hostlong</span><span class="p">);</span>   <span class="c1">// Host to Network Long (32 位)
@@ -1057,26 +1057,26 @@
 </span></span></span><span class="line"><span class="cl"><span class="kt">uint16_t</span> <span class="nf">ntohs</span><span class="p">(</span><span class="kt">uint16_t</span> <span class="n">netshort</span><span class="p">);</span>   <span class="c1">// Network to Host Short
 </span></span></span></code></pre></div><p><strong>功能</strong>：在主机字节序和网络字节序（大端）之间转换。网络传输中多字节整数<strong>必须</strong>用大端序。</p>
 <p><strong>注意</strong>：x86 是小端，<code>htonl(1)</code> → <code>0x01000000</code>；大端机器上这些函数是空操作。端口和 IP 赋值前必须转换，接收后必须转回来。大端也叫&quot;网络字节序&quot;。</p>
-<h2 id="地址转换--inet_pton--inet_ntop">
+<h3 id="地址转换--inet_pton--inet_ntop">
   地址转换 — inet_pton / inet_ntop
   <a class="heading-link" href="#%e5%9c%b0%e5%9d%80%e8%bd%ac%e6%8d%a2--inet_pton--inet_ntop">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;arpa/inet.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">inet_pton</span><span class="p">(</span><span class="kt">int</span> <span class="n">af</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">src</span><span class="p">,</span> <span class="kt">void</span> <span class="o">*</span><span class="n">dst</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="nf">inet_ntop</span><span class="p">(</span><span class="kt">int</span> <span class="n">af</span><span class="p">,</span> <span class="k">const</span> <span class="kt">void</span> <span class="o">*</span><span class="n">src</span><span class="p">,</span> <span class="kt">char</span> <span class="o">*</span><span class="n">dst</span><span class="p">,</span> <span class="kt">socklen_t</span> <span class="n">size</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：<code>inet_pton</code>（presentation to numeric）将 IP 字符串如 <code>&quot;192.168.1.1&quot;</code> 转为二进制（<code>struct in_addr</code>）。<code>inet_ntop</code> 做反向转换。<code>af</code> 取 <code>AF_INET</code>（IPv4）或 <code>AF_INET6</code>（IPv6）。</p>
 <p><strong>注意</strong>：<code>inet_pton</code> 返回 1=成功、0=格式无效、-1=af 不支持。<code>inet_ntop</code> 的 <code>size</code> 建议用 <code>INET_ADDRSTRLEN</code>（16）或 <code>INET6_ADDRSTRLEN</code>（46）。<strong>不要用已过时的</strong> <code>inet_addr</code>/<code>inet_ntoa</code>（不支持 IPv6，非线程安全）。</p>
-<h2 id="socket--创建套接字">
+<h3 id="socket--创建套接字">
   socket — 创建套接字
   <a class="heading-link" href="#socket--%e5%88%9b%e5%bb%ba%e5%a5%97%e6%8e%a5%e5%ad%97">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/socket.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
@@ -1106,65 +1106,65 @@
 	</tbody>
 </table>
 <p><strong>注意</strong>：返回的 fd 默认为阻塞模式。需非阻塞时用 <code>fcntl(fd, F_SETFL, O_NONBLOCK)</code> 或创建时传入 <code>SOCK_NONBLOCK</code> 标志。</p>
-<h2 id="bind--绑定地址到套接字">
+<h3 id="bind--绑定地址到套接字">
   bind — 绑定地址到套接字
   <a class="heading-link" href="#bind--%e7%bb%91%e5%ae%9a%e5%9c%b0%e5%9d%80%e5%88%b0%e5%a5%97%e6%8e%a5%e5%ad%97">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/socket.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">bind</span><span class="p">(</span><span class="kt">int</span> <span class="n">sockfd</span><span class="p">,</span> <span class="k">const</span> <span class="k">struct</span> <span class="n">sockaddr</span> <span class="o">*</span><span class="n">addr</span><span class="p">,</span> <span class="kt">socklen_t</span> <span class="n">addrlen</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：将 socket 绑定到指定的 IP 和端口。服务端必调，客户端可省略（由内核自动分配临时端口）。</p>
 <p><strong>注意</strong>：绑定特权端口（&lt;1024）需 root。<code>bind</code> 失败常见原因——端口已被占用（<code>EADDRINUSE</code>）。设置 <code>SO_REUSEADDR</code> 可在 <code>TIME_WAIT</code> 后立即重用端口。</p>
-<h2 id="listen--开始监听">
+<h3 id="listen--开始监听">
   listen — 开始监听
   <a class="heading-link" href="#listen--%e5%bc%80%e5%a7%8b%e7%9b%91%e5%90%ac">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/socket.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">listen</span><span class="p">(</span><span class="kt">int</span> <span class="n">sockfd</span><span class="p">,</span> <span class="kt">int</span> <span class="n">backlog</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：将 socket 标记为被动模式，准备接受连接。<code>backlog</code> 指定已完成连接队列（accept queue）的最大长度。</p>
 <p><strong>注意</strong>：内核维护两个队列——未完成握手队列（syn queue）和已完成握手队列（accept queue）。<code>backlog</code> 仅影响后者。<code>/proc/sys/net/core/somaxconn</code> 是系统范围的 <code>backlog</code> 上限。调用 <code>listen</code> 前必须先 <code>bind</code>。</p>
-<h2 id="accept--接受连接">
+<h3 id="accept--接受连接">
   accept — 接受连接
   <a class="heading-link" href="#accept--%e6%8e%a5%e5%8f%97%e8%bf%9e%e6%8e%a5">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/socket.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">accept</span><span class="p">(</span><span class="kt">int</span> <span class="n">sockfd</span><span class="p">,</span> <span class="k">struct</span> <span class="n">sockaddr</span> <span class="o">*</span><span class="n">addr</span><span class="p">,</span> <span class="kt">socklen_t</span> <span class="o">*</span><span class="n">addrlen</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：从 accept 队列中取出一个已完成的连接，返回新的 socket fd（用于与客户端通信）。<code>addr</code> 和 <code>addrlen</code> 可获取客户端地址（不关心可传 NULL）。</p>
 <p><strong>注意</strong>：返回的新 fd 和监听 fd 是<strong>两个不同的 fd</strong>。监听 fd 持续存在接受后续连接；新 fd 仅用于与该客户端通信，用完后 <code>close</code>。若 accept 队列为空且 socket 为阻塞模式，<code>accept</code> 会阻塞。</p>
-<h2 id="connect--发起连接">
+<h3 id="connect--发起连接">
   connect — 发起连接
   <a class="heading-link" href="#connect--%e5%8f%91%e8%b5%b7%e8%bf%9e%e6%8e%a5">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/socket.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">connect</span><span class="p">(</span><span class="kt">int</span> <span class="n">sockfd</span><span class="p">,</span> <span class="k">const</span> <span class="k">struct</span> <span class="n">sockaddr</span> <span class="o">*</span><span class="n">addr</span><span class="p">,</span> <span class="kt">socklen_t</span> <span class="n">addrlen</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：客户端向服务端发起连接。TCP 下完成三次握手。成功返回 0，失败返回 -1。</p>
 <p><strong>注意</strong>：阻塞模式下 <code>connect</code> 超时由内核决定（通常约 20 秒）。非阻塞 socket 上 <code>connect</code> 立即返回 -1 且 <code>errno = EINPROGRESS</code>，之后用 <code>select</code>/<code>poll</code>/<code>epoll</code> 检测可写即可。连接失败后 socket 不可再 connect，需重新创建。</p>
-<h2 id="send--recv--tcp-收发数据">
+<h3 id="send--recv--tcp-收发数据">
   send / recv — TCP 收发数据
   <a class="heading-link" href="#send--recv--tcp-%e6%94%b6%e5%8f%91%e6%95%b0%e6%8d%ae">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/socket.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
@@ -1195,13 +1195,13 @@
 	</tbody>
 </table>
 <p><strong>注意</strong>：<strong>必须循环收发</strong>——TCP 不保证一次调用收/发完所有数据。和 <code>read</code>/<code>write</code> 一样，返回值可能少于请求量（部分读/部分写）。<code>flags</code> 一般传 0。</p>
-<h2 id="sendto--recvfrom--udp-收发数据">
+<h3 id="sendto--recvfrom--udp-收发数据">
   sendto / recvfrom — UDP 收发数据
   <a class="heading-link" href="#sendto--recvfrom--udp-%e6%94%b6%e5%8f%91%e6%95%b0%e6%8d%ae">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/socket.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
@@ -1289,13 +1289,13 @@
 </span></span></code></pre></div><blockquote>
 <p><strong>关键点</strong>：① <code>recvfrom</code> 的 <code>addrlen</code> 必须先初始化为 <code>sizeof(sockaddr_in)</code>；② UDP 一个数据报对应一条消息，<strong>不需要</strong>像 TCP 那样循环收/发；③ 用同一个 socket 可以给不同客户端分别回包（无连接）。</p>
 </blockquote>
-<h2 id="setsockopt--设置套接字选项">
+<h3 id="setsockopt--设置套接字选项">
   setsockopt — 设置套接字选项
   <a class="heading-link" href="#setsockopt--%e8%ae%be%e7%bd%ae%e5%a5%97%e6%8e%a5%e5%ad%97%e9%80%89%e9%a1%b9">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/socket.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
@@ -1330,26 +1330,26 @@
 	</tbody>
 </table>
 <p><strong>注意</strong>：<code>SO_REUSEADDR</code> 必须在 <code>bind</code> 前设置。所有 TCP 服务端<strong>都应设置</strong>此选项，否则服务重启需等 <code>TIME_WAIT</code>（2MSL ≈ 60 秒）。</p>
-<h2 id="shutdown--半关闭连接">
+<h3 id="shutdown--半关闭连接">
   shutdown — 半关闭连接
   <a class="heading-link" href="#shutdown--%e5%8d%8a%e5%85%b3%e9%97%ad%e8%bf%9e%e6%8e%a5">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/socket.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">shutdown</span><span class="p">(</span><span class="kt">int</span> <span class="n">sockfd</span><span class="p">,</span> <span class="kt">int</span> <span class="n">how</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：关闭 socket 的单向或双向通信，不释放 fd。<code>close</code> 关闭 fd 并减少引用计数（多进程共享时不会立即关闭连接），<code>shutdown</code> 直接操作连接无关引用计数。</p>
 <p><strong><code>how</code> 取值</strong>：<code>SHUT_RD</code>（关读）、<code>SHUT_WR</code>（关写，对端收到 EOF）、<code>SHUT_RDWR</code>（全部关闭）。</p>
 <p><strong>注意</strong>：<code>close</code> vs <code>shutdown</code>——想立即给对方发 FIN 用 <code>shutdown</code>，想释放 fd 用 <code>close</code>。即使 <code>dup</code> 了 fd，<code>shutdown</code> 也会立即关闭连接。</p>
-<h2 id="select--io-多路复用">
+<h3 id="select--io-多路复用">
   select — I/O 多路复用
   <a class="heading-link" href="#select--io-%e5%a4%9a%e8%b7%af%e5%a4%8d%e7%94%a8">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/select.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">select</span><span class="p">(</span><span class="kt">int</span> <span class="n">nfds</span><span class="p">,</span> <span class="n">fd_set</span> <span class="o">*</span><span class="n">readfds</span><span class="p">,</span> <span class="n">fd_set</span> <span class="o">*</span><span class="n">writefds</span><span class="p">,</span>
@@ -1367,13 +1367,13 @@
 <li><code>select</code> 会<strong>修改</strong>传入的 <code>fd_set</code>——每次调用前必须用 <code>FD_ZERO</code>/<code>FD_SET</code> 重新设置。</li>
 <li>被信号中断返回 -1 且 <code>errno = EINTR</code>（即使 <code>SA_RESTART</code> 也不会自动重启 <code>select</code>）。</li>
 </ul>
-<h2 id="poll--io-多路复用">
+<h3 id="poll--io-多路复用">
   poll — I/O 多路复用
   <a class="heading-link" href="#poll--io-%e5%a4%9a%e8%b7%af%e5%a4%8d%e7%94%a8">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;poll.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">poll</span><span class="p">(</span><span class="k">struct</span> <span class="n">pollfd</span> <span class="o">*</span><span class="n">fds</span><span class="p">,</span> <span class="kt">nfds_t</span> <span class="n">nfds</span><span class="p">,</span> <span class="kt">int</span> <span class="n">timeout</span><span class="p">);</span>
@@ -1428,13 +1428,13 @@
 <li>被信号中断返回 -1 且 <code>errno = EINTR</code>（<code>SA_RESTART</code> 不会自动重启 <code>poll</code>）。</li>
 </ul>
 <hr>
-<h2 id="epoll--io-多路复用">
+<h3 id="epoll--io-多路复用">
   epoll — I/O 多路复用
   <a class="heading-link" href="#epoll--io-%e5%a4%9a%e8%b7%af%e5%a4%8d%e7%94%a8">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/epoll.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">epoll_create</span><span class="p">(</span><span class="kt">int</span> <span class="n">size</span><span class="p">);</span>                <span class="c1">// 已过时，保留 size 仅兼容
@@ -1529,13 +1529,13 @@
 <li><strong>管道/套接字对端关闭与 EPOLLHUP/EPOLLRDHUP</strong>：对端 <code>close</code> 或 <code>shutdown</code> 时，epoll 会将 <code>EPOLLHUP</code>（完全关闭）或 <code>EPOLLRDHUP</code>（半关闭）与 <code>EPOLLIN</code> 同时报告。若同时监听了 <code>EPOLLOUT</code>，也可能触发可写。推荐始终关注 <code>EPOLLRDHUP</code> 以精确识别半关闭。</li>
 </ul>
 <hr>
-<h2 id="select--poll--epoll-对比">
+<h3 id="select--poll--epoll-对比">
   select / poll / epoll 对比
   <a class="heading-link" href="#select--poll--epoll-%e5%af%b9%e6%af%94">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <table>
 	<thead>
 			<tr>
@@ -1603,13 +1603,13 @@
 	</tbody>
 </table>
 <hr>
-<h2 id="sockaddr-结构体用法">
+<h3 id="sockaddr-结构体用法">
   sockaddr 结构体用法
   <a class="heading-link" href="#sockaddr-%e7%bb%93%e6%9e%84%e4%bd%93%e7%94%a8%e6%b3%95">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;netinet/in.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">struct</span> <span class="n">sockaddr_in</span> <span class="n">addr</span><span class="p">;</span>
@@ -1624,13 +1624,13 @@
 <p><strong>注意</strong>：<code>sockaddr_in</code> 定义在 <code>&lt;netinet/in.h&gt;</code>，传给 <code>bind</code>/<code>connect</code>/<code>accept</code> 时必须强转为 <code>(struct sockaddr *)</code>。<strong>必须先 <code>memset</code> 清零</strong>，否则 <code>sin_zero</code> 中的垃圾值会导致 <code>bind</code> 失败。</p>
 </blockquote>
 <hr>
-<h2 id="网络综合示例tcp-echo-服务端">
+<h3 id="网络综合示例tcp-echo-服务端">
   网络综合示例：TCP Echo 服务端
   <a class="heading-link" href="#%e7%bd%91%e7%bb%9c%e7%bb%bc%e5%90%88%e7%a4%ba%e4%be%8btcp-echo-%e6%9c%8d%e5%8a%a1%e7%ab%af">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;stdio.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;string.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
@@ -1693,20 +1693,20 @@
 <p><strong>要点回顾</strong>：① <code>SO_REUSEADDR</code> 必须在 <code>bind</code> 之前设置；② 端口和地址赋值必须用 <code>htons</code>/<code>htonl</code>；③ <code>select</code> 每次调用前需重建 <code>fd_set</code>（因为会被修改）；④ <code>nfds = maxfd + 1</code>；⑤ <code>recv</code> 返回 0 表示对端关闭连接；⑥ <code>inet_ntop</code> 用于日志/调试输出 IP。</p>
 </blockquote>
 <hr>
-<h1 id="文件-io">
+<h2 id="文件-io">
   文件 I/O
   <a class="heading-link" href="#%e6%96%87%e4%bb%b6-io">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
-<h2 id="open--打开创建文件">
+</h2>
+<h3 id="open--打开创建文件">
   open — 打开/创建文件
   <a class="heading-link" href="#open--%e6%89%93%e5%bc%80%e5%88%9b%e5%bb%ba%e6%96%87%e4%bb%b6">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/stat.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;fcntl.h&gt;</span><span class="cp">
@@ -1716,49 +1716,49 @@
 </span></span></code></pre></div><p><strong>功能</strong>：返回文件描述符，失败返回 <code>-1</code> 并设置 <code>errno</code>。</p>
 <p><strong>常用 flags</strong>：<code>O_RDONLY</code>, <code>O_WRONLY</code>, <code>O_RDWR</code>, <code>O_CREAT</code>, <code>O_TRUNC</code>, <code>O_APPEND</code>, <code>O_NONBLOCK</code>。</p>
 <p><strong>注意</strong>：<code>O_CREAT</code> 时必须给出第三个参数 <code>mode</code>（如 0644），否则权限不确定。<code>mode</code> 受 <code>umask</code> 影响。</p>
-<h2 id="close--关闭文件描述符">
+<h3 id="close--关闭文件描述符">
   close — 关闭文件描述符
   <a class="heading-link" href="#close--%e5%85%b3%e9%97%ad%e6%96%87%e4%bb%b6%e6%8f%8f%e8%bf%b0%e7%ac%a6">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">close</span><span class="p">(</span><span class="kt">int</span> <span class="n">fd</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：关闭 fd，释放内核资源。成功返回 0，失败返回 <code>-1</code>。</p>
 <p><strong>注意</strong>：一定要检查返回值——NFS 上的 close 可能失败（数据未刷盘）。多次 close 同一个 fd 是 bug。</p>
-<h2 id="read--读文件">
+<h3 id="read--读文件">
   read — 读文件
   <a class="heading-link" href="#read--%e8%af%bb%e6%96%87%e4%bb%b6">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">ssize_t</span> <span class="nf">read</span><span class="p">(</span><span class="kt">int</span> <span class="n">fd</span><span class="p">,</span> <span class="kt">void</span> <span class="o">*</span><span class="n">buf</span><span class="p">,</span> <span class="kt">size_t</span> <span class="n">count</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：从 fd 读最多 <code>count</code> 字节到 <code>buf</code>。返回实际读取字节数，0 表示 EOF，<code>-1</code> 出错。</p>
 <p><strong>注意</strong>：返回的字节数<strong>可以少于</strong>请求数（普通文件遇到 EOF、pipe/socket 部分数据到达、被信号中断）。必须循环读到期望的量。被信号中断时 <code>errno = EINTR</code>，见&quot;慢速系统调用与信号&quot;节。</p>
-<h2 id="write--写文件">
+<h3 id="write--写文件">
   write — 写文件
   <a class="heading-link" href="#write--%e5%86%99%e6%96%87%e4%bb%b6">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">ssize_t</span> <span class="nf">write</span><span class="p">(</span><span class="kt">int</span> <span class="n">fd</span><span class="p">,</span> <span class="k">const</span> <span class="kt">void</span> <span class="o">*</span><span class="n">buf</span><span class="p">,</span> <span class="kt">size_t</span> <span class="n">count</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：向 fd 写最多 <code>count</code> 字节。返回实际写入字节数，<code>-1</code> 出错。</p>
 <p><strong>注意</strong>：和 read 一样，返回值可能少（磁盘满、信号中断）。写 pipe/socket 时可能写不满。同样需要循环写。</p>
-<h2 id="lseek--移动文件偏移">
+<h3 id="lseek--移动文件偏移">
   lseek — 移动文件偏移
   <a class="heading-link" href="#lseek--%e7%a7%bb%e5%8a%a8%e6%96%87%e4%bb%b6%e5%81%8f%e7%a7%bb">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
@@ -1770,13 +1770,13 @@
 <li><code>SEEK_END</code> — 从文件末尾偏移</li>
 </ul>
 <p><strong>注意</strong>：对 pipe、socket、tty 调用 lseek 会失败（<code>ESPIPE</code>）。<code>lseek</code> 超过文件末尾再写入会产生&quot;空洞文件&quot;（hole，占元数据不占磁盘）。</p>
-<h2 id="truncate--ftruncate--截断文件">
+<h3 id="truncate--ftruncate--截断文件">
   truncate / ftruncate — 截断文件
   <a class="heading-link" href="#truncate--ftruncate--%e6%88%aa%e6%96%ad%e6%96%87%e4%bb%b6">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
@@ -1785,20 +1785,20 @@
 </span></span></code></pre></div><p><strong>功能</strong>：将文件截断到指定长度。超出的数据丢失。<code>truncate</code> 用路径，<code>ftruncate</code> 用 fd（需要打开为可写）。</p>
 <p><strong>注意</strong>：不可逆操作。如果 <code>length</code> 大于原文件，文件被扩展（扩展部分填 0，形成空洞）。</p>
 <hr>
-<h1 id="文件描述符控制">
+<h2 id="文件描述符控制">
   文件描述符控制
   <a class="heading-link" href="#%e6%96%87%e4%bb%b6%e6%8f%8f%e8%bf%b0%e7%ac%a6%e6%8e%a7%e5%88%b6">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
-<h2 id="fcntl--文件描述符控制">
+</h2>
+<h3 id="fcntl--文件描述符控制">
   fcntl — 文件描述符控制
   <a class="heading-link" href="#fcntl--%e6%96%87%e4%bb%b6%e6%8f%8f%e8%bf%b0%e7%ac%a6%e6%8e%a7%e5%88%b6">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;fcntl.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
@@ -1810,13 +1810,13 @@
 <li><code>F_GETFD</code> / <code>F_SETFD</code>：获取/设置 fd 标志（目前只有 <code>FD_CLOEXEC</code>）</li>
 </ul>
 <p><strong>注意</strong>：设置 <code>O_NONBLOCK</code> 等标志时，必须先 <code>F_GETFL</code> 再 <strong>按位或</strong> 后再 <code>F_SETFL</code>，不能直接覆盖，否则其他标志丢失。</p>
-<h2 id="dup--dup2--复制文件描述符">
+<h3 id="dup--dup2--复制文件描述符">
   dup / dup2 — 复制文件描述符
   <a class="heading-link" href="#dup--dup2--%e5%a4%8d%e5%88%b6%e6%96%87%e4%bb%b6%e6%8f%8f%e8%bf%b0%e7%ac%a6">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">dup</span><span class="p">(</span><span class="kt">int</span> <span class="n">oldfd</span><span class="p">);</span>
@@ -1826,20 +1826,20 @@
 <strong>dup2</strong> — 指定新 fd 号码；若 <code>newfd</code> 已打开则先关闭它。若 <code>oldfd == newfd</code>，直接返回 <code>newfd</code>，不关闭。</p>
 <p><strong>注意</strong>：<code>dup2</code> 的 close + dup 是<strong>原子的</strong>（这很重要，避免竞态）。二者不共享 <code>FD_CLOEXEC</code> 标志。常用于 <code>fork+exec</code> 前实现 I/O 重定向：<code>dup2(fd, STDOUT_FILENO)</code>。</p>
 <hr>
-<h1 id="文件元数据">
+<h2 id="文件元数据">
   文件元数据
   <a class="heading-link" href="#%e6%96%87%e4%bb%b6%e5%85%83%e6%95%b0%e6%8d%ae">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
-<h2 id="stat--lstat--fstat--获取文件信息">
+</h2>
+<h3 id="stat--lstat--fstat--获取文件信息">
   stat / lstat / fstat — 获取文件信息
   <a class="heading-link" href="#stat--lstat--fstat--%e8%8e%b7%e5%8f%96%e6%96%87%e4%bb%b6%e4%bf%a1%e6%81%af">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/stat.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
@@ -1850,13 +1850,13 @@
 </span></span></code></pre></div><p><strong>功能</strong>：获取文件元数据（大小、权限、inode、时间戳等）。</p>
 <p><strong><code>stat</code> vs <code>lstat</code></strong>：如果 path 是符号链接，<code>stat</code> 返回链接目标的信息，<code>lstat</code> 返回链接自身的信息。</p>
 <p><strong>注意</strong>：<code>struct stat</code> 中时间字段（<code>st_mtime</code> 等）有的是 <code>time_t</code>，用 <code>difftime()</code> 比较。</p>
-<h2 id="link--unlink--硬链接操作">
+<h3 id="link--unlink--硬链接操作">
   link / unlink — 硬链接操作
   <a class="heading-link" href="#link--unlink--%e7%a1%ac%e9%93%be%e6%8e%a5%e6%93%8d%e4%bd%9c">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">link</span><span class="p">(</span><span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">oldpath</span><span class="p">,</span> <span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">newpath</span><span class="p">);</span>
@@ -1865,20 +1865,20 @@
 <strong>unlink</strong> — 删除目录项；当硬链接计数归零且无进程打开文件时，文件被真正删除。</p>
 <p><strong>注意</strong>：<code>unlink</code> 不能删目录（用 <code>rmdir</code>）。硬链接不能跨文件系统、不能链接目录（root 也不行）。<code>unlink</code> 不检查文件内容是否被占用，靠引用计数。</p>
 <hr>
-<h1 id="目录操作">
+<h2 id="目录操作">
   目录操作
   <a class="heading-link" href="#%e7%9b%ae%e5%bd%95%e6%93%8d%e4%bd%9c">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
-<h2 id="opendir--closedir--readdir--目录操作">
+</h2>
+<h3 id="opendir--closedir--readdir--目录操作">
   opendir / closedir / readdir — 目录操作
   <a class="heading-link" href="#opendir--closedir--readdir--%e7%9b%ae%e5%bd%95%e6%93%8d%e4%bd%9c">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;dirent.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
@@ -1889,45 +1889,45 @@
 <p><strong>dirent 关键字段</strong>：<code>d_name</code>（文件名），<code>d_ino</code>（inode 号），<code>d_type</code>（文件类型，有些文件系统不支持）。</p>
 <p><strong>注意</strong>：<code>readdir</code> 返回的指针可能被下一次调用覆盖，<strong>不是线程安全的</strong>。目录读取顺序无保证。</p>
 <hr>
-<h1 id="进程间通信-ipc">
+<h2 id="进程间通信-ipc">
   进程间通信 (IPC)
   <a class="heading-link" href="#%e8%bf%9b%e7%a8%8b%e9%97%b4%e9%80%9a%e4%bf%a1-ipc">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
-<h2 id="pipe--创建匿名管道">
+</h2>
+<h3 id="pipe--创建匿名管道">
   pipe — 创建匿名管道
   <a class="heading-link" href="#pipe--%e5%88%9b%e5%bb%ba%e5%8c%bf%e5%90%8d%e7%ae%a1%e9%81%93">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">pipe</span><span class="p">(</span><span class="kt">int</span> <span class="n">pipefd</span><span class="p">[</span><span class="mi">2</span><span class="p">]);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：创建单向数据通道。<code>pipefd[0]</code> 读端，<code>pipefd[1]</code> 写端。成功返回 0。</p>
 <p><strong>注意</strong>：只能用于父子/兄弟进程（通过 <code>fork</code> 继承 fd）。读空 pipe 会阻塞到有数据或写端全部关闭。写满 pipe（通常 64KB）会阻塞。所有写端关闭后，<code>read</code> 返回 0（EOF）。所有读端关闭后，<code>write</code> 触发 <code>SIGPIPE</code>（默认动作是终止进程）。</p>
-<h2 id="mkfifo--创建命名管道-fifo">
+<h3 id="mkfifo--创建命名管道-fifo">
   mkfifo — 创建命名管道 (FIFO)
   <a class="heading-link" href="#mkfifo--%e5%88%9b%e5%bb%ba%e5%91%bd%e5%90%8d%e7%ae%a1%e9%81%93-fifo">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/types.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/stat.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="nf">mkfifo</span><span class="p">(</span><span class="k">const</span> <span class="kt">char</span> <span class="o">*</span><span class="n">pathname</span><span class="p">,</span> <span class="kt">mode_t</span> <span class="n">mode</span><span class="p">);</span>
 </span></span></code></pre></div><p><strong>功能</strong>：创建有文件名的管道，任意进程可通过路径打开，不限于父子关系。<code>mode</code> 受 <code>umask</code> 限制。</p>
 <p><strong>注意</strong>：<code>open</code> FIFO 时，以 <code>O_RDONLY</code> 打开会阻塞直到有进程以写打开（反之亦然）。<code>O_NONBLOCK</code> 可避免阻塞。FIFO 数据不落盘——文件只是命名入口，内核中的缓冲区才存数据。</p>
-<h2 id="unix-domain-socket--本地进程间通信">
+<h3 id="unix-domain-socket--本地进程间通信">
   Unix Domain Socket — 本地进程间通信
   <a class="heading-link" href="#unix-domain-socket--%e6%9c%ac%e5%9c%b0%e8%bf%9b%e7%a8%8b%e9%97%b4%e9%80%9a%e4%bf%a1">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/un.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">struct</span> <span class="n">sockaddr_un</span> <span class="p">{</span>
@@ -1935,13 +1935,13 @@
 </span></span><span class="line"><span class="cl">    <span class="kt">char</span>        <span class="n">sun_path</span><span class="p">[</span><span class="mi">108</span><span class="p">];</span> <span class="cm">/* socket 文件路径（Linux），其他系统可能更短 */</span>
 </span></span><span class="line"><span class="cl"><span class="p">};</span>
 </span></span></code></pre></div><p><strong>功能</strong>：<code>AF_UNIX</code>（又称 <code>AF_LOCAL</code>）域套接字，专门用于同一台机器上的进程间通信。走内核缓冲区，不走网络栈，性能远高于 TCP/UDP loopback。支持 <code>SOCK_STREAM</code>（可靠、有序、面向连接）和 <code>SOCK_DGRAM</code>（数据报，在内核中也是可靠有序的——<strong>不会丢包</strong>）。</p>
-<h3 id="服务端写法sock_stream">
+<h4 id="服务端写法sock_stream">
   服务端写法（SOCK_STREAM）
   <a class="heading-link" href="#%e6%9c%8d%e5%8a%a1%e7%ab%af%e5%86%99%e6%b3%95sock_stream">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h3>
+</h4>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/un.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/socket.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;stddef.h&gt;   // offsetof</span><span class="cp">
@@ -1970,13 +1970,13 @@
 </span></span><span class="line"><span class="cl">    <span class="nf">close</span><span class="p">(</span><span class="n">fd</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">    <span class="nf">unlink</span><span class="p">(</span><span class="n">PATH</span><span class="p">);</span>                                        <span class="c1">// ⑥ 退出时清理文件
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span>
-</span></span></code></pre></div><h3 id="客户端写法sock_stream">
+</span></span></code></pre></div><h4 id="客户端写法sock_stream">
   客户端写法（SOCK_STREAM）
   <a class="heading-link" href="#%e5%ae%a2%e6%88%b7%e7%ab%af%e5%86%99%e6%b3%95sock_stream">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h3>
+</h4>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">int</span> <span class="n">cli</span> <span class="o">=</span> <span class="nf">socket</span><span class="p">(</span><span class="n">AF_UNIX</span><span class="p">,</span> <span class="n">SOCK_STREAM</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">struct</span> <span class="n">sockaddr_un</span> <span class="n">addr</span><span class="p">;</span>
@@ -1987,13 +1987,13 @@
 </span></span><span class="line"><span class="cl"><span class="nf">connect</span><span class="p">(</span><span class="n">cli</span><span class="p">,</span> <span class="p">(</span><span class="k">struct</span> <span class="n">sockaddr</span> <span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">addr</span><span class="p">,</span> <span class="k">sizeof</span><span class="p">(</span><span class="n">addr</span><span class="p">));</span>    <span class="c1">// 连接服务端
 </span></span></span><span class="line"><span class="cl"><span class="c1">// ... read / write ...
 </span></span></span><span class="line"><span class="cl"><span class="nf">close</span><span class="p">(</span><span class="n">cli</span><span class="p">);</span>
-</span></span></code></pre></div><h3 id="sock_dgram-数据报">
+</span></span></code></pre></div><h4 id="sock_dgram-数据报">
   SOCK_DGRAM 数据报
   <a class="heading-link" href="#sock_dgram-%e6%95%b0%e6%8d%ae%e6%8a%a5">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h3>
+</h4>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="c1">// 服务端
 </span></span></span><span class="line"><span class="cl"><span class="kt">int</span> <span class="n">fd</span> <span class="o">=</span> <span class="nf">socket</span><span class="p">(</span><span class="n">AF_UNIX</span><span class="p">,</span> <span class="n">SOCK_DGRAM</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
 </span></span><span class="line"><span class="cl"><span class="k">struct</span> <span class="n">sockaddr_un</span> <span class="n">addr</span><span class="p">;</span>
@@ -2108,20 +2108,20 @@
 	</tbody>
 </table>
 <hr>
-<h1 id="内存映射">
+<h2 id="内存映射">
   内存映射
   <a class="heading-link" href="#%e5%86%85%e5%ad%98%e6%98%a0%e5%b0%84">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
-<h2 id="mmap--映射文件或匿名内存">
+</h2>
+<h3 id="mmap--映射文件或匿名内存">
   mmap — 映射文件或匿名内存
   <a class="heading-link" href="#mmap--%e6%98%a0%e5%b0%84%e6%96%87%e4%bb%b6%e6%88%96%e5%8c%bf%e5%90%8d%e5%86%85%e5%ad%98">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/mman.h&gt;</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="kt">void</span> <span class="o">*</span><span class="nf">mmap</span><span class="p">(</span><span class="kt">void</span> <span class="o">*</span><span class="n">addr</span><span class="p">,</span> <span class="kt">size_t</span> <span class="n">length</span><span class="p">,</span> <span class="kt">int</span> <span class="n">prot</span><span class="p">,</span> <span class="kt">int</span> <span class="n">flags</span><span class="p">,</span> <span class="kt">int</span> <span class="n">fd</span><span class="p">,</span> <span class="kt">off_t</span> <span class="n">offset</span><span class="p">);</span>
@@ -2152,21 +2152,21 @@
 </table>
 <p><strong>注意</strong>：<code>offset</code> 必须是页大小（<code>sysconf(_SC_PAGE_SIZE)</code> 即 4096）的整数倍。映射超过文件大小的区域在访问时收到 <code>SIGBUS</code>。<code>mmap</code> 比 <code>read/write</code> 少一次内核拷贝，大文件随机访问更高效。<code>munmap</code> 或进程结束时映射自动解除。</p>
 <hr>
-<h1 id="pcb进程控制块-task_struct-中与编程相关的重要成员">
+<h2 id="pcb进程控制块-task_struct-中与编程相关的重要成员">
   PCB（进程控制块）— <code>task_struct</code> 中与编程相关的重要成员
   <a class="heading-link" href="#pcb%e8%bf%9b%e7%a8%8b%e6%8e%a7%e5%88%b6%e5%9d%97-task_struct-%e4%b8%ad%e4%b8%8e%e7%bc%96%e7%a8%8b%e7%9b%b8%e5%85%b3%e7%9a%84%e9%87%8d%e8%a6%81%e6%88%90%e5%91%98">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <p>Linux 内核中，每个进程由一个 <code>task_struct</code> 结构体表示（定义在 <code>&lt;linux/sched.h&gt;</code>），即 PCB。内核调度、内存管理、信号处理等都依赖其中的字段。以下列出与系统编程关系最密切的成员：</p>
-<h2 id="进程标识">
+<h3 id="进程标识">
   进程标识
   <a class="heading-link" href="#%e8%bf%9b%e7%a8%8b%e6%a0%87%e8%af%86">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <table>
 	<thead>
 			<tr>
@@ -2192,13 +2192,13 @@
 <blockquote>
 <p><strong>注意</strong>：<code>fork</code> 后子进程 <code>tgid == pid</code>。<code>getpid()</code> 返回 <code>tgid</code>，<code>gettid()</code> 返回内核 <code>pid</code>，二者在线程场景下不同。</p>
 </blockquote>
-<h2 id="进程状态">
+<h3 id="进程状态">
   进程状态
   <a class="heading-link" href="#%e8%bf%9b%e7%a8%8b%e7%8a%b6%e6%80%81">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <table>
 	<thead>
 			<tr>
@@ -2228,13 +2228,13 @@
 <blockquote>
 <p><strong>编程要点</strong>：<code>ps</code> 看到的 <code>D</code> 状态就是 <code>TASK_UNINTERRUPTIBLE</code>，通常进程卡在内核 IO 上。僵尸进程对应 <code>EXIT_ZOMBIE</code>——进程已结束但父进程未 <code>wait()</code>，PCB 未被回收。</p>
 </blockquote>
-<h2 id="调度相关">
+<h3 id="调度相关">
   调度相关
   <a class="heading-link" href="#%e8%b0%83%e5%ba%a6%e7%9b%b8%e5%85%b3">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <table>
 	<thead>
 			<tr>
@@ -2268,13 +2268,13 @@
 <blockquote>
 <p><strong>编程要点</strong>：用户态 <code>nice()</code> / <code>setpriority()</code> 修改 <code>static_prio</code>；<code>sched_setscheduler()</code> 修改 <code>policy</code> 和 <code>rt_priority</code>。<code>/proc/[pid]/sched</code> 可以查看调度信息。</p>
 </blockquote>
-<h2 id="文件与-io">
+<h3 id="文件与-io">
   文件与 IO
   <a class="heading-link" href="#%e6%96%87%e4%bb%b6%e4%b8%8e-io">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <table>
 	<thead>
 			<tr>
@@ -2300,13 +2300,13 @@
 <blockquote>
 <p><strong>编程要点</strong>：<code>fork</code> 后父子共享 <code>files_struct</code>（引用计数 +1），所以 fd 在父子间共享偏移量——除非设置了 <code>FD_CLOEXEC</code>（<code>exec</code> 时关闭）。<code>clone(CLONE_FILES)</code> 决定是否共享文件表。</p>
 </blockquote>
-<h2 id="内存管理">
+<h3 id="内存管理">
   内存管理
   <a class="heading-link" href="#%e5%86%85%e5%ad%98%e7%ae%a1%e7%90%86">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <table>
 	<thead>
 			<tr>
@@ -2328,13 +2328,13 @@
 <blockquote>
 <p><strong>编程要点</strong>：<code>mm-&gt;mmap</code> 是 VMA（<code>vm_area_struct</code>）链表的头，<code>/proc/[pid]/maps</code> 的内容就来自它。<code>mm-&gt;arg_start</code> / <code>arg_end</code> 指向命令行参数；<code>mm-&gt;env_start</code> / <code>env_end</code> 指向环境变量。线程可通过 <code>clone(CLONE_VM)</code> 共享 <code>mm_struct</code>。</p>
 </blockquote>
-<h2 id="信号处理">
+<h3 id="信号处理">
   信号处理
   <a class="heading-link" href="#%e4%bf%a1%e5%8f%b7%e5%a4%84%e7%90%86">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <table>
 	<thead>
 			<tr>
@@ -2364,13 +2364,13 @@
 <blockquote>
 <p><strong>编程要点</strong>：<code>signal-&gt;rlim</code> 是 <code>struct rlimit</code> 数组，用户态 <code>getrlimit</code>/<code>setrlimit</code> 修改的就是它（如 <code>RLIMIT_NOFILE</code>、<code>RLIMIT_STACK</code>）。信号 handler 通过 <code>sighand</code> 设置，<code>/proc/[pid]/status</code> 中 <code>SigCgt</code>/<code>SigBlk</code>/<code>SigIgn</code> 来自这些字段。</p>
 </blockquote>
-<h2 id="时间与统计">
+<h3 id="时间与统计">
   时间与统计
   <a class="heading-link" href="#%e6%97%b6%e9%97%b4%e4%b8%8e%e7%bb%9f%e8%ae%a1">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <table>
 	<thead>
 			<tr>
@@ -2389,13 +2389,13 @@
 			</tr>
 	</tbody>
 </table>
-<h2 id="进程关系">
+<h3 id="进程关系">
   进程关系
   <a class="heading-link" href="#%e8%bf%9b%e7%a8%8b%e5%85%b3%e7%b3%bb">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <table>
 	<thead>
 			<tr>
@@ -2425,13 +2425,13 @@
 <blockquote>
 <p><strong>编程要点</strong>：<code>real_parent != parent</code> 最常见的情形是进程被调试器 <code>ptrace</code> 附加——调试器成为 <code>parent</code>。</p>
 </blockquote>
-<h2 id="其他杂项">
+<h3 id="其他杂项">
   其他杂项
   <a class="heading-link" href="#%e5%85%b6%e4%bb%96%e6%9d%82%e9%a1%b9">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <table>
 	<thead>
 			<tr>
@@ -2477,13 +2477,13 @@
 <blockquote>
 <p><strong>编程要点</strong>：<code>cred</code> 结构中 <code>uid</code>/<code>euid</code>/<code>suid</code> 是 <code>setuid</code> 机制的核心——<code>fork</code> 继承、<code>exec</code> 视 SUID 位变化。<code>rlim</code> 中 <code>RLIMIT_NOFILE</code> 即 <code>ulimit -n</code>，<code>RLIMIT_CORE</code> 控制 core dump 大小。</p>
 </blockquote>
-<h2 id="会话与进程组">
+<h3 id="会话与进程组">
   会话与进程组
   <a class="heading-link" href="#%e4%bc%9a%e8%af%9d%e4%b8%8e%e8%bf%9b%e7%a8%8b%e7%bb%84">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h2>
+</h3>
 <table>
 	<thead>
 			<tr>
@@ -2508,13 +2508,13 @@
 <hr>
 <p><strong>总结</strong>：从用户态编程角度看，<code>task_struct</code> 中我们直接/间接打交道的字段就是 <strong>PID 系列</strong>（fork/exec/wait 的基石）、<strong><code>files</code></strong>（每个 fd 追到这里）、<strong><code>mm</code></strong>（<code>mmap</code>、<code>brk</code>、地址空间的真相）、<strong>信号三件套</strong>（blocked/pending/sighand）、<strong>调度字段</strong>（<code>nice</code>/<code>sched_setscheduler</code> 的真实作用点）。理解这些字段，<code>/proc</code> 下的大部分文件、<code>ps</code>/<code>top</code>/<code>strace</code> 输出背后的含义便一目了然。</p>
 <hr>
-<h1 id="常见头文件总汇">
+<h2 id="常见头文件总汇">
   常见头文件总汇
   <a class="heading-link" href="#%e5%b8%b8%e8%a7%81%e5%a4%b4%e6%96%87%e4%bb%b6%e6%80%bb%e6%b1%87">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;unistd.h&gt;      // read, write, close, lseek, dup, dup2, truncate, ftruncate,</span><span class="cp">
 </span></span></span><span class="line"><span class="cl">                          <span class="c1">// link, unlink, getopt, fork, exec, pipe, alarm, sleep
 </span></span></span><span class="line"><span class="cl"><span class="cp">#include</span> <span class="cpf">&lt;sys/wait.h&gt;    // wait, waitpid</span><span class="cp">

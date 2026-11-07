@@ -190,13 +190,13 @@
 
       <div class="post-content">
         
-        <h1 id="k8s简单记录">
+        <h2 id="k8s简单记录">
   k8s简单记录
   <a class="heading-link" href="#k8s%e7%ae%80%e5%8d%95%e8%ae%b0%e5%bd%95">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <p>一般对于pod 的管理其实就下面几个命令</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubuctl get pods <span class="c1"># -o yaml 或 -o wide</span>
 </span></span><span class="line"><span class="cl">kubuctl describe pod pod-name
@@ -206,13 +206,13 @@
 </span></span><span class="line"><span class="cl">kubuctl delete pod &lt;pod&gt;
 </span></span></code></pre></div><p>对于post-start钩子，其实一般应用不多，主要是向外发通知说自己启动了。
 这个钩子进程如果失败会导致整个容器重启</p>
-<h1 id="namespace和label">
+<h2 id="namespace和label">
   namespace和label
   <a class="heading-link" href="#namespace%e5%92%8clabel">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <p>namespace和label相关的，其实多是管理相关的。
 namespace就是让使用者尽量不误操作的，tag就是打个标签，让使用者好查看和管理的
 这俩个字段在配置文件中都是写在metadata里的</p>

@@ -190,13 +190,27 @@
 
       <div class="post-content">
         
-        <p>一般项目结构：
+        <h2 id="项目结构">
+  项目结构
+  <a class="heading-link" href="#%e9%a1%b9%e7%9b%ae%e7%bb%93%e6%9e%84">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h2>
+<p>一般项目结构：
 .
 ├── build
 ├── install
 ├── log
 └── src
 只有src是自己要写的，其他都是colcon构建的，不要随便改动</p>
+<h2 id="创建-workspace-流程">
+  创建 workspace 流程
+  <a class="heading-link" href="#%e5%88%9b%e5%bb%ba-workspace-%e6%b5%81%e7%a8%8b">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h2>
 <p>一般创建workspace流程
 先用
 rosdep install -i &ndash;from-path src &ndash;rosdistro lyrical -y
@@ -211,6 +225,13 @@ colcon build
 <p>构建好后就要，在shell中使用overlay的workspace了
 source install/local_setup.bash</p>
 <p>注意，假如更改src后，需要重新colcon build时，一定不要在overlay workspace（就是刚刚构建的workspace上），要在更低一层的workspace里构建</p>
+<h2 id="package-构建">
+  package 构建
+  <a class="heading-link" href="#package-%e6%9e%84%e5%bb%ba">
+    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
+    <span class="sr-only">链接到标题</span>
+  </a>
+</h2>
 <p>package构建,在src下
 ros2 pkg create &ndash;build-type ament_cmake &ndash;license Apache-2.0 &lt;package_name&gt;
 记得修改package.xml好发布</p>

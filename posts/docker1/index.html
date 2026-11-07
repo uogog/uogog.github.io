@@ -196,13 +196,13 @@
     <span class="sr-only">链接到标题</span>
   </a>
 </h2>
-<h1 id="docker的基本的一些东西">
+<h2 id="docker的基本的一些东西">
   docker的基本的一些东西
   <a class="heading-link" href="#docker%e7%9a%84%e5%9f%ba%e6%9c%ac%e7%9a%84%e4%b8%80%e4%ba%9b%e4%b8%9c%e8%a5%bf">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <p>docker 里一个dockerfile 就是一个镜像的构建文件，里面写了这个镜像的构建步骤，构建完成后就可以运行这个镜像了</p>
 <p>注意一个镜像可以运行多个容器，容器是镜像的一个实例，容器之间是相互隔离的，可以有不同的环境变量，端口映射等</p>
 <p>主要的docker命令如下：</p>
@@ -263,42 +263,42 @@ image是一个静态的文件系统，包含了运行应用所需的所有文件
 tmpfs和匿名挂载都不常使用。</p>
 <hr>
 <p>如果要在多个容器之间共享数据，那么可以使用相同的挂载目录。</p>
-<h1 id="运行my-ubuntu1容器">
+<h2 id="运行my-ubuntu1容器">
   运行my-ubuntu1容器
   <a class="heading-link" href="#%e8%bf%90%e8%a1%8cmy-ubuntu1%e5%ae%b9%e5%99%a8">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <p>docker run -it &ndash;privileged=true -v /home/doubi/my-ubuntu/host_data:/root/docker_data &ndash;name my-ubuntu1 ubuntu</p>
-<h1 id="运行my-ubuntu2容器">
+<h2 id="运行my-ubuntu2容器">
   运行my-ubuntu2容器
   <a class="heading-link" href="#%e8%bf%90%e8%a1%8cmy-ubuntu2%e5%ae%b9%e5%99%a8">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <p>docker run -it &ndash;privileged=true -v /home/doubi/my-ubuntu/host_data:/root/docker_data &ndash;name my-ubuntu2 ubuntu
 上面运行了两个 ubuntu 容器，使用的是宿主机相同的挂载目录，这样在宿主机修改目录下的内容，会同时同步到两个容器中；同样，在一个容器内修改目录下的内容，也可以同步到宿主机和其他的容器中。</p>
 <p>上面是一种方式，我们还可以使用 &ndash;volumes-from 参数，让一个容器继承另一个容器的卷规则。</p>
 <p>举个栗子：</p>
-<h1 id="运行my-ubuntu1容器-1">
+<h2 id="运行my-ubuntu1容器-1">
   运行my-ubuntu1容器
   <a class="heading-link" href="#%e8%bf%90%e8%a1%8cmy-ubuntu1%e5%ae%b9%e5%99%a8-1">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker run -it --privileged<span class="o">=</span><span class="nb">true</span> <span class="se">\
 </span></span></span><span class="line"><span class="cl">-v /home/doubi/my-ubuntu/host_data:/root/docker_data <span class="se">\
 </span></span></span><span class="line"><span class="cl">--name my-ubuntu1 ubuntu
-</span></span></code></pre></div><h1 id="运行my-ubuntu2容器继承my-ubuntu1容器的卷规则">
+</span></span></code></pre></div><h2 id="运行my-ubuntu2容器继承my-ubuntu1容器的卷规则">
   运行my-ubuntu2容器，继承my-ubuntu1容器的卷规则
   <a class="heading-link" href="#%e8%bf%90%e8%a1%8cmy-ubuntu2%e5%ae%b9%e5%99%a8%e7%bb%a7%e6%89%bfmy-ubuntu1%e5%ae%b9%e5%99%a8%e7%9a%84%e5%8d%b7%e8%a7%84%e5%88%99">
     <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
     <span class="sr-only">链接到标题</span>
   </a>
-</h1>
+</h2>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker run -it --privileged<span class="o">=</span><span class="nb">true</span> <span class="se">\
 </span></span></span><span class="line"><span class="cl">--volumes-from my-ubuntu1 <span class="se">\
 </span></span></span><span class="line"><span class="cl">--name my-ubuntu2 ubuntu
