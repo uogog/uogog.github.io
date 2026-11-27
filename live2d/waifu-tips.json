@@ -1,0 +1,174 @@
+{
+  "models": [
+    {
+      "name": "Hiyori",
+      "paths": [
+        "https://fastly.jsdelivr.net/gh/Live2D/CubismWebSamples@b032ce27e111a228138b9363be408ff24bc7eaa6/Samples/Resources/Hiyori/Hiyori.model3.json"
+      ],
+      "message": "是 Hiyori 哦 ~"
+    }
+  ],
+  "mouseover": [
+    {
+      "selector": "#waifu-tool-hitokoto",
+      "text": ["猜猜我要说些什么？", "要不要听一句一言？"]
+    },
+    {
+      "selector": "#waifu-tool-photo",
+      "text": ["要给我拍照吗？", "记得把我拍得可爱一点～"]
+    },
+    {
+      "selector": "#waifu-tool-info",
+      "text": ["想了解我是怎么被放进来的吗？"]
+    },
+    {
+      "selector": "#waifu-tool-quit",
+      "text": ["要让我先休息一下吗？"]
+    },
+    {
+      "selector": ".menu-item",
+      "text": ["要看看别的页面吗？", "这里可以跳转到其他页面哦～"]
+    },
+    {
+      "selector": ".search input",
+      "text": ["想找什么内容呢？", "输入关键词就能搜索啦～"]
+    },
+    {
+      "selector": ".single-title",
+      "text": ["这篇文章讲的是「{text}」哦～"]
+    },
+    {
+      "selector": ".post-tags a",
+      "text": ["这个标签下还有很多文章呢～"]
+    },
+    {
+      "selector": ".post-nav a",
+      "text": ["要去看看另一篇文章吗？"]
+    },
+    {
+      "selector": "#back-to-top",
+      "text": ["要回到顶部吗？"]
+    },
+    {
+      "selector": ".theme-switch",
+      "text": ["要切换深色模式吗？", "晚上看博客记得开深色模式哦～"]
+    },
+    {
+      "selector": ".links a",
+      "text": ["这是主人的主页哦～"]
+    },
+    {
+      "selector": ".content a",
+      "text": ["这个链接会带你去别的地方哦～"]
+    }
+  ],
+  "click": [
+    {
+      "selector": ".menu-item",
+      "text": ["出发～"]
+    },
+    {
+      "selector": ".post-tags a",
+      "text": ["去看看这个标签吧～"]
+    },
+    {
+      "selector": ".post-nav a",
+      "text": ["去下一篇看看～"]
+    },
+    {
+      "selector": "#back-to-top",
+      "text": ["嗖～回到顶部！"]
+    },
+    {
+      "selector": ".theme-switch",
+      "text": ["换一种颜色看看～"]
+    },
+    {
+      "selector": ".links a",
+      "text": ["要去主人的主页吗？"]
+    }
+  ],
+  "seasons": [
+    {
+      "date": "01/01",
+      "text": "<span>元旦</span>了呢，新的一年又开始了，今年是{year}年～"
+    },
+    {
+      "date": "02/14",
+      "text": "又是一年<span>情人节</span>，{year}年也要开心呀～"
+    },
+    {
+      "date": "05/01",
+      "text": "今天是<span>五一劳动节</span>，计划好假期去哪里了吗～"
+    },
+    {
+      "date": "06/01",
+      "text": "<span>儿童节</span>了呢，快活的时光总是短暂～"
+    },
+    {
+      "date": "09/10",
+      "text": "<span>教师节</span>，记得给老师问声好呀～"
+    },
+    {
+      "date": "10/01",
+      "text": "<span>国庆节</span>到了，为祖国母亲庆生！"
+    },
+    {
+      "date": "12/20-12/31",
+      "text": "这几天是<span>圣诞节</span>，主人准备怎么过呢～"
+    }
+  ],
+  "time": [
+    {
+      "hour": "6-7",
+      "text": "早上好！一日之计在于晨，美好的一天就要开始了～"
+    },
+    {
+      "hour": "8-11",
+      "text": "上午好！工作顺利嘛，不要久坐，多起来走动走动哦！"
+    },
+    {
+      "hour": "12-13",
+      "text": "中午了，工作了一个上午，现在是午餐时间！"
+    },
+    {
+      "hour": "14-17",
+      "text": "午后很容易犯困呢，今天的运动目标完成了吗？"
+    },
+    {
+      "hour": "18-19",
+      "text": "傍晚了！窗外夕阳的景色很美丽呢～"
+    },
+    {
+      "hour": "20-21",
+      "text": "晚上好，今天过得怎么样？"
+    },
+    {
+      "hour": "22-23",
+      "text": ["已经这么晚了呀，早点休息吧，晚安～", "深夜时要爱护眼睛呀！"]
+    },
+    {
+      "hour": "0-5",
+      "text": "你是夜猫子呀？这么晚还不睡觉，明天起得来嘛？"
+    }
+  ],
+  "message": {
+    "default": [
+      "好久不见，今天也要好好学习哦～",
+      "要不要休息一下，喝口水吧？",
+      "我在这里陪着你～"
+    ],
+    "console": "打开控制台是想看看我的小秘密吗？",
+    "copy": "复制了什么好东西，记得注明出处哦～",
+    "visibilitychange": "欢迎回来～",
+    "changeSuccess": "新衣服好看吗？",
+    "changeFail": "我还没有别的衣服呢～",
+    "photo": "拍好啦，是不是很可爱？",
+    "goodbye": "要休息了吗？那我先躲起来啦～",
+    "hitokoto": "这句一言来自「$1」，是 $2 写的哦～",
+    "welcome": "欢迎阅读「$1」",
+    "referrer": "来自 $1 的朋友，你好呀～",
+    "hoverBody": ["别一直盯着我看啦～", "有什么事想问我吗？"],
+    "tapBody": ["呀！被发现了～", "轻一点啦～"]
+  }
+}
