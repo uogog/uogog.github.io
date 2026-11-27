@@ -1,371 +1,287 @@
 <!DOCTYPE html>
-<html lang="zh-cn">
+<html lang="zh-CN" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>systemd 学习 - UOG的BLOG</title><meta name="Description" content="systemd学习,主要看鸟哥的书和arch文档"><meta property="og:url" content="https://uogog.github.io/posts/systemd/">
+    <meta property="og:site_name" content="UOG的BLOG">
+    <meta property="og:title" content="systemd 学习">
+    <meta property="og:description" content="systemd学习,主要看鸟哥的书和arch文档">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+        <meta property="article:section" content="posts">
+        <meta property="article:published_time" content="2026-05-14T11:35:43+08:00">
+        <meta property="article:modified_time" content="2026-05-14T11:35:43+08:00">
+        <meta property="article:tag" content="Systemd">
+        <meta property="article:tag" content="Linux">
+        <meta property="article:tag" content="服务管理">
+    <meta property="og:image" content="https://uogog.github.io/images/avatar.jpg">
 
-<head>
-  <title>
-  systemd 学习 · UOG的BLOG
-</title>
-  <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://uogog.github.io/images/avatar.jpg">
+    <meta name="twitter:title" content="systemd 学习">
+    <meta name="twitter:description" content="systemd学习,主要看鸟哥的书和arch文档">
+<meta name="application-name" content="UOG的BLOG">
+<meta name="apple-mobile-web-app-title" content="UOG的BLOG">
+<meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#212121"><meta name="msapplication-TileColor" content="#ffffff"><link rel="canonical" href="https://uogog.github.io/posts/systemd/" /><link rel="prev" href="https://uogog.github.io/posts/bash_re/" /><link rel="next" href="https://uogog.github.io/posts/langchain1/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="/lib/fontawesome-free/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/fontawesome-free/css/all.min.css"></noscript><link rel="preload" href="/lib/animate/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/animate/animate.min.css"></noscript><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"UOGOG"},"dateModified":"2026-05-14T11:35:43+08:00","datePublished":"2026-05-14T11:35:43+08:00","description":"systemd学习,主要看鸟哥的书和arch文档","genre":"posts","headline":"systemd 学习","image":["https://uogog.github.io/images/avatar.jpg"],"inLanguage":"zh-CN","keywords":"systemd, linux, 服务管理","mainEntityOfPage":{"@id":"https://uogog.github.io/posts/systemd/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":"https://uogog.github.io/images/avatar.jpg","name":"UOGOG"},"url":"https://uogog.github.io/posts/systemd/","wordCount":1624}</script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script>
+          const query = window.matchMedia('(prefers-color-scheme: dark)');
+          function applyTheme() {
+            let theme = window.localStorage?.getItem('theme') || 'dark';
+            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
+            document.body.setAttribute('theme', isDark? 'dark' : 'light');
+            document.body.setAttribute('cfg-theme', theme);
+          }
 
+          applyTheme();
+          query.addEventListener('change', applyTheme);
+        </script>
 
+        <a href="#main-content" class="skip-link">跳到正文</a>
 
-
-<meta name="author" content="UOGOG">
-<meta name="description" content="systemd学习,主要看鸟哥的书和arch文档">
-<meta name="keywords" content="blog,developer,personal">
-
-
-
-	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="systemd 学习">
-	<meta name="twitter:description" content="systemd学习,主要看鸟哥的书和arch文档">
-
-<meta property="og:url" content="https://uogog.github.io/posts/systemd/">
-	<meta property="og:site_name" content="UOG的BLOG">
-	<meta property="og:title" content="systemd 学习">
-	<meta property="og:description" content="systemd学习,主要看鸟哥的书和arch文档">
-	<meta property="og:locale" content="zh_cn">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-05-14T11:35:43+08:00">
-		<meta property="article:modified_time" content="2026-05-14T11:35:43+08:00">
-		<meta property="article:tag" content="Systemd">
-		<meta property="article:tag" content="Linux">
-		<meta property="article:tag" content="服务管理">
-
-
-
-
-<link rel="canonical" href="https://uogog.github.io/posts/systemd/">
-
-
-<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
-
-
-  
-  
-  <link rel="stylesheet" href="/css/coder.min.eb24cf90dc36787516f31b2daef18b57a332c84021386a167d6a040e78be5c1e.css" integrity="sha256-6yTPkNw2eHUW8xstrvGLV6MyyEAhOGoWfWoEDni&#43;XB4=" crossorigin="anonymous" media="screen" />
-
-
-
-
-
-
-  
-    
-    
-    <link rel="stylesheet" href="/css/coder-dark.min.ad48f476275974885bdc03d5251e3cdbe1678c54a63ff772376b0ed2adc468dd.css" integrity="sha256-rUj0didZdIhb3APVJR482&#43;FnjFSmP/dyN2sO0q3EaN0=" crossorigin="anonymous" media="screen" />
-  
-
-
-
- 
-
-
-
-
-<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" sizes="any">
-<link rel="icon" type="image/png" href="/img/favicon.ico" sizes="32x32">
-<link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
-
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
-
-
-
-
-
-
-
-
-
-
-</head>
-
-
-
-
-
-
-<body class="preload-transitions colorscheme-dark">
-  
-<div class="float-container">
-    <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
-    </a>
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="UOG的BLOG">UOG的BLOG</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/posts/"> 博客(Blog) </a><a class="menu-item" href="/about/"> 关于(About) </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+                        <input type="text" placeholder="搜索" id="search-input-desktop" aria-label="搜索">
+                        <button type="button" class="search-button search-toggle link-like" id="search-toggle-desktop" title="搜索" aria-label="搜索">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="search-button search-clear link-like" id="search-clear-desktop" title="清空" aria-label="清空">
+                            <i class="fas fa-times-circle" aria-hidden="true"></i>
+                        </button>
+                        <span class="search-button search-loading" id="search-loading-desktop">
+                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </span><button type="button" class="menu-item theme-switch link-like" title="切换主题" aria-label="切换主题" data-label="切换主题" data-label-auto="跟随系统" data-label-light="浅色" data-label-dark="深色">
+    <i class="fas fa-adjust" aria-hidden="true"></i>
+</button>
 </div>
-
-
-  <main class="wrapper">
-    <nav class="navigation">
-  <section class="container">
-    
-    <a class="navigation-title" href="https://uogog.github.io/">
-      UOG的BLOG
-    </a>
-    
-    
-      <input type="checkbox" id="menu-toggle" />
-      <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
-      </label>
-      <ul class="navigation-list">
-        
-          
-            <li class="navigation-item">
-              <a class="navigation-link " href="/posts/">博客(Blog)</a>
-            </li>
-          
-            <li class="navigation-item">
-              <a class="navigation-link " href="/about/">关于(About)</a>
-            </li>
-          
-        
-        
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="UOG的BLOG">UOG的BLOG</a>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle-mobile" title="菜单" aria-label="菜单" aria-controls="menu-mobile" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <div class="search mobile" id="search-mobile">
+                        <input type="text" placeholder="搜索" id="search-input-mobile" aria-label="搜索">
+                        <button type="button" class="search-button search-toggle link-like" id="search-toggle-mobile" title="搜索" aria-label="搜索">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="search-button search-clear link-like" id="search-clear-mobile" title="清空" aria-label="清空">
+                            <i class="fas fa-times-circle" aria-hidden="true"></i>
+                        </button>
+                        <span class="search-button search-loading" id="search-loading-mobile">
+                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <button type="button" class="search-cancel link-like" id="search-cancel-mobile">
+                        取消
+                    </button>
+                </div><a class="menu-item" href="/posts/" title="">博客(Blog)</a><a class="menu-item" href="/about/" title="">关于(About)</a><button type="button" class="menu-item theme-switch link-like" title="切换主题" aria-label="切换主题" data-label="切换主题" data-label-auto="跟随系统" data-label-light="浅色" data-label-dark="深色">
+    <i class="fas fa-adjust" aria-hidden="true"></i>
+</button>
+</div>
+    </div>
+</header><div class="search-dropdown desktop">
+        <div id="search-dropdown-desktop"></div>
+    </div>
+    <div class="search-dropdown mobile">
+        <div id="search-dropdown-mobile"></div>
+    </div><main class="main" id="main-content" tabindex="-1">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single" data-pagefind-body><h1 class="single-title animate__animated animate__flipInX" data-pagefind-meta="title[data-title]" data-title="systemd 学习">systemd 学习</h1><div class="post-meta" data-pagefind-ignore>
+            <div class="post-meta-line"><span class="post-author"><a href="https://github.com/uogog/" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>UOGOG</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E8%BD%AF%E4%BB%B6/"><i class="far fa-folder" aria-hidden="true"></i>工具与软件</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-05-14">2026-05-14</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 1624 字&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 4 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#unit操作其实也可以操作更多">unit操作（其实也可以操作更多）</a></li>
+    <li><a href="#soft-reboot-不知道是什么说是可以不停机切换内核有点高级以后再看">soft reboot (不知道是什么,说是可以不停机切换内核，有点高级以后再看)</a></li>
+    <li><a href="#配置文件编写">配置文件编写</a>
+      <ul>
+        <li><a href="#路径">路径</a></li>
+        <li><a href="#类型">类型</a></li>
+        <li><a href="#更改已提供的units">更改已提供的units</a></li>
+        <li><a href="#ssh服务实战">ssh服务实战</a></li>
       </ul>
-    
-  </section>
-</nav>
-
-
-    <div class="content">
-      
-  <section class="container post">
-    <article>
-      <header>
-        <div class="post-title">
-          <h1 class="title">
-            <a class="title-link" href="https://uogog.github.io/posts/systemd/">
-              systemd 学习
-            </a>
-          </h1>
-        </div>
-        <div class="post-meta">
-          <div class="date">
-            <span class="posted-on">
-              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
-              <time datetime="2026-05-14T11:35:43&#43;08:00">
-                May 14, 2026
-              </time>
-            </span>
-            <span class="reading-time">
-              <i class="fa-solid fa-clock" aria-hidden="true"></i>
-              阅读时间：2 分钟
-            </span>
-          </div>
-          <div class="authors">
-  <i class="fa-solid fa-user" aria-hidden="true"></i>
-    <a href="/authors/uogog/">Uogog</a></div>
-
-          <div class="categories">
-  <i class="fa-solid fa-folder" aria-hidden="true"></i>
-    <a href="/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E8%BD%AF%E4%BB%B6/">工具与软件</a></div>
-
-          <div class="tags">
-  <i class="fa-solid fa-tag" aria-hidden="true"></i>
-    <span class="tag">
-      <a href="/tags/systemd/">Systemd</a>
-    </span>
-      <span class="separator">•</span>
-    <span class="tag">
-      <a href="/tags/linux/">Linux</a>
-    </span>
-      <span class="separator">•</span>
-    <span class="tag">
-      <a href="/tags/%E6%9C%8D%E5%8A%A1%E7%AE%A1%E7%90%86/">服务管理</a>
-    </span></div>
-
-        </div>
-      </header>
-
-      
-
-
-      <div class="post-content">
-        
-        <p>systemd一般是第一个进程 管理服务
+    </li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><p>systemd一般是第一个进程 管理服务
 （这里的服务主要是指在后台运行的程序，输入\出都不为用户所知）
 systemd 中最小单元是unit也叫service，unit就是一个程序，可由systemd的配置文件配置好如何启动，如何运行，何时运行，运行多久，运行多少次（其实这个软件可以用来代替cron和at这两个东西，但不如这两个方便）</p>
-<h2 id="unit操作其实也可以操作更多">
-  unit操作（其实也可以操作更多）
-  <a class="heading-link" href="#unit%e6%93%8d%e4%bd%9c%e5%85%b6%e5%ae%9e%e4%b9%9f%e5%8f%af%e4%bb%a5%e6%93%8d%e4%bd%9c%e6%9b%b4%e5%a4%9a">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
-<table>
-	<thead>
-			<tr>
-					<th>操作</th>
-					<th>命令</th>
-					<th>说明</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>分析系统状态</strong></td>
-					<td></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>查看系统状态</td>
-					<td><code>systemctl status</code></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>列出运行中的单元</td>
-					<td><code>systemctl</code> 或 <code>systemctl list-units</code></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>列出失败的单元</td>
-					<td><code>systemctl --failed</code></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>列出已安装的单元文件</td>
-					<td><code>systemctl list-unit-files</code></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>查看指定 PID 的进程状态</td>
-					<td><code>systemctl status &lt;pid&gt;</code></td>
-					<td>包括 cgroup slice、内存和父进程信息</td>
-			</tr>
-			<tr>
-					<td><strong>检查单元状态</strong></td>
-					<td></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>查看单元关联的手册页</td>
-					<td><code>systemctl help &lt;unit&gt;</code></td>
-					<td>需单元支持</td>
-			</tr>
-			<tr>
-					<td>查看单元状态</td>
-					<td><code>systemctl status &lt;unit&gt;</code></td>
-					<td>包括是否正在运行</td>
-			</tr>
-			<tr>
-					<td>检查单元是否已启用</td>
-					<td><code>systemctl is-enabled &lt;unit&gt;</code></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td><strong>启动、重启、重载单元</strong></td>
-					<td></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>立即启动单元</td>
-					<td><code>systemctl start &lt;unit&gt;</code></td>
-					<td>需 root 权限</td>
-			</tr>
-			<tr>
-					<td>立即停止单元</td>
-					<td><code>systemctl stop &lt;unit&gt;</code></td>
-					<td>需 root 权限</td>
-			</tr>
-			<tr>
-					<td>重启单元</td>
-					<td><code>systemctl restart &lt;unit&gt;</code></td>
-					<td>需 root 权限</td>
-			</tr>
-			<tr>
-					<td>重载单元及其配置</td>
-					<td><code>systemctl reload &lt;unit&gt;</code></td>
-					<td>需 root 权限</td>
-			</tr>
-			<tr>
-					<td>重载 systemd 管理器配置</td>
-					<td><code>systemctl daemon-reload</code></td>
-					<td>需 root 权限；扫描新增或变更的单元</td>
-			</tr>
-			<tr>
-					<td><strong>启用单元</strong></td>
-					<td></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>设置单元开机自启</td>
-					<td><code>systemctl enable &lt;unit&gt;</code></td>
-					<td>需 root 权限</td>
-			</tr>
-			<tr>
-					<td>设置单元开机自启并立即启动</td>
-					<td><code>systemctl enable --now &lt;unit&gt;</code></td>
-					<td>需 root 权限</td>
-			</tr>
-			<tr>
-					<td>取消单元开机自启</td>
-					<td><code>systemctl disable &lt;unit&gt;</code></td>
-					<td>需 root 权限</td>
-			</tr>
-			<tr>
-					<td>取消单元开机自启并立即停止</td>
-					<td><code>systemctl disable --now &lt;unit&gt;</code></td>
-					<td>需 root 权限</td>
-			</tr>
-			<tr>
-					<td>重新启用单元</td>
-					<td><code>systemctl reenable &lt;unit&gt;</code></td>
-					<td>需 root 权限；即先禁用再重新启用</td>
-			</tr>
-			<tr>
-					<td><strong>屏蔽单元</strong></td>
-					<td></td>
-					<td></td>
-			</tr>
-			<tr>
-					<td>屏蔽单元（使其无法启动）</td>
-					<td><code>systemctl mask &lt;unit&gt;</code></td>
-					<td>需 root 权限</td>
-			</tr>
-			<tr>
-					<td>解除单元屏蔽</td>
-					<td><code>systemctl unmask &lt;unit&gt;</code></td>
-					<td>需 root 权限</td>
-			</tr>
-			<tr>
-					<td>这里注意</td>
-					<td></td>
-					<td></td>
-			</tr>
-	</tbody>
-</table>
+<h2 id="unit操作其实也可以操作更多">unit操作（其实也可以操作更多）</h2>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>操作</th>
+        <th>命令</th>
+        <th>说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>分析系统状态</strong></td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>查看系统状态</td>
+        <td><code>systemctl status</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>列出运行中的单元</td>
+        <td><code>systemctl</code> 或 <code>systemctl list-units</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>列出失败的单元</td>
+        <td><code>systemctl --failed</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>列出已安装的单元文件</td>
+        <td><code>systemctl list-unit-files</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>查看指定 PID 的进程状态</td>
+        <td><code>systemctl status &lt;pid&gt;</code></td>
+        <td>包括 cgroup slice、内存和父进程信息</td>
+      </tr>
+      <tr>
+        <td><strong>检查单元状态</strong></td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>查看单元关联的手册页</td>
+        <td><code>systemctl help &lt;unit&gt;</code></td>
+        <td>需单元支持</td>
+      </tr>
+      <tr>
+        <td>查看单元状态</td>
+        <td><code>systemctl status &lt;unit&gt;</code></td>
+        <td>包括是否正在运行</td>
+      </tr>
+      <tr>
+        <td>检查单元是否已启用</td>
+        <td><code>systemctl is-enabled &lt;unit&gt;</code></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td><strong>启动、重启、重载单元</strong></td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>立即启动单元</td>
+        <td><code>systemctl start &lt;unit&gt;</code></td>
+        <td>需 root 权限</td>
+      </tr>
+      <tr>
+        <td>立即停止单元</td>
+        <td><code>systemctl stop &lt;unit&gt;</code></td>
+        <td>需 root 权限</td>
+      </tr>
+      <tr>
+        <td>重启单元</td>
+        <td><code>systemctl restart &lt;unit&gt;</code></td>
+        <td>需 root 权限</td>
+      </tr>
+      <tr>
+        <td>重载单元及其配置</td>
+        <td><code>systemctl reload &lt;unit&gt;</code></td>
+        <td>需 root 权限</td>
+      </tr>
+      <tr>
+        <td>重载 systemd 管理器配置</td>
+        <td><code>systemctl daemon-reload</code></td>
+        <td>需 root 权限；扫描新增或变更的单元</td>
+      </tr>
+      <tr>
+        <td><strong>启用单元</strong></td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>设置单元开机自启</td>
+        <td><code>systemctl enable &lt;unit&gt;</code></td>
+        <td>需 root 权限</td>
+      </tr>
+      <tr>
+        <td>设置单元开机自启并立即启动</td>
+        <td><code>systemctl enable --now &lt;unit&gt;</code></td>
+        <td>需 root 权限</td>
+      </tr>
+      <tr>
+        <td>取消单元开机自启</td>
+        <td><code>systemctl disable &lt;unit&gt;</code></td>
+        <td>需 root 权限</td>
+      </tr>
+      <tr>
+        <td>取消单元开机自启并立即停止</td>
+        <td><code>systemctl disable --now &lt;unit&gt;</code></td>
+        <td>需 root 权限</td>
+      </tr>
+      <tr>
+        <td>重新启用单元</td>
+        <td><code>systemctl reenable &lt;unit&gt;</code></td>
+        <td>需 root 权限；即先禁用再重新启用</td>
+      </tr>
+      <tr>
+        <td><strong>屏蔽单元</strong></td>
+        <td></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>屏蔽单元（使其无法启动）</td>
+        <td><code>systemctl mask &lt;unit&gt;</code></td>
+        <td>需 root 权限</td>
+      </tr>
+      <tr>
+        <td>解除单元屏蔽</td>
+        <td><code>systemctl unmask &lt;unit&gt;</code></td>
+        <td>需 root 权限</td>
+      </tr>
+      <tr>
+        <td>这里注意</td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <ul>
 <li>reload的启动的服务的配置文件</li>
 <li>不要乱搞mask，搞之前看看依赖。<code>systemctl list-dependencies 你要看的服务.target</code></li>
 </ul>
-<h2 id="soft-reboot-不知道是什么说是可以不停机切换内核有点高级以后再看">
-  soft reboot (不知道是什么,说是可以不停机切换内核，有点高级以后再看)
-  <a class="heading-link" href="#soft-reboot-%e4%b8%8d%e7%9f%a5%e9%81%93%e6%98%af%e4%bb%80%e4%b9%88%e8%af%b4%e6%98%af%e5%8f%af%e4%bb%a5%e4%b8%8d%e5%81%9c%e6%9c%ba%e5%88%87%e6%8d%a2%e5%86%85%e6%a0%b8%e6%9c%89%e7%82%b9%e9%ab%98%e7%ba%a7%e4%bb%a5%e5%90%8e%e5%86%8d%e7%9c%8b">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
-<h2 id="配置文件编写">
-  配置文件编写
-  <a class="heading-link" href="#%e9%85%8d%e7%bd%ae%e6%96%87%e4%bb%b6%e7%bc%96%e5%86%99">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
-<h3 id="路径">
-  路径
-  <a class="heading-link" href="#%e8%b7%af%e5%be%84">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h2 id="soft-reboot-不知道是什么说是可以不停机切换内核有点高级以后再看">soft reboot (不知道是什么,说是可以不停机切换内核，有点高级以后再看)</h2>
+<h2 id="配置文件编写">配置文件编写</h2>
+<h3 id="路径">路径</h3>
 <p>配置文件启动顺序超级复杂，有system层面的和user层面的（我是不知道这两个有什么区别，我都是默认的直接用系统层面的）
 用<code>systemctl show --property=UnitPath | cat</code>看那些是配置目录
 用系统层面要注意下面几个配置目录</p>
@@ -377,13 +293,7 @@ systemd 中最小单元是unit也叫service，unit就是一个程序，可由sys
 </ul>
 <p>使用 systemd 时，依赖关系可以通过正确设计单元文件来解决。最典型的场景是单元 A 需要在单元 B 运行后才能启动。此时，在 A 的 [Unit] 段中添加 Requires=B 和 After=B。如果该依赖是可选的，则改用 Wants=B 和 After=B。注意，Wants= 和 Requires= 并不隐式包含 After=，这意味着如果未指定 After=，两个单元将会并行启动。
 依赖通常应放在服务上，而不是放在<strong>目标</strong>上。例如，network.target 是由配置网络接口的服务拉起的，因此将你的自定义单元排序在其之后（After=network.target）就足够了，因为 network.target 反正会被启动。</p>
-<h3 id="类型">
-  类型
-  <a class="heading-link" href="#%e7%b1%bb%e5%9e%8b">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="类型">类型</h3>
 <p>在[Service]下Type=指定服务类型</p>
 <ul>
 <li>simple 最简单的类型，这个应该是一启动，服务就启动，并且不会自己fork的那种</li>
@@ -394,113 +304,71 @@ systemd 中最小单元是unit也叫service，unit就是一个程序，可由sys
 <li>dbus 和simple类似，但会用dbus发消息（就是需要dbus的simple）</li>
 <li>idle 所有服务结束后启动的simple，最大延迟是5秒，多用于服务运行完了汇报。</li>
 </ul>
-<h3 id="更改已提供的units">
-  更改已提供的units
-  <a class="heading-link" href="#%e6%9b%b4%e6%94%b9%e5%b7%b2%e6%8f%90%e4%be%9b%e7%9a%84units">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">systemd-delta <span class="c1"># 这个用于看那个配置改了那个配置</span>
-</span></span></code></pre></div><p>要么用<code>systemctl edit</code>编辑个别服务，要么<code>systenctl daemon-reload</code>重启所有服务</p>
-<h3 id="ssh服务实战">
-  ssh服务实战
-  <a class="heading-link" href="#ssh%e6%9c%8d%e5%8a%a1%e5%ae%9e%e6%88%98">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
-<pre tabindex="0"><code>man sshd_config # 看看配置文件在那里
-</code></pre><p>这里不是用apt这种包管理下载sshd，而是创建sshd服务</p>
-<pre tabindex="0"><code>touch /etc/systemd/system/sshd2.service # 这里写sshd2是因为一般/usr/lib/systemd/system/下有应用提供的默认已经安装好的sshd服务
-
-cat /usr/lib/systemd/system/sshd.service #参照人家写的自己抄一个试试看
-这里要改的主要是execstart要改改,还有不要用默认的sshd的配置，要不然会冲突
-</code></pre><p>这就安装好了，再可以用<code>systemctl list-unit-files --all | grep ssh2</code>看看自己搞的sshd2服务了,用上面提到的systemctl应该可以很好管理这个服务</p>
-
-      </div>
-
-
-      <footer>
-        
-
-
-        
-        
-        
-        
-        
-        
-        
-      </footer>
-    </article>
-
-    
-  </section>
-
+<h3 id="更改已提供的units">更改已提供的units</h3>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">systemd-delta <span class="c1"># 这个用于看那个配置改了那个配置</span></span></span></code></pre></div></div>
+<p>要么用<code>systemctl edit</code>编辑个别服务，要么<code>systenctl daemon-reload</code>重启所有服务</p>
+<h3 id="ssh服务实战">ssh服务实战</h3>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">man sshd_config # 看看配置文件在那里</span></span></code></pre></div></div>
+<p>这里不是用apt这种包管理下载sshd，而是创建sshd服务</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">touch /etc/systemd/system/sshd2.service # 这里写sshd2是因为一般/usr/lib/systemd/system/下有应用提供的默认已经安装好的sshd服务
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">cat /usr/lib/systemd/system/sshd.service #参照人家写的自己抄一个试试看
+</span></span><span class="line"><span class="cl">这里要改的主要是execstart要改改,还有不要用默认的sshd的配置，要不然会冲突</span></span></code></pre></div></div>
+<p>这就安装好了，再可以用<code>systemctl list-unit-files --all | grep ssh2</code>看看自己搞的sshd2服务了,用上面提到的systemctl应该可以很好管理这个服务</p>
+</div><div data-pagefind-ignore><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2026-05-14</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span></span>
+            </div>
+        </div>
     </div>
 
-    <footer class="footer">
-  <section class="container">
-    ©
-    
-    2026
-     UOGOG 
-    ·
-    
-    技术支持 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
-    
-  </section>
-</footer>
+    <div class="post-info-more">
+        <section class="post-tags"><i class="fas fa-tags" aria-hidden="true"></i>&nbsp;<a href="/tags/systemd/">Systemd</a>,&nbsp;<a href="/tags/linux/">Linux</a>,&nbsp;<a href="/tags/%E6%9C%8D%E5%8A%A1%E7%AE%A1%E7%90%86/">服务管理</a></section>
+        <section>
+            <span><button type="button" class="link-like" onclick="window.history.back();">返回</button></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
 
-  </main>
+    <div class="post-nav"><a href="/posts/bash_re/" class="prev" rel="prev" title="正则语法和bash通配符的记录"><i class="fas fa-angle-left" aria-hidden="true"></i>正则语法和bash通配符的记录</a>
+            <a href="/posts/langchain1/" class="next" rel="next" title="LangChain 学习">LangChain 学习<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+</div>
+</div><div data-pagefind-ignore></div>
+    </article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.170.1">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.1"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright" aria-hidden="true"></i><span itemprop="copyrightYear">2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="https://github.com/uogog/" target="_blank">UOGOG</a></span></div>
+        </div>
+    </footer></div>
 
-  
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+            </a>
+        </div>
 
-  
-  
-  <script src="/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-</body>
-
+        <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment" aria-hidden="true"></i>
+            </a>
+        </div><script src="/lib/autocomplete/autocomplete.min.js"></script><script src="/lib/lazysizes/lazysizes.min.js"></script><script src="/lib/twemoji/twemoji.min.js"></script><script src="/lib/clipboard/clipboard.min.js"></script><script>window.config={"comment":{},"search":{"fuseIndexURL":"/index.json","fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":false,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"/lib/fuse/fuse.min.js","highlightTag":"em","maxResultLength":10,"noResultsFound":"没有找到结果","snippetLength":30,"type":"fuse"},"twemoji":true};</script><script src="/js/theme.js"></script></body>
 </html>

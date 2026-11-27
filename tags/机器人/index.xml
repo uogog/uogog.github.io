@@ -1,24 +1,27 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-	<channel>
-		<title>机器人 on UOG的BLOG</title>
-		<link>https://uogog.github.io/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/</link>
-		<description>Recent content in 机器人 on UOG的BLOG</description>
-		<generator>Hugo</generator>
-		<language>zh-cn</language>
-		
-		
-		
-		
-			<lastBuildDate>Thu, 06 Aug 2026 21:09:25 +0800</lastBuildDate>
-		
-			<atom:link href="https://uogog.github.io/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/index.xml" rel="self" type="application/rss+xml" />
-			<item>
-				<title>ROS2 学习</title>
-				<link>https://uogog.github.io/posts/ros2/</link>
-				<pubDate>Thu, 06 Aug 2026 21:09:25 +0800</pubDate>
-				<guid>https://uogog.github.io/posts/ros2/</guid>
-				<description>&lt;h2 id=&#34;项目结构&#34;&gt;&#xA;  项目结构&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#%e9%a1%b9%e7%9b%ae%e7%bb%93%e6%9e%84&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;链接到标题&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;链接到标题&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;一般项目结构：&#xA;.&#xA;├── build&#xA;├── install&#xA;├── log&#xA;└── src&#xA;只有src是自己要写的，其他都是colcon构建的，不要随便改动&lt;/p&gt;&#xA;&lt;h2 id=&#34;创建-workspace-流程&#34;&gt;&#xA;  创建 workspace 流程&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#%e5%88%9b%e5%bb%ba-workspace-%e6%b5%81%e7%a8%8b&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;链接到标题&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;链接到标题&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;一般创建workspace流程&#xA;先用&#xA;rosdep install -i &amp;ndash;from-path src &amp;ndash;rosdistro lyrical -y&#xA;保证src里的依赖没问题&lt;/p&gt;&#xA;&lt;p&gt;然后&#xA;colcon build&#xA;&amp;ndash;packages-up-to builds the package you want, plus all its dependencies, but not the whole workspace (saves time)&#xA;&amp;ndash;symlink-install saves you from having to rebuild every time you tweak python scripts&#xA;&amp;ndash;event-handlers console_direct+ shows console output while building (can otherwise be found in the log directory)&#xA;&amp;ndash;executor sequential processes the packages one by one instead of using parallelism&#xA;构建workspcae&lt;/p&gt;</description>
-			</item>
-	</channel>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>机器人 - 标签 - UOG的BLOG</title>
+        <link>https://uogog.github.io/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/</link>
+        <description>机器人 - 标签 - UOG的BLOG</description>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Thu, 06 Aug 2026 21:09:25 &#43;0800</lastBuildDate><atom:link href="https://uogog.github.io/tags/%E6%9C%BA%E5%99%A8%E4%BA%BA/" rel="self" type="application/rss+xml" /><item>
+    <title>ROS2 学习</title>
+    <link>https://uogog.github.io/posts/ros2/</link>
+    <pubDate>Thu, 06 Aug 2026 21:09:25 &#43;0800</pubDate>
+    <author>UOGOG</author>
+    <guid>https://uogog.github.io/posts/ros2/</guid>
+    <description><![CDATA[<h2 id="项目结构">项目结构</h2>
+<p>一般项目结构：
+.
+├── build<br>
+├── install<br>
+├── log<br>
+└── src<br>
+只有src是自己要写的，其他都是colcon构建的，不要随便改动</p>
+<h2 id="创建-workspace-流程">创建 workspace 流程</h2>
+<p>一般创建workspace流程
+先用
+rosdep install -i &ndash;from-path src &ndash;rosdistro lyrical -y
+保证src里的依赖没问题</p>]]></description>
+</item>
+</channel>
 </rss>

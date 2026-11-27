@@ -1,195 +1,143 @@
 <!DOCTYPE html>
-<html lang="zh-cn">
+<html lang="zh-CN" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>Dockerfile 学习 - UOG的BLOG</title><meta name="Description" content="docker_file学习"><meta property="og:url" content="https://uogog.github.io/posts/docker_file/">
+    <meta property="og:site_name" content="UOG的BLOG">
+    <meta property="og:title" content="Dockerfile 学习">
+    <meta property="og:description" content="docker_file学习">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+        <meta property="article:section" content="posts">
+        <meta property="article:published_time" content="2026-03-29T18:02:56+08:00">
+        <meta property="article:modified_time" content="2026-03-29T18:02:56+08:00">
+        <meta property="article:tag" content="Docker">
+        <meta property="article:tag" content="Dockerfile">
+    <meta property="og:image" content="https://uogog.github.io/images/avatar.jpg">
+            <meta property="og:see_also" content="https://uogog.github.io/posts/docker_proxy/">
+            <meta property="og:see_also" content="https://uogog.github.io/posts/docker_compose/">
+            <meta property="og:see_also" content="https://uogog.github.io/posts/docker_net/">
+            <meta property="og:see_also" content="https://uogog.github.io/posts/docker1/">
 
-<head>
-  <title>
-  Dockerfile 学习 · UOG的BLOG
-</title>
-  <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://uogog.github.io/images/avatar.jpg">
+    <meta name="twitter:title" content="Dockerfile 学习">
+    <meta name="twitter:description" content="docker_file学习">
+<meta name="application-name" content="UOG的BLOG">
+<meta name="apple-mobile-web-app-title" content="UOG的BLOG">
+<meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#212121"><meta name="msapplication-TileColor" content="#ffffff"><link rel="canonical" href="https://uogog.github.io/posts/docker_file/" /><link rel="prev" href="https://uogog.github.io/posts/docker1/" /><link rel="next" href="https://uogog.github.io/posts/docker_net/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="/lib/fontawesome-free/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/fontawesome-free/css/all.min.css"></noscript><link rel="preload" href="/lib/animate/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/animate/animate.min.css"></noscript><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"UOGOG"},"dateModified":"2026-03-29T18:02:56+08:00","datePublished":"2026-03-29T18:02:56+08:00","description":"docker_file学习","genre":"posts","headline":"Dockerfile 学习","image":["https://uogog.github.io/images/avatar.jpg"],"inLanguage":"zh-CN","keywords":"docker, dockerfile","mainEntityOfPage":{"@id":"https://uogog.github.io/posts/docker_file/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":"https://uogog.github.io/images/avatar.jpg","name":"UOGOG"},"url":"https://uogog.github.io/posts/docker_file/","wordCount":3137}</script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script>
+          const query = window.matchMedia('(prefers-color-scheme: dark)');
+          function applyTheme() {
+            let theme = window.localStorage?.getItem('theme') || 'dark';
+            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
+            document.body.setAttribute('theme', isDark? 'dark' : 'light');
+            document.body.setAttribute('cfg-theme', theme);
+          }
 
+          applyTheme();
+          query.addEventListener('change', applyTheme);
+        </script>
 
+        <a href="#main-content" class="skip-link">跳到正文</a>
 
-
-<meta name="author" content="UOGOG">
-<meta name="description" content="docker_file学习">
-<meta name="keywords" content="blog,developer,personal">
-
-
-
-	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Dockerfile 学习">
-	<meta name="twitter:description" content="docker_file学习">
-
-<meta property="og:url" content="https://uogog.github.io/posts/docker_file/">
-	<meta property="og:site_name" content="UOG的BLOG">
-	<meta property="og:title" content="Dockerfile 学习">
-	<meta property="og:description" content="docker_file学习">
-	<meta property="og:locale" content="zh_cn">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-03-29T18:02:56+08:00">
-		<meta property="article:modified_time" content="2026-03-29T18:02:56+08:00">
-		<meta property="article:tag" content="Docker">
-		<meta property="article:tag" content="Dockerfile">
-			<meta property="og:see_also" content="https://uogog.github.io/posts/docker_proxy/">
-			<meta property="og:see_also" content="https://uogog.github.io/posts/docker_compose/">
-			<meta property="og:see_also" content="https://uogog.github.io/posts/docker_net/">
-			<meta property="og:see_also" content="https://uogog.github.io/posts/docker1/">
-
-
-
-
-<link rel="canonical" href="https://uogog.github.io/posts/docker_file/">
-
-
-<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
-
-
-  
-  
-  <link rel="stylesheet" href="/css/coder.min.eb24cf90dc36787516f31b2daef18b57a332c84021386a167d6a040e78be5c1e.css" integrity="sha256-6yTPkNw2eHUW8xstrvGLV6MyyEAhOGoWfWoEDni&#43;XB4=" crossorigin="anonymous" media="screen" />
-
-
-
-
-
-
-  
-    
-    
-    <link rel="stylesheet" href="/css/coder-dark.min.ad48f476275974885bdc03d5251e3cdbe1678c54a63ff772376b0ed2adc468dd.css" integrity="sha256-rUj0didZdIhb3APVJR482&#43;FnjFSmP/dyN2sO0q3EaN0=" crossorigin="anonymous" media="screen" />
-  
-
-
-
- 
-
-
-
-
-<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" sizes="any">
-<link rel="icon" type="image/png" href="/img/favicon.ico" sizes="32x32">
-<link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
-
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
-
-
-
-
-
-
-
-
-
-
-</head>
-
-
-
-
-
-
-<body class="preload-transitions colorscheme-dark">
-  
-<div class="float-container">
-    <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
-    </a>
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="UOG的BLOG">UOG的BLOG</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/posts/"> 博客(Blog) </a><a class="menu-item" href="/about/"> 关于(About) </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+                        <input type="text" placeholder="搜索" id="search-input-desktop" aria-label="搜索">
+                        <button type="button" class="search-button search-toggle link-like" id="search-toggle-desktop" title="搜索" aria-label="搜索">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="search-button search-clear link-like" id="search-clear-desktop" title="清空" aria-label="清空">
+                            <i class="fas fa-times-circle" aria-hidden="true"></i>
+                        </button>
+                        <span class="search-button search-loading" id="search-loading-desktop">
+                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </span><button type="button" class="menu-item theme-switch link-like" title="切换主题" aria-label="切换主题" data-label="切换主题" data-label-auto="跟随系统" data-label-light="浅色" data-label-dark="深色">
+    <i class="fas fa-adjust" aria-hidden="true"></i>
+</button>
 </div>
-
-
-  <main class="wrapper">
-    <nav class="navigation">
-  <section class="container">
-    
-    <a class="navigation-title" href="https://uogog.github.io/">
-      UOG的BLOG
-    </a>
-    
-    
-      <input type="checkbox" id="menu-toggle" />
-      <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
-      </label>
-      <ul class="navigation-list">
-        
-          
-            <li class="navigation-item">
-              <a class="navigation-link " href="/posts/">博客(Blog)</a>
-            </li>
-          
-            <li class="navigation-item">
-              <a class="navigation-link " href="/about/">关于(About)</a>
-            </li>
-          
-        
-        
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="UOG的BLOG">UOG的BLOG</a>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle-mobile" title="菜单" aria-label="菜单" aria-controls="menu-mobile" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <div class="search mobile" id="search-mobile">
+                        <input type="text" placeholder="搜索" id="search-input-mobile" aria-label="搜索">
+                        <button type="button" class="search-button search-toggle link-like" id="search-toggle-mobile" title="搜索" aria-label="搜索">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="search-button search-clear link-like" id="search-clear-mobile" title="清空" aria-label="清空">
+                            <i class="fas fa-times-circle" aria-hidden="true"></i>
+                        </button>
+                        <span class="search-button search-loading" id="search-loading-mobile">
+                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <button type="button" class="search-cancel link-like" id="search-cancel-mobile">
+                        取消
+                    </button>
+                </div><a class="menu-item" href="/posts/" title="">博客(Blog)</a><a class="menu-item" href="/about/" title="">关于(About)</a><button type="button" class="menu-item theme-switch link-like" title="切换主题" aria-label="切换主题" data-label="切换主题" data-label-auto="跟随系统" data-label-light="浅色" data-label-dark="深色">
+    <i class="fas fa-adjust" aria-hidden="true"></i>
+</button>
+</div>
+    </div>
+</header><div class="search-dropdown desktop">
+        <div id="search-dropdown-desktop"></div>
+    </div>
+    <div class="search-dropdown mobile">
+        <div id="search-dropdown-mobile"></div>
+    </div><main class="main" id="main-content" tabindex="-1">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single" data-pagefind-body><h1 class="single-title animate__animated animate__flipInX" data-pagefind-meta="title[data-title]" data-title="Dockerfile 学习">Dockerfile 学习</h1><div class="post-meta" data-pagefind-ignore>
+            <div class="post-meta-line"><span class="post-author"><a href="https://github.com/uogog/" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>UOGOG</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E8%BD%AF%E4%BB%B6/"><i class="far fa-folder" aria-hidden="true"></i>工具与软件</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-03-29">2026-03-29</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 3137 字&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 7 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#run-执行命令">RUN 执行命令</a>
+      <ul>
+        <li><a href="#run-基本语法">RUN 基本语法</a></li>
       </ul>
-    
-  </section>
-</nav>
-
-
-    <div class="content">
-      
-  <section class="container post">
-    <article>
-      <header>
-        <div class="post-title">
-          <h1 class="title">
-            <a class="title-link" href="https://uogog.github.io/posts/docker_file/">
-              Dockerfile 学习
-            </a>
-          </h1>
-        </div>
-        <div class="post-meta">
-          <div class="date">
-            <span class="posted-on">
-              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
-              <time datetime="2026-03-29T18:02:56&#43;08:00">
-                March 29, 2026
-              </time>
-            </span>
-            <span class="reading-time">
-              <i class="fa-solid fa-clock" aria-hidden="true"></i>
-              阅读时间：2 分钟
-            </span>
-          </div>
-          <div class="authors">
-  <i class="fa-solid fa-user" aria-hidden="true"></i>
-    <a href="/authors/uogog/">Uogog</a></div>
-
-          <div class="categories">
-  <i class="fa-solid fa-folder" aria-hidden="true"></i>
-    <a href="/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E8%BD%AF%E4%BB%B6/">工具与软件</a></div>
-
-          <div class="tags">
-  <i class="fa-solid fa-tag" aria-hidden="true"></i>
-    <span class="tag">
-      <a href="/tags/docker/">Docker</a>
-    </span>
-      <span class="separator">•</span>
-    <span class="tag">
-      <a href="/tags/dockerfile/">Dockerfile</a>
-    </span></div>
-
-        </div>
-      </header>
-
-      
-
-
-      <div class="post-content">
-        
-        <p><strong>基础知识：</strong></p>
+    </li>
+    <li><a href="#copy-复制操作">COPY 复制操作</a>
+      <ul>
+        <li><a href="#基本语法">基本语法</a></li>
+      </ul>
+    </li>
+    <li><a href="#entrypoint-入口点">ENTRYPOINT 入口点</a></li>
+    <li><a href="#healchcheck-健康检查">HEALCHCHECK 健康检查</a>
+      <ul>
+        <li><a href="#基本语法-healchcheck">基本语法 HEALCHCHECK</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><p><strong>基础知识：</strong></p>
 <ol>
 <li>每个docker_file必须以FROM开头，指定基础镜像，例如：FROM ubuntu:20.04</li>
 <li>每个保留关键字必须大写，例如：RUN、COPY、CMD等</li>
@@ -197,7 +145,12 @@
 <li>#表示注释，注释内容不会被执行</li>
 <li>每个命令都会创建一个新的镜像层，尽量减少层数可以优化镜像大小和构建速度</li>
 </ol>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-docker" data-lang="docker"><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="s">#指定基础镜像，一切都从这个镜像开始构建，例如：FROM</span> ubuntu:20.04<span class="err">
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-docker">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-docker" data-lang="docker"><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="s">#指定基础镜像，一切都从这个镜像开始构建，例如：FROM</span> ubuntu:20.04<span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="c"># MAINTAINER #指定镜像的维护者，例如：MAINTAINER uogog 邮箱 已经废除</span><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
@@ -233,11 +186,21 @@
 </span></span></span><span class="line"><span class="cl"><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="k">ARG</span> <span class="nv">TT</span><span class="o">=</span><span class="s2">&#34;d  a&#34;</span> <span class="c1"># 这个是构建参数，可以在构建时通过--build-arg TT=&#34;value&#34;来传递值</span><span class="err">
 </span></span></span><span class="line"><span class="cl">默认值是<span class="s2">&#34;d  a&#34;</span>，注意ARG只能在构建阶段使用，不能在运行阶段使用<span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="k">ARG</span><span class="nv">可以不提供</span><span class="o">=</span>后面的默认值，但如果在构建时没有传递值，则该参数的值将为空字符串<span class="err">
-</span></span></span></code></pre></div><p>CMD和ENTRYPOINT的区别在于CMD可以被docker run命令行参数覆盖，而ENTRYPOINT则不行，ENTRYPOINT更适合定义一个固定的命令，而CMD更适合定义默认参数</p>
+</span></span></span><span class="line"><span class="cl"><span class="k">ARG</span><span class="nv">可以不提供</span><span class="o">=</span>后面的默认值，但如果在构建时没有传递值，则该参数的值将为空字符串</span></span></code></pre></div></div>
+<p>CMD和ENTRYPOINT的区别在于CMD可以被docker run命令行参数覆盖，而ENTRYPOINT则不行，ENTRYPOINT更适合定义一个固定的命令，而CMD更适合定义默认参数</p>
 <p>***实战：***创建一个自己的UBUNTU</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker build -f my_dockerfile -t myubuntu:0.1 . <span class="c1"># 这里.不能省，注意-t后面是镜像名字和版本号，-f后面是docker_file的名字</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 1. 明确版本</span>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker build -f my_dockerfile -t myubuntu:0.1 . <span class="c1"># 这里.不能省，注意-t后面是镜像名字和版本号，-f后面是docker_file的名字</span></span></span></code></pre></div></div>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 1. 明确版本</span>
 </span></span><span class="line"><span class="cl">FROM ubuntu:22.04
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># 2. 使用 LABEL 替代 MAINTAINER</span>
@@ -269,11 +232,21 @@
 </span></span><span class="line"><span class="cl">RUN chmod +x /entrypoint.sh
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">ENTRYPOINT <span class="o">[</span><span class="s2">&#34;/entrypoint.sh&#34;</span><span class="o">]</span>
-</span></span><span class="line"><span class="cl">CMD <span class="o">[</span><span class="s2">&#34;/bin/bash&#34;</span><span class="o">]</span>
-</span></span></code></pre></div><p>还可以用docker history命令查看镜像的历史层信息，了解每个命令创建了哪些层，以及每层的大小和创建时间等信息</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker <span class="nb">history</span> image_name:tag <span class="c1"># 查看镜像历史层信息</span>
-</span></span></code></pre></div><p>***例子：***部署tomcat</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-docker" data-lang="docker"><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="s">ubuntu</span><span class="err">
+</span></span><span class="line"><span class="cl">CMD <span class="o">[</span><span class="s2">&#34;/bin/bash&#34;</span><span class="o">]</span></span></span></code></pre></div></div>
+<p>还可以用docker history命令查看镜像的历史层信息，了解每个命令创建了哪些层，以及每层的大小和创建时间等信息</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker <span class="nb">history</span> image_name:tag <span class="c1"># 查看镜像历史层信息</span></span></span></code></pre></div></div>
+<p>***例子：***部署tomcat</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-docker">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-docker" data-lang="docker"><span class="line"><span class="cl"><span class="k">FROM</span><span class="w"> </span><span class="s">ubuntu</span><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="k">LABEL</span> <span class="nv">maintainer</span><span class="o">=</span><span class="s2">&#34;uogog &lt;2011951@qq.com&gt;&#34;</span><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="k">COPY</span> readme.md /readme.md<span class="err">
@@ -289,32 +262,39 @@
 </span></span></span><span class="line"><span class="cl"><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="k">ENV</span> <span class="nv">JAVA_HOME</span><span class="o">=</span>/usr/lib/jvm/java-8-openjdk-amd64<span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="k">EXPOSE</span><span class="w"> </span><span class="s">80</span> 8080/tcp <span class="c1"># 这个命令只是声明容器运行时监听的端口，并不会实际开放端口，只有在运行容器时使用-p或-P参数才会将容器端口映射到主机端口上</span><span class="err">
-</span></span></span></code></pre></div><p><strong>镜像发布</strong></p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker login --help <span class="c1"># 先登录到Docker Hub，输入用户名和密码</span>
+</span></span></span><span class="line"><span class="cl"><span class="k">EXPOSE</span><span class="w"> </span><span class="s">80</span> 8080/tcp <span class="c1"># 这个命令只是声明容器运行时监听的端口，并不会实际开放端口，只有在运行容器时使用-p或-P参数才会将容器端口映射到主机端口上</span></span></span></code></pre></div></div>
+<p><strong>镜像发布</strong></p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker login --help <span class="c1"># 先登录到Docker Hub，输入用户名和密码</span>
 </span></span><span class="line"><span class="cl"><span class="c1"># 然后</span>
 </span></span><span class="line"><span class="cl">docker push uogog/myubuntu:0.1 <span class="c1"># 将本地的myubuntu:0.1镜像推送到Docker Hub上的uogog账号下</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 这里需要tag一下，tag的格式是：docker tag SOURCE_IMAGE[:TAG] TARGET_IMAGE[:TAG]</span>
-</span></span></code></pre></div><p>其实很多命令都没有细说，在真正的项目中会有很多细节需要注意，最好看看<a href="https://yeasy.gitbook.io/docker_practice"  class="external-link" target="_blank" rel="noopener">这个大佬的书</a>
-<img src="/images/docker_commands.png" alt="整体操作" title="整体操作"></p>
-<h2 id="run-执行命令">
-  RUN 执行命令
-  <a class="heading-link" href="#run-%e6%89%a7%e8%a1%8c%e5%91%bd%e4%bb%a4">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
-<h3 id="run-基本语法">
-  RUN 基本语法
-  <a class="heading-link" href="#run-%e5%9f%ba%e6%9c%ac%e8%af%ad%e6%b3%95">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-docker" data-lang="docker"><span class="line"><span class="cl"><span class="k">RUN</span> &lt;command&gt;<span class="err">
+</span></span><span class="line"><span class="cl"><span class="c1"># 这里需要tag一下，tag的格式是：docker tag SOURCE_IMAGE[:TAG] TARGET_IMAGE[:TAG]</span></span></span></code></pre></div></div>
+<p>其实很多命令都没有细说，在真正的项目中会有很多细节需要注意，最好看看<a href="https://yeasy.gitbook.io/docker_practice" target="_blank" rel="noopener noreferrer ">这个大佬的书</a>
+<figure><a class="lightgallery" href="/images/docker_commands.png" title="整体操作" data-thumbnail="/images/docker_commands.png" data-sub-html="<h2>整体操作</h2><p>整体操作</p>">
+        <img
+            class="lazyload"
+            src="/svg/loading.min.svg"
+            data-src="/images/docker_commands.png"
+            data-srcset="/images/docker_commands.png, /images/docker_commands.png 1.5x, /images/docker_commands.png 2x"
+            data-sizes="auto"
+            alt="/images/docker_commands.png" />
+    </a><figcaption class="image-caption">整体操作</figcaption>
+    </figure></p>
+<h2 id="run-执行命令">RUN 执行命令</h2>
+<h3 id="run-基本语法">RUN 基本语法</h3>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-docker">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-docker" data-lang="docker"><span class="line"><span class="cl"><span class="k">RUN</span> &lt;command&gt;<span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="k">RUN</span> <span class="o">[</span><span class="s2">&#34;executable&#34;</span>, <span class="s2">&#34;param1&#34;</span>, <span class="s2">&#34;param2&#34;</span><span class="o">]</span><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="k">RUN</span> 指令是 Dockerfile 中最常用的指令之一。它在 当前镜像层 之上创建一个新层，执行指定的命令，并提交结果。<span class="err">
-</span></span></span></code></pre></div><p><strong>注意：</strong></p>
+</span></span></span><span class="line"><span class="cl"><span class="k">RUN</span> 指令是 Dockerfile 中最常用的指令之一。它在 当前镜像层 之上创建一个新层，执行指定的命令，并提交结果。</span></span></code></pre></div></div>
+<p><strong>注意：</strong></p>
 <ul>
 <li>shell形式的RUN指令会在一个新的shell中执行命令，之前的export的环境变量在新的shell中不可用，优点是管道和重定向等shell特性可以正常使用;</li>
 <li>而exec形式的RUN指令会直接执行指定的命令，不会启动新的shell，优点是更高效和更安全，但不支持shell特性,就是说环境变量不可用。</li>
@@ -322,30 +302,17 @@
 <li>在使用shell方法时，建议先设置SHELL [&quot;/bin/bash&quot;, &ldquo;-o&rdquo;,&ldquo;pipefail&rdquo;,&quot;-c&quot;] 来启用pipefail选项，这样可以确保管道中任何一个命令失败都会导致整个RUN指令失败，避免出现错误被忽略的情况。</li>
 <li>高级技巧，可以使用&ndash;mount=type=cache,target=/var/cache/apt来缓存apt-get的下载文件和&ndash;mount来安全使用ssh密钥。</li>
 </ul>
-<h2 id="copy-复制操作">
-  COPY 复制操作
-  <a class="heading-link" href="#copy-%e5%a4%8d%e5%88%b6%e6%93%8d%e4%bd%9c">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
-<h3 id="基本语法">
-  基本语法
-  <a class="heading-link" href="#%e5%9f%ba%e6%9c%ac%e8%af%ad%e6%b3%95">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-docker" data-lang="docker"><span class="line"><span class="cl"><span class="k">COPY</span> <span class="o">[</span>选项<span class="o">]</span> &lt;源路径&gt;... &lt;目标路径&gt;<span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="k">COPY</span> <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span><span class="s2">&#34;&lt;源路径1&gt;&#34;</span>, <span class="s2">&#34;&lt;源路径2&gt;&#34;</span>, ... <span class="s2">&#34;&lt;目标路径&gt;&#34;</span><span class="o">]</span><span class="err">
-</span></span></span></code></pre></div><p>这里体现了为什么build时要指定一个工作目录，因为COPY命令中的源路径是相对于这个工作目录的，如果不指定工作目录，默认就是当前目录。</p>
-<h2 id="entrypoint-入口点">
-  ENTRYPOINT 入口点
-  <a class="heading-link" href="#entrypoint-%e5%85%a5%e5%8f%a3%e7%82%b9">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="copy-复制操作">COPY 复制操作</h2>
+<h3 id="基本语法">基本语法</h3>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-docker">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-docker" data-lang="docker"><span class="line"><span class="cl"><span class="k">COPY</span> <span class="o">[</span>选项<span class="o">]</span> &lt;源路径&gt;... &lt;目标路径&gt;<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="k">COPY</span> <span class="o">[</span>选项<span class="o">]</span> <span class="o">[</span><span class="s2">&#34;&lt;源路径1&gt;&#34;</span>, <span class="s2">&#34;&lt;源路径2&gt;&#34;</span>, ... <span class="s2">&#34;&lt;目标路径&gt;&#34;</span><span class="o">]</span></span></span></code></pre></div></div>
+<p>这里体现了为什么build时要指定一个工作目录，因为COPY命令中的源路径是相对于这个工作目录的，如果不指定工作目录，默认就是当前目录。</p>
+<h2 id="entrypoint-入口点">ENTRYPOINT 入口点</h2>
 <p>入口点和CMD格式类似。
 使用入口点只有很少的场景：</p>
 <ul>
@@ -357,21 +324,14 @@
 <li>启动前需要执行一些初始化操作，例如：ENTRYPOINT [&quot;/entrypoint.sh&quot;] 这样运行容器时会先执行/entrypoint.sh脚本进行初始化，然后再执行CMD中的命令</li>
 </ul>
 <p>其实ENTRYPOINT很少使用，除非你需要定义一个固定的命令，并且不希望被覆盖，否则CMD就足够了。</p>
-<h2 id="healchcheck-健康检查">
-  HEALCHCHECK 健康检查
-  <a class="heading-link" href="#healchcheck-%e5%81%a5%e5%ba%b7%e6%a3%80%e6%9f%a5">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
-<h3 id="基本语法-healchcheck">
-  基本语法 HEALCHCHECK
-  <a class="heading-link" href="#%e5%9f%ba%e6%9c%ac%e8%af%ad%e6%b3%95-healchcheck">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-docker" data-lang="docker"><span class="line"><span class="cl"><span class="k">HEALTHCHECK</span> <span class="o">[</span>选项<span class="o">]</span> CMD &lt;命令&gt; <span class="c1"># 这个命令会在容器运行时定期执行，用来检查容器的健康状态</span><span class="err">
+<h2 id="healchcheck-健康检查">HEALCHCHECK 健康检查</h2>
+<h3 id="基本语法-healchcheck">基本语法 HEALCHCHECK</h3>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-docker">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-docker" data-lang="docker"><span class="line"><span class="cl"><span class="k">HEALTHCHECK</span> <span class="o">[</span>选项<span class="o">]</span> CMD &lt;命令&gt; <span class="c1"># 这个命令会在容器运行时定期执行，用来检查容器的健康状态</span><span class="err">
 </span></span></span><span class="line"><span class="cl">HEALCHCHECK NONE<span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="k">HEALTHCHECK</span> --interval<span class="o">=</span>30s --timeout<span class="o">=</span>3s --retries<span class="o">=</span><span class="m">3</span> <span class="se">\
@@ -380,144 +340,56 @@
 </span></span></span><span class="line"><span class="cl"><span class="c"># timeout：指定健康检查的超时时间，默认是30秒</span><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="c"># retries：指定健康检查失败后的重试次数，默认是3次</span><span class="err">
 </span></span></span><span class="line"><span class="cl"><span class="c"># start-period：指定容器启动后的宽限期，在此期间健康检查失败不会被计入重试次数，默认是0秒</span><span class="err">
-</span></span></span><span class="line"><span class="cl"><span class="c"># 返回0表示健康，返回非0表示不健康，返回1表示容器正在启动中</span><span class="err">
-</span></span></span></code></pre></div><p>e.g. HTTP服务</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-docker" data-lang="docker"><span class="line"><span class="cl">HEALCHCHECK CMD curl -f http://localhost/ <span class="o">||</span> <span class="nb">exit</span> <span class="m">1</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="c"># 返回0表示健康，返回非0表示不健康，返回1表示容器正在启动中</span></span></span></code></pre></div></div>
+<p>e.g. HTTP服务</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-docker">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-docker" data-lang="docker"><span class="line"><span class="cl">HEALCHCHECK CMD curl -f http://localhost/ <span class="o">||</span> <span class="nb">exit</span> <span class="m">1</span><span class="err">
 </span></span></span><span class="line"><span class="cl">HEALCHCHECK CMD wget -q  --spider http://localhost/ <span class="o">||</span> <span class="nb">exit</span> <span class="m">1</span><span class="err">
-</span></span></span><span class="line"><span class="cl">HEALCHCHECK CMD <span class="o">[</span><span class="s2">&#34;脚本&#34;</span><span class="o">]</span><span class="err">
-</span></span></span></code></pre></div><p>一定不要搞一个超级复杂的健康检查命令，这样会增加容器的负担，甚至可能导致容器崩溃。健康检查应该尽量简单，快速，可靠，最好是一个简单的HTTP请求或者一个简单的脚本。</p>
-
-      </div>
-
-
-      <footer>
-        
-
-<section class="see-also">
-  
-    
-    
-    
-      <h3 id="参见-docker">
-        参见 docker
-        <a class="heading-link" href="#%e5%8f%82%e8%a7%81-docker">
-          <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-          <span class="sr-only">链接到标题</span>
-        </a>
-      </h3>
-      <nav>
-        <ul>
-        
-        
-          
-            <li>
-              <a href="/posts/docker_proxy/">Docker 代理配置</a>
-            </li>
-          
-        
-          
-            <li>
-              <a href="/posts/docker_compose/">Docker Compose 学习</a>
-            </li>
-          
-        
-          
-            <li>
-              <a href="/posts/docker_net/">Docker 网络学习</a>
-            </li>
-          
-        
-          
-        
-          
-            <li>
-              <a href="/posts/docker1/">Docker 基础入门</a>
-            </li>
-          
-        
-        </ul>
-      </nav>
-    
-  
-</section>
-
-
-        
-        
-        
-        
-        
-        
-        
-      </footer>
-    </article>
-
-    
-  </section>
-
+</span></span></span><span class="line"><span class="cl">HEALCHCHECK CMD <span class="o">[</span><span class="s2">&#34;脚本&#34;</span><span class="o">]</span></span></span></code></pre></div></div>
+<p>一定不要搞一个超级复杂的健康检查命令，这样会增加容器的负担，甚至可能导致容器崩溃。健康检查应该尽量简单，快速，可靠，最好是一个简单的HTTP请求或者一个简单的脚本。</p>
+</div><div data-pagefind-ignore><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2026-03-29</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span></span>
+            </div>
+        </div>
     </div>
 
-    <footer class="footer">
-  <section class="container">
-    ©
-    
-    2026
-     UOGOG 
-    ·
-    
-    技术支持 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
-    
-  </section>
-</footer>
+    <div class="post-info-more">
+        <section class="post-tags"><i class="fas fa-tags" aria-hidden="true"></i>&nbsp;<a href="/tags/docker/">Docker</a>,&nbsp;<a href="/tags/dockerfile/">Dockerfile</a></section>
+        <section>
+            <span><button type="button" class="link-like" onclick="window.history.back();">返回</button></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
 
-  </main>
+    <div class="post-nav"><a href="/posts/docker1/" class="prev" rel="prev" title="Docker 基础入门"><i class="fas fa-angle-left" aria-hidden="true"></i>Docker 基础入门</a>
+            <a href="/posts/docker_net/" class="next" rel="next" title="Docker 网络学习">Docker 网络学习<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+</div>
+</div><div data-pagefind-ignore></div>
+    </article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.170.1">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.1"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright" aria-hidden="true"></i><span itemprop="copyrightYear">2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="https://github.com/uogog/" target="_blank">UOGOG</a></span></div>
+        </div>
+    </footer></div>
 
-  
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+            </a>
+        </div>
 
-  
-  
-  <script src="/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-</body>
-
+        <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment" aria-hidden="true"></i>
+            </a>
+        </div><script src="/lib/autocomplete/autocomplete.min.js"></script><script src="/lib/lazysizes/lazysizes.min.js"></script><script src="/lib/twemoji/twemoji.min.js"></script><script src="/lib/clipboard/clipboard.min.js"></script><script>window.config={"comment":{},"search":{"fuseIndexURL":"/index.json","fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":false,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"/lib/fuse/fuse.min.js","highlightTag":"em","maxResultLength":10,"noResultsFound":"没有找到结果","snippetLength":30,"type":"fuse"},"twemoji":true};</script><script src="/js/theme.js"></script></body>
 </html>

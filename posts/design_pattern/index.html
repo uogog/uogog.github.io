@@ -1,210 +1,233 @@
 <!DOCTYPE html>
-<html lang="zh-cn">
+<html lang="zh-CN" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>设计模式 - UOG的BLOG</title><meta name="Description" content="设计模式学习笔记"><meta property="og:url" content="https://uogog.github.io/posts/design_pattern/">
+    <meta property="og:site_name" content="UOG的BLOG">
+    <meta property="og:title" content="设计模式">
+    <meta property="og:description" content="设计模式学习笔记">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+        <meta property="article:section" content="posts">
+        <meta property="article:published_time" content="2026-08-21T14:51:36+08:00">
+        <meta property="article:modified_time" content="2026-08-21T14:51:36+08:00">
+        <meta property="article:tag" content="设计模式">
+        <meta property="article:tag" content="C&#43;&#43;">
+        <meta property="article:tag" content="编程">
+    <meta property="og:image" content="https://uogog.github.io/images/avatar.jpg">
 
-<head>
-  <title>
-  设计模式 · UOG的BLOG
-</title>
-  <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://uogog.github.io/images/avatar.jpg">
+    <meta name="twitter:title" content="设计模式">
+    <meta name="twitter:description" content="设计模式学习笔记">
+<meta name="application-name" content="UOG的BLOG">
+<meta name="apple-mobile-web-app-title" content="UOG的BLOG">
+<meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#212121"><meta name="msapplication-TileColor" content="#ffffff"><link rel="canonical" href="https://uogog.github.io/posts/design_pattern/" /><link rel="prev" href="https://uogog.github.io/posts/ros2/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="/lib/fontawesome-free/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/fontawesome-free/css/all.min.css"></noscript><link rel="preload" href="/lib/animate/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/animate/animate.min.css"></noscript><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"UOGOG"},"dateModified":"2026-08-21T14:51:36+08:00","datePublished":"2026-08-21T14:51:36+08:00","description":"设计模式学习笔记","genre":"posts","headline":"设计模式","image":["https://uogog.github.io/images/avatar.jpg"],"inLanguage":"zh-CN","keywords":"设计模式, C++, 编程","mainEntityOfPage":{"@id":"https://uogog.github.io/posts/design_pattern/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":"https://uogog.github.io/images/avatar.jpg","name":"UOGOG"},"url":"https://uogog.github.io/posts/design_pattern/","wordCount":8608}</script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script>
+          const query = window.matchMedia('(prefers-color-scheme: dark)');
+          function applyTheme() {
+            let theme = window.localStorage?.getItem('theme') || 'dark';
+            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
+            document.body.setAttribute('theme', isDark? 'dark' : 'light');
+            document.body.setAttribute('cfg-theme', theme);
+          }
 
+          applyTheme();
+          query.addEventListener('change', applyTheme);
+        </script>
 
+        <a href="#main-content" class="skip-link">跳到正文</a>
 
-
-<meta name="author" content="UOGOG">
-<meta name="description" content="设计模式学习笔记">
-<meta name="keywords" content="blog,developer,personal">
-
-
-
-	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="设计模式">
-	<meta name="twitter:description" content="设计模式学习笔记">
-
-<meta property="og:url" content="https://uogog.github.io/posts/design_pattern/">
-	<meta property="og:site_name" content="UOG的BLOG">
-	<meta property="og:title" content="设计模式">
-	<meta property="og:description" content="设计模式学习笔记">
-	<meta property="og:locale" content="zh_cn">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-08-21T14:51:36+08:00">
-		<meta property="article:modified_time" content="2026-08-21T14:51:36+08:00">
-		<meta property="article:tag" content="设计模式">
-		<meta property="article:tag" content="C&#43;&#43;">
-		<meta property="article:tag" content="编程">
-
-
-
-
-<link rel="canonical" href="https://uogog.github.io/posts/design_pattern/">
-
-
-<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
-
-
-  
-  
-  <link rel="stylesheet" href="/css/coder.min.eb24cf90dc36787516f31b2daef18b57a332c84021386a167d6a040e78be5c1e.css" integrity="sha256-6yTPkNw2eHUW8xstrvGLV6MyyEAhOGoWfWoEDni&#43;XB4=" crossorigin="anonymous" media="screen" />
-
-
-
-
-
-
-  
-    
-    
-    <link rel="stylesheet" href="/css/coder-dark.min.ad48f476275974885bdc03d5251e3cdbe1678c54a63ff772376b0ed2adc468dd.css" integrity="sha256-rUj0didZdIhb3APVJR482&#43;FnjFSmP/dyN2sO0q3EaN0=" crossorigin="anonymous" media="screen" />
-  
-
-
-
- 
-
-
-
-
-<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" sizes="any">
-<link rel="icon" type="image/png" href="/img/favicon.ico" sizes="32x32">
-<link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
-
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
-
-
-
-
-
-
-
-
-
-
-</head>
-
-
-
-
-
-
-<body class="preload-transitions colorscheme-dark">
-  
-<div class="float-container">
-    <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
-    </a>
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="UOG的BLOG">UOG的BLOG</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/posts/"> 博客(Blog) </a><a class="menu-item" href="/about/"> 关于(About) </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+                        <input type="text" placeholder="搜索" id="search-input-desktop" aria-label="搜索">
+                        <button type="button" class="search-button search-toggle link-like" id="search-toggle-desktop" title="搜索" aria-label="搜索">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="search-button search-clear link-like" id="search-clear-desktop" title="清空" aria-label="清空">
+                            <i class="fas fa-times-circle" aria-hidden="true"></i>
+                        </button>
+                        <span class="search-button search-loading" id="search-loading-desktop">
+                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </span><button type="button" class="menu-item theme-switch link-like" title="切换主题" aria-label="切换主题" data-label="切换主题" data-label-auto="跟随系统" data-label-light="浅色" data-label-dark="深色">
+    <i class="fas fa-adjust" aria-hidden="true"></i>
+</button>
 </div>
-
-
-  <main class="wrapper">
-    <nav class="navigation">
-  <section class="container">
-    
-    <a class="navigation-title" href="https://uogog.github.io/">
-      UOG的BLOG
-    </a>
-    
-    
-      <input type="checkbox" id="menu-toggle" />
-      <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
-      </label>
-      <ul class="navigation-list">
-        
-          
-            <li class="navigation-item">
-              <a class="navigation-link " href="/posts/">博客(Blog)</a>
-            </li>
-          
-            <li class="navigation-item">
-              <a class="navigation-link " href="/about/">关于(About)</a>
-            </li>
-          
-        
-        
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="UOG的BLOG">UOG的BLOG</a>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle-mobile" title="菜单" aria-label="菜单" aria-controls="menu-mobile" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <div class="search mobile" id="search-mobile">
+                        <input type="text" placeholder="搜索" id="search-input-mobile" aria-label="搜索">
+                        <button type="button" class="search-button search-toggle link-like" id="search-toggle-mobile" title="搜索" aria-label="搜索">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="search-button search-clear link-like" id="search-clear-mobile" title="清空" aria-label="清空">
+                            <i class="fas fa-times-circle" aria-hidden="true"></i>
+                        </button>
+                        <span class="search-button search-loading" id="search-loading-mobile">
+                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <button type="button" class="search-cancel link-like" id="search-cancel-mobile">
+                        取消
+                    </button>
+                </div><a class="menu-item" href="/posts/" title="">博客(Blog)</a><a class="menu-item" href="/about/" title="">关于(About)</a><button type="button" class="menu-item theme-switch link-like" title="切换主题" aria-label="切换主题" data-label="切换主题" data-label-auto="跟随系统" data-label-light="浅色" data-label-dark="深色">
+    <i class="fas fa-adjust" aria-hidden="true"></i>
+</button>
+</div>
+    </div>
+</header><div class="search-dropdown desktop">
+        <div id="search-dropdown-desktop"></div>
+    </div>
+    <div class="search-dropdown mobile">
+        <div id="search-dropdown-mobile"></div>
+    </div><main class="main" id="main-content" tabindex="-1">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single" data-pagefind-body><h1 class="single-title animate__animated animate__flipInX" data-pagefind-meta="title[data-title]" data-title="设计模式">设计模式</h1><div class="post-meta" data-pagefind-ignore>
+            <div class="post-meta-line"><span class="post-author"><a href="https://github.com/uogog/" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>UOGOG</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/%E7%BC%96%E7%A8%8B/"><i class="far fa-folder" aria-hidden="true"></i>编程</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-08-21">2026-08-21</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 8608 字&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 18 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#参考网站">参考网站</a></li>
+    <li><a href="#分类">分类</a></li>
+    <li><a href="#template-pattern">template pattern</a>
+      <ul>
+        <li><a href="#适用条件">适用条件</a></li>
       </ul>
-    
-  </section>
-</nav>
-
-
-    <div class="content">
-      
-  <section class="container post">
-    <article>
-      <header>
-        <div class="post-title">
-          <h1 class="title">
-            <a class="title-link" href="https://uogog.github.io/posts/design_pattern/">
-              设计模式
-            </a>
-          </h1>
-        </div>
-        <div class="post-meta">
-          <div class="date">
-            <span class="posted-on">
-              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
-              <time datetime="2026-08-21T14:51:36&#43;08:00">
-                August 21, 2026
-              </time>
-            </span>
-            <span class="reading-time">
-              <i class="fa-solid fa-clock" aria-hidden="true"></i>
-              阅读时间：21 分钟
-            </span>
-          </div>
-          <div class="authors">
-  <i class="fa-solid fa-user" aria-hidden="true"></i>
-    <a href="/authors/uogog/">Uogog</a></div>
-
-          <div class="categories">
-  <i class="fa-solid fa-folder" aria-hidden="true"></i>
-    <a href="/categories/%E7%BC%96%E7%A8%8B/">编程</a></div>
-
-          <div class="tags">
-  <i class="fa-solid fa-tag" aria-hidden="true"></i>
-    <span class="tag">
-      <a href="/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">设计模式</a>
-    </span>
-      <span class="separator">•</span>
-    <span class="tag">
-      <a href="/tags/c&#43;&#43;/">C&#43;&#43;</a>
-    </span>
-      <span class="separator">•</span>
-    <span class="tag">
-      <a href="/tags/%E7%BC%96%E7%A8%8B/">编程</a>
-    </span></div>
-
-        </div>
-      </header>
-
-      
-
-
-      <div class="post-content">
-        
-        <h2 id="参考网站">
-  参考网站
-  <a class="heading-link" href="#%e5%8f%82%e8%80%83%e7%bd%91%e7%ab%99">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
-<p><a href="https://refactoring.guru/store"  class="external-link" target="_blank" rel="noopener">https://refactoring.guru/store</a></p>
-<h2 id="分类">
-  分类
-  <a class="heading-link" href="#%e5%88%86%e7%b1%bb">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+    </li>
+    <li><a href="#strategy">strategy</a>
+      <ul>
+        <li><a href="#适用条件-1">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#observer">Observer</a>
+      <ul>
+        <li><a href="#适用条件-2">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#decorator">decorator</a>
+      <ul>
+        <li><a href="#适用条件-3">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#bridge">bridge</a>
+      <ul>
+        <li><a href="#适用条件-4">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#factory">factory</a>
+      <ul>
+        <li><a href="#适用条件-5">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#abstract-factory">abstract factory</a>
+      <ul>
+        <li><a href="#适用条件-6">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#prototype">prototype</a>
+      <ul>
+        <li><a href="#适用条件-7">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#builder">builder</a>
+      <ul>
+        <li><a href="#适用条件-8">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#singleton">singleton</a>
+      <ul>
+        <li><a href="#适用条件-9">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#flyweight">flyweight</a>
+      <ul>
+        <li><a href="#适用条件-10">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#facade">facade</a>
+      <ul>
+        <li><a href="#适用条件-11">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#adapterwrapper">Adapter/Wrapper</a>
+      <ul>
+        <li><a href="#适用条件-12">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#mediator">Mediator</a>
+      <ul>
+        <li><a href="#适用条件-13">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#state">State</a>
+      <ul>
+        <li><a href="#适用条件-14">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#memento">Memento</a>
+      <ul>
+        <li><a href="#适用条件-15">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#composite">Composite</a>
+      <ul>
+        <li><a href="#适用条件-16">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#iterator">Iterator</a>
+      <ul>
+        <li><a href="#适用条件-17">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#chain-of-responsibility">chain of responsibility</a>
+      <ul>
+        <li><a href="#适用条件-18">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#command">command</a>
+      <ul>
+        <li><a href="#适用条件-19">适用条件</a></li>
+      </ul>
+    </li>
+    <li><a href="#vistord">vistord</a>
+      <ul>
+        <li><a href="#适用条件-20">适用条件</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><h2 id="参考网站">参考网站</h2>
+<p><a href="https://refactoring.guru/store" target="_blank" rel="noopener noreferrer ">https://refactoring.guru/store</a></p>
+<h2 id="分类">分类</h2>
 <p>所有设计模式按目的分成3种</p>
 <ol>
 <li>行为模式：如何划分类的职责</li>
@@ -218,45 +241,21 @@
 prototype+Observer. 就是在subcriber那个抽象类里写clone和update两个纯虚函数。</p>
 <p>注意，抽象模式是为了大型项目开发中，人与人代码方法协作的，所以用法和写法都要懂，不要只懂怎么设计，却忘了怎么用(大部分的使用其实不用记，但有些模式的使用就是需要client配合)。</p>
 <p>有些一般原则，不一定对，但大部分是这样：要用谁就用一个成员指向相应对象。要细化谁就继承谁。e.g. facade里，要用子系统，就指向一个，要让人家（）用</p>
-<h2 id="template-pattern">
-  template pattern
-  <a class="heading-link" href="#template-pattern">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="template-pattern">template pattern</h2>
 <p>类别：行为模式（多是设计成员函数的）
 模板模式: 其实就是基本的虚函数，多态的应用，加入要实现动物叫唤函数，狗对象是狗叫，猫对象猫叫。</p>
-<h3 id="适用条件">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件">适用条件</h3>
 <p>设计时：
 Use the Template Method pattern when you want to let clients extend only particular steps of an algorithm, but not the whole algorithm or its structure.</p>
 <p>The Template Method lets you turn a monolithic algorithm into a series of individual steps which can be easily extended by subclasses while keeping intact the structure defined in a superclass.
 重构时：
 Use the pattern when you have several classes that contain almost identical algorithms with some minor differences. As a result, you might need to modify all classes when the algorithm changes.</p>
 <p>When you turn such an algorithm into a template method, you can also pull up the steps with similar implementations into a superclass, eliminating code duplication. Code that varies between subclasses can remain in subclasses.</p>
-<h2 id="strategy">
-  strategy
-  <a class="heading-link" href="#strategy">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="strategy">strategy</h2>
 <p>类别：行为模式
 策略（模式）: 在一个context中，动态替换某个步骤，也是多态的应用，加入要实现动物叫唤函数，狗对象是狗叫，猫对象猫叫，和template 的不同在形式上是，template是继承，strategy是组合。组合就更灵活</p>
 <p>Template Method is based on inheritance: it lets you alter parts of an algorithm by extending those parts in subclasses. Strategy is based on composition: you can alter parts of the object’s behavior by supplying it with different strategies that correspond to that behavior. Template Method works at the class level, so it’s static. Strategy works on the object level, letting you switch behaviors at runtime.</p>
-<h3 id="适用条件-1">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-1">适用条件</h3>
 <p>Use the Strategy pattern when you want to use different variants of an algorithm within an object and be able to switch from one algorithm to another during runtime.</p>
 <p>The Strategy pattern lets you indirectly alter the object’s behavior at runtime by associating it with different sub-objects which can perform specific sub-tasks in different ways.</p>
 <p>Use the Strategy when you have a lot of similar classes that only differ in the way they execute some behavior.</p>
@@ -265,70 +264,34 @@ Use the pattern when you have several classes that contain almost identical algo
 <p>The Strategy pattern lets you isolate the code, internal data, and dependencies of various algorithms from the rest of the code. Various clients get a simple interface to execute the algorithms and switch them at runtime.</p>
 <p>Use the pattern when your class has a massive conditional statement that switches between different variants of the same algorithm.</p>
 <p>The Strategy pattern lets you do away with such a conditional by extracting all algorithms into separate classes, all of which implement the same interface. The original object delegates execution to one of these objects, instead of implementing all variants of the algorithm.</p>
-<h2 id="observer">
-  Observer
-  <a class="heading-link" href="#observer">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="observer">Observer</h2>
 <p>类别：行为模式
 观察者模式：也可以叫publisher+subscriber模式（和ros2中的差不多，但是不是一个层面的概念了）。就是有一个publish类，自己的变化需要让所有subscribe类知晓，那么这个模式就有用。</p>
 <p>subscriber要有一个update方法给publisher调用</p>
 <p>对于subject，要有notify，register，unregister方法
 对于observer，要有update方法给subject调用。</p>
-<h3 id="适用条件-2">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-2">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-2">适用条件</h3>
 <p>Use the Observer pattern when changes to the state of one object may require changing other objects, and the actual set of objects is unknown beforehand or changes dynamically.</p>
 <p>You can often experience this problem when working with classes of the graphical user interface. For example, you created custom button classes, and you want to let the clients hook some custom code to your buttons so that it fires whenever a user presses a button.</p>
 <p>The Observer pattern lets any object that implements the subscriber interface subscribe for event notifications in publisher objects. You can add the subscription mechanism to your buttons, letting the clients hook up their custom code via custom subscriber classes.</p>
 <p>Use the pattern when some objects in your app must observe others, but only for a limited time or in specific cases.</p>
 <p>The subscription list is dynamic, so subscribers can join or leave the list whenever they need to.</p>
-<h2 id="decorator">
-  decorator
-  <a class="heading-link" href="#decorator">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="decorator">decorator</h2>
 <p>类别：结构模式
 装饰模式：这个是一个比较难搞的模式，就是可以在不影响client的情况下，多加一些功能。这个功能一定得在原有功能上加。</p>
 <p>带码比较难理解，有一个base基类-&gt;concretebase
 base -&gt; decorator -&gt;concretedecorator</p>
 <p>这里decorater一定要有一个base指针，用于指向concretebase的原有对象</p>
-<h3 id="适用条件-3">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-3">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-3">适用条件</h3>
 <p>Use the Decorator pattern when you need to be able to assign extra behaviors to objects at runtime without breaking the code that uses these objects.</p>
 <p>The Decorator lets you structure your business logic into layers, create a decorator for each layer and compose objects with various combinations of this logic at runtime. The client code can treat all these objects in the same way, since they all follow a common interface.</p>
 <p>Use the pattern when it’s awkward or not possible to extend an object’s behavior using inheritance.</p>
 <p>Many programming languages have the final keyword that can be used to prevent further extension of a class. For a final class, the only way to reuse the existing behavior would be to wrap the class with your own wrapper, using the Decorator pattern.</p>
-<h2 id="bridge">
-  bridge
-  <a class="heading-link" href="#bridge">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="bridge">bridge</h2>
 <p>类别：结构模式</p>
 <p>桥模式：说是桥模式，其实整体的代码结构和策略模式差不多，主要讲究的是分层的含义，一部分类专门处理一部分，两个部分的联动用composite组织。</p>
 <p>Bridge, State, Strategy (and to some degree Adapter) have very similar structures. Indeed, all of these patterns are based on composition, which is delegating work to other objects. However, they all solve different problems. A pattern isn’t just a recipe for structuring your code in a specific way. It can also communicate to other developers the problem the pattern solves.</p>
-<h3 id="适用条件-4">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-4">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-4">适用条件</h3>
 <p>Use the Bridge pattern when you want to divide and organize a monolithic class that has several variants of some functionality (for example, if the class can work with various database servers).</p>
 <p>The bigger a class becomes, the harder it is to figure out how it works, and the longer it takes to make a change. The changes made to one of the variations of functionality may require making changes across the whole class, which often results in making errors or not addressing some critical side effects.</p>
 <p>The Bridge pattern lets you split the monolithic class into several class hierarchies. After this, you can change the classes in each hierarchy independently of the classes in the others. This approach simplifies code maintenance and minimizes the risk of breaking existing code.</p>
@@ -337,23 +300,11 @@ base -&gt; decorator -&gt;concretedecorator</p>
 <p>Use the Bridge if you need to be able to switch implementations at runtime.</p>
 <p>Although it’s optional, the Bridge pattern lets you replace the implementation object inside the abstraction. It’s as easy as assigning a new value to a field.</p>
 <p>By the way, this last item is the main reason why so many people confuse the Bridge with the Strategy pattern. Remember that a pattern is more than just a certain way to structure your classes. It may also communicate intent and a problem being addressed.</p>
-<h2 id="factory">
-  factory
-  <a class="heading-link" href="#factory">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="factory">factory</h2>
 <p>类别：创造模式
 工厂模式：要我说，其实是桥模式+模板模式的组装+简单的创建机制。这个简单的创建机制是对client说的，client用个create就好，实际在创建concreteproduct时可能会有很多依赖，导致创建时会要求调用很多东西，但有工厂就可以一个create就好。</p>
 <p>区别在于，桥模式中对于两个正交维度的东西还是组装的调用方法（就是A中含有B，然后用户调用A的时候只需要指定concreteB就好），工厂的话，对于concreteB的调用是需要用户知道B的调用方法的。也就是说可以通过A去弄一个新的B，所以是创建模式。</p>
-<h3 id="适用条件-5">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-5">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-5">适用条件</h3>
 <p>Use the Factory Method when you don’t know beforehand the exact types and dependencies of the objects your code should work with.</p>
 <p>The Factory Method separates product construction code from the code that actually uses the product. Therefore it’s easier to extend the product construction code independently from the rest of the code.</p>
 <p>For example, to add a new product type to the app, you’ll only need to create a new creator subclass and override the factory method in it.</p>
@@ -373,33 +324,15 @@ If there are no free objects, the program should create a new one (and add it to
 <p>That’s a lot of code! And it must all be put into a single place so that you don’t pollute the program with duplicate code.</p>
 <p>Probably the most obvious and convenient place where this code could be placed is the constructor of the class whose objects we’re trying to reuse. However, a constructor must always return new objects by definition. It can’t return existing instances.</p>
 <p>Therefore, you need to have a regular method capable of creating new objects as well as reusing existing ones. That sounds very much like a factory method.</p>
-<h2 id="abstract-factory">
-  abstract factory
-  <a class="heading-link" href="#abstract-factory">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="abstract-factory">abstract factory</h2>
 <p>类别：创造模式
 抽象工厂就是多个类的create弄到多个工厂中，多个工厂弄成多态的。</p>
-<h3 id="适用条件-6">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-6">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-6">适用条件</h3>
 <p>Use the Abstract Factory when your code needs to work with various families of related products, but you don’t want it to depend on the concrete classes of those products—they might be unknown beforehand or you simply want to allow for future extensibility.</p>
 <p>The Abstract Factory provides you with an interface for creating objects from each class of the product family. As long as your code creates objects via this interface, you don’t have to worry about creating the wrong variant of a product which doesn’t match the products already created by your app.</p>
 <p>Consider implementing the Abstract Factory when you have a class with a set of Factory Methods that blur its primary responsibility.</p>
 <p>In a well-designed program each class is responsible only for one thing. When a class deals with multiple product types, it may be worth extracting its factory methods into a stand-alone factory class or a full-blown Abstract Factory implementation.</p>
-<h2 id="prototype">
-  prototype
-  <a class="heading-link" href="#prototype">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="prototype">prototype</h2>
 <p>类别：创造模式
 原型设计模式：主要是解决第三方的代码中，一个类的构造过程超级难搞，那么不如用一个prototype来clone一个新对象，这里的构造函数要好好写。
 就是实现时要有clone抽象方法。</p>
@@ -407,36 +340,18 @@ If there are no free objects, the program should create a new one (and add it to
 <p>真正使用时，可能需要继承两次，先是prototype -&gt; concreteprototype -&gt; concreteclass<br>
 理解时要注意，比如：   按钮抽象类他是一个按钮prototype，则有prototype - &gt; 按钮类 -&gt; 圆形按钮类<br>
 实际中可有一个protoregister的类，这个类里包含item指向注册的配置</p>
-<h3 id="适用条件-7">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-7">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-7">适用条件</h3>
 <p>Use the Prototype pattern when your code shouldn’t depend on the concrete classes of objects that you need to copy.</p>
 <p>This happens a lot when your code works with objects passed to you from 3rd-party code via some interface. The concrete classes of these objects are unknown, and you couldn’t depend on them even if you wanted to.</p>
 <p>The Prototype pattern provides the client code with a general interface for working with all objects that support cloning. This interface makes the client code independent from the concrete classes of objects that it clones.</p>
 <p>Use the pattern when you want to reduce the number of subclasses that only differ in the way they initialize their respective objects.</p>
 <p>Suppose you have a complex class that requires a laborious configuration before it can be used. There are several common ways to configure this class, and this code is scattered through your app. To reduce the duplication, you create several subclasses and put every common configuration code into their constructors. You solved the duplication problem, but now you have lots of dummy subclasses.</p>
 <p>The Prototype pattern lets you use a set of pre-built objects configured in various ways as prototypes. Instead of instantiating a subclass that matches some configuration, the client can simply look for an appropriate prototype and clone it.</p>
-<h2 id="builder">
-  builder
-  <a class="heading-link" href="#builder">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="builder">builder</h2>
 <p>类别：创建模式</p>
 <p>建造者模式：主要是细化的构造方法，像是factory模式有时候会演化成这种模式。一个builder可以用于构建多种对象，就是builder -&gt; concreteA,builder -&gt;concreteB,这里的A和B又可以构建同一种对象的不同变种。解决复杂配置的对象的配置问题。</p>
 <p>就是细化的factory方法，有时会弄一个director来详细写构造方法来减少重复代码。（有意思的是，我一开始想的是这个director用友员来弄，但实际实现其实就是director里写一个builder的成员。）</p>
-<h3 id="适用条件-8">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-8">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-8">适用条件</h3>
 <p>Use the Builder pattern to get rid of a “telescoping constructor”.</p>
 <p>Say you have a constructor with ten optional parameters. Calling such a beast is very inconvenient; therefore, you overload the constructor and create several shorter versions with fewer parameters. These constructors still refer to the main one, passing some default values into any omitted parameters.</p>
 <p>class Pizza {
@@ -452,13 +367,7 @@ Pizza(int size, boolean cheese, boolean pepperoni) { &hellip; }
 <p>Use the Builder to construct Composite trees or other complex objects.</p>
 <p>The Builder pattern lets you construct products step-by-step. You could defer execution of some steps without breaking the final product. You can even call steps recursively, which comes in handy when you need to build an object tree.</p>
 <p>A builder doesn’t expose the unfinished product while running construction steps. This prevents the client code from fetching an incomplete result.</p>
-<h2 id="singleton">
-  singleton
-  <a class="heading-link" href="#singleton">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="singleton">singleton</h2>
 <p>类别：创造模式
 单件设计模式：保证一个实体只有一个对象的方法。其实说是不是设计模式，而是一种编程trick啥的。</p>
 <p>class Singleton
@@ -481,246 +390,120 @@ Singleton* Singleton::pinstance_{nullptr};
 std::mutex Singleton::mutex_;
 Singleton *Singleton::GetInstance(const std::string&amp; value)
 {
-std::lock_guard<a href="std::mutex" >std::mutex</a> lock(mutex_);
+std::lock_guard<a href="std::mutex" rel="">std::mutex</a> lock(mutex_);
 if (pinstance_ == nullptr)
 {
 pinstance_ = new Singleton(value);
 }
 return pinstance_;
 }</p>
-<h3 id="适用条件-9">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-9">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-9">适用条件</h3>
 <p>Use the Singleton pattern when a class in your program should have just a single instance available to all clients; for example, a single database object shared by different parts of the program.</p>
 <p>The Singleton pattern disables all other means of creating objects of a class except for the special creation method. This method either creates a new object or returns an existing one if it has already been created.</p>
 <p>Use the Singleton pattern when you need stricter control over global variables.</p>
 <p>Unlike global variables, the Singleton pattern guarantees that there’s just one instance of a class. Nothing, except for the Singleton class itself, can replace the cached instance.</p>
 <p>Note that you can always adjust this limitation and allow creating any number of Singleton instances. The only piece of code that needs changing is the body of the getInstance method.</p>
-<h2 id="flyweight">
-  flyweight
-  <a class="heading-link" href="#flyweight">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="flyweight">flyweight</h2>
 <p>类别：结构模式
 享元设计模式：这个是为了解决有大量对象时的性能问题提出的。具体实现其实是复杂的。就是代码超级难理解，感觉还是client懂计算机内存知识，自己用指针写还方便些。</p>
 <p>这个模式要实现的是，让用户只管向程序里加对象，至于对象的那些部分需要共享，则是由设计者决定，并写好，让用户不需要管理内存相关的东西。</p>
 <p>具体实现中，抽像的unique一个类。抽象的share一个类，然后用flyweight来引用一个share，用具体函数传参来使用unique。然后还有一个flyweightfactory类来管理flyweight类，保证有可以share的就share，没有的就加入。</p>
 <p><del>这里就是需要添加用户用法学习的模式，我还不懂，第二次看的时候加上吧。</del></p>
-<h3 id="适用条件-10">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-10">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-10">适用条件</h3>
 <p>Use the Flyweight pattern only when your program must support a huge number of objects which barely fit into available RAM.</p>
 <p>The benefit of applying the pattern depends heavily on how and where it’s used. It’s most useful when:</p>
 <pre><code>an application needs to spawn a huge number of similar objects
 this drains all available RAM on a target device
 the objects contain duplicate states which can be extracted and shared between multiple objects
 </code></pre>
-<h2 id="facade">
-  facade
-  <a class="heading-link" href="#facade">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="facade">facade</h2>
 <p>类别：结构模式
 门面模式：就是最基础的，包一层的思想，有点想hal库和直接寄存器操作的关系。弄出来的类只有方法和指针，指向需要的子系统。</p>
 <p>其实蛮奇怪的，对于一个类到底应该怎么理解呢，我以前总感觉类里一定要有个成员，比如一个int这种，然后成员函数是围绕int来设计的，现在看设计模式，感觉类只是用于规划的一个东西，很难说是一个有成员的东西。</p>
-<h3 id="适用条件-11">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-11">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-11">适用条件</h3>
 <p>Use the Facade pattern when you need to have a limited but straightforward interface to a complex subsystem.</p>
 <p>Often, subsystems get more complex over time. Even applying design patterns typically leads to creating more classes. A subsystem may become more flexible and easier to reuse in various contexts, but the amount of configuration and boilerplate code it demands from a client grows ever larger. The Facade attempts to fix this problem by providing a shortcut to the most-used features of the subsystem which fit most client requirements.</p>
 <p>Use the Facade when you want to structure a subsystem into layers.</p>
 <p>Create facades to define entry points to each level of a subsystem. You can reduce coupling between multiple subsystems by requiring them to communicate only through facades.</p>
 <p>For example, let’s return to our video conversion framework. It can be broken down into two layers: video- and audio-related. For each layer, you can create a facade and then make the classes of each layer communicate with each other via those facades. This approach looks very similar to the Mediator pattern.</p>
-<h2 id="adapterwrapper">
-  Adapter/Wrapper
-  <a class="heading-link" href="#adapterwrapper">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="adapterwrapper">Adapter/Wrapper</h2>
 <p>类别：创造模式
 适应器：要用3方lib，但结构和我想要的不一样，就搞个adapter，adapter里指向第3方lib，client用adapter提供的方法。</p>
-<h3 id="适用条件-12">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-12">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-12">适用条件</h3>
 <p>Use the Adapter class when you want to use some existing class, but its interface isn’t compatible with the rest of your code.</p>
 <p>The Adapter pattern lets you create a middle-layer class that serves as a translator between your code and a legacy class, a 3rd-party class or any other class with a weird interface.</p>
 <p>Use the pattern when you want to reuse several existing subclasses that lack some common functionality that can’t be added to the superclass.</p>
 <p>You could extend each subclass and put the missing functionality into new child classes. However, you’ll need to duplicate the code across all of these new classes, which smells really bad.</p>
 <p>The much more elegant solution would be to put the missing functionality into an adapter class. Then you would wrap objects with missing features inside the adapter, gaining needed features dynamically. For this to work, the target classes must have a common interface, and the adapter’s field should follow that interface. This approach looks very similar to the Decorator pattern.</p>
-<h2 id="mediator">
-  Mediator
-  <a class="heading-link" href="#mediator">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="mediator">Mediator</h2>
 <p>类别：结构模式
 中介/调节者模式：其实如果看过黑马的linux网络编程的话，你会感觉反应堆模型和这个还蛮像的，但这个是代码协作的模式。就是希望用户用类A时，可以只用一个mediator，而不用好多其他类来实现一个功能。</p>
 <p>每个component要有指向mediator的指针，虚mediator要有一个notify虚函数给component用。concretemediator要指向所有component来调用他们，具体的调用代码就可以写在mediator里。</p>
-<h3 id="适用条件-13">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-13">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-13">适用条件</h3>
 <p>Use the Mediator pattern when it’s hard to change some of the classes because they are tightly coupled to a bunch of other classes.</p>
 <p>The pattern lets you extract all the relationships between classes into a separate class, isolating any changes to a specific component from the rest of the components.</p>
 <p>Use the pattern when you can’t reuse a component in a different program because it’s too dependent on other components.</p>
 <p>After you apply the Mediator, individual components become unaware of the other components. They could still communicate with each other, albeit indirectly, through a mediator object. To reuse a component in a different app, you need to provide it with a new mediator class.</p>
 <p>Use the Mediator when you find yourself creating tons of component subclasses just to reuse some basic behavior in various contexts.</p>
 <p>Since all relations between components are contained within the mediator, it’s easy to define entirely new ways for these components to collaborate by introducing new mediator classes, without having to change the components themselves.</p>
-<h2 id="state">
-  State
-  <a class="heading-link" href="#state">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="state">State</h2>
 <p>类别：结构模式
 状态模式：就是状态机的类设计的体现，整体架构很像strategy，但是在具体的状态里一般会引用调用状态类的类。</p>
 <p>实现时，要把所有状态的共同操作提取出来，弄成基类，然后一个个实现。
 <del>我应该把图都偷过来的</del></p>
-<h3 id="适用条件-14">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-14">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-14">适用条件</h3>
 <p>Use the State pattern when you have an object that behaves differently depending on its current state, the number of states is enormous, and the state-specific code changes frequently.</p>
 <p>The pattern suggests that you extract all state-specific code into a set of distinct classes. As a result, you can add new states or change existing ones independently of each other, reducing the maintenance cost.</p>
 <p>Use the pattern when you have a class polluted with massive conditionals that alter how the class behaves according to the current values of the class’s fields.</p>
 <p>The State pattern lets you extract branches of these conditionals into methods of corresponding state classes. While doing so, you can also clean temporary fields and helper methods involved in state-specific code out of your main class.</p>
 <p>Use State when you have a lot of duplicate code across similar states and transitions of a condition-based state machine.</p>
 <p>The State pattern lets you compose hierarchies of state classes and reduce duplication by extracting common code into abstract base classes.</p>
-<h2 id="memento">
-  Memento
-  <a class="heading-link" href="#memento">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="memento">Memento</h2>
 <p>类别：行为模式
 备忘录（便签，那种一层一层撕下来的，我的理解了）模式：这个是为了实现类似于文档编辑中undo，reverse操作的设计模式。</p>
 <p>具体实现时，需要一个memento虚类，主要实现按名字索引，存储状态，返回状态，返回时间（就是状态的标签）。
 然后一个具体的功能类（就是具体做业务流程的类），这个类要有restore和save功能，就用memento实现。
 再来一个caretaker类，包含功能类的引用和memento类指针组，专门用于实现undo和backup功能（这个类起到了隔离作用，用户用这个类的功能来实现状态的undo和restore）。</p>
-<h3 id="适用条件-15">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-15">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-15">适用条件</h3>
 <p>Use the Memento pattern when you want to produce snapshots of the object’s state to be able to restore a previous state of the object.</p>
 <p>The Memento pattern lets you make full copies of an object’s state, including private fields, and store them separately from the object. While most people remember this pattern thanks to the “undo” use case, it’s also indispensable when dealing with transactions (i.e., if you need to roll back an operation on error).</p>
 <p>Use the pattern when direct access to the object’s fields/getters/setters violates its encapsulation.</p>
 <p>The Memento makes the object itself responsible for creating a snapshot of its state. No other object can read the snapshot, making the original object’s state data safe and secure.</p>
-<h2 id="composite">
-  Composite
-  <a class="heading-link" href="#composite">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="composite">Composite</h2>
 <p>类别：结构模式
 组合模式：组合模式是解决树状结构难以访问，对外保证只用简单方法就可以使用树状结构的一个模式。就是这个类一定要是可以用树表达的。</p>
 <p>其实就是树的应用了，比如说，一个高纬度箱子，里面可以继续装箱子或实际物品，然后要计算一个箱子装的所有东西的价值，现在就要用树了，要用户自己写便利不现实，就弄一个有getvalue的基类，所有物体和箱子都继承这个，然后箱子要有基类指针组，然后就是leetcode哪里那套了。</p>
-<h3 id="适用条件-16">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-16">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-16">适用条件</h3>
 <p>Applicability</p>
 <p>Use the Composite pattern when you have to implement a tree-like object structure.</p>
 <p>The Composite pattern provides you with two basic element types that share a common interface: simple leaves and complex containers. A container can be composed of both leaves and other containers. This lets you construct a nested recursive object structure that resembles a tree.</p>
 <p>Use the pattern when you want the client code to treat both simple and complex elements uniformly.</p>
 <p>All elements defined by the Composite pattern share a common interface. Using this interface, the client doesn’t have to worry about the concrete class of the objects it works with.</p>
-<h2 id="iterator">
-  Iterator
-  <a class="heading-link" href="#iterator">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="iterator">Iterator</h2>
 <p>类别：结构模式
 迭代器：将复杂的内部结构弄得可以用getnext和hasleft两个函数遍历出来，其实就是封装遍历过程。</p>
 <p>我比较在意的是为什么示例中为什么又用了友元，这个的事件我大概率会用工厂给他包含就好。</p>
-<h3 id="适用条件-17">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-17">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-17">适用条件</h3>
 <p>Use the Iterator pattern when your collection has a complex data structure under the hood, but you want to hide its complexity from clients (either for convenience or security reasons).</p>
 <p>The iterator encapsulates the details of working with a complex data structure, providing the client with several simple methods of accessing the collection elements. While this approach is very convenient for the client, it also protects the collection from careless or malicious actions which the client would be able to perform if working with the collection directly.</p>
 <p>Use the pattern to reduce duplication of the traversal code across your app.</p>
 <p>The code of non-trivial iteration algorithms tends to be very bulky. When placed within the business logic of an app, it may blur the responsibility of the original code and make it less maintainable. Moving the traversal code to designated iterators can help you make the code of the application more lean and clean.</p>
 <p>Use the Iterator when you want your code to be able to traverse different data structures or when types of these structures are unknown beforehand.</p>
 <p>The pattern provides a couple of generic interfaces for both collections and iterators. Given that your code now uses these interfaces, it’ll still work if you pass it various kinds of collections and iterators that implement these interfaces.</p>
-<h2 id="chain-of-responsibility">
-  chain of responsibility
-  <a class="heading-link" href="#chain-of-responsibility">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="chain-of-responsibility">chain of responsibility</h2>
 <p>类别：行为模式
 责任链模式：其实咋一看实现和decorator很想，几乎没啥区别，也是派生类即包含又继承基类。但是区别还是有的，decorator是完全包含前面的方法，但责任链可以按心情看用不用前面的东西，或者直接停止。</p>
-<h3 id="适用条件-18">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-18">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-18">适用条件</h3>
 <p>当程序需要以不同方式处理不同类型的请求，但具体请求类型及其顺序事先未知时，可以使用责任链模式。</p>
 <p>该模式允许你将多个处理器连接到一条链中，并在收到请求时“询问”每个处理器是否能处理该请求。这样所有处理员都有机会处理请求。</p>
 <p>当必须按特定顺序执行多个处理程序时，使用该模式。</p>
 <p>由于你可以任意顺序连接链中的处理器，所有请求都会按你计划的方式通过链条。</p>
 <p>当处理器集合及其顺序在运行时应当发生变化时，使用CoR模式。</p>
 <p>如果你在处理程序类中为引用字段提供设置器，你就能动态插入、删除或重排处理程序。</p>
-<h2 id="command">
-  command
-  <a class="heading-link" href="#command">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="command">command</h2>
 <p>类别：行为模式
 命令模式：咋一看，是&quot;啊啊啊，我真的要控制你了&quot;这种感觉。其实完全是两码事了，本质是职责分离，一个类的功能要足够小。例子是，一个按钮，可以是复制按钮，可以是重置按钮，然后复制操作又可以用其他方法触发，比如ctrl+c（或者p）。这时最好是让按钮包含一个command类，command里写去调用复制功能的代码。</p>
-<h3 id="适用条件-19">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-19">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-19">适用条件</h3>
 <p>Use the Command pattern when you want to parameterize objects with operations.</p>
 <p>The Command pattern can turn a specific method call into a stand-alone object. This change opens up a lot of interesting uses: you can pass commands as method arguments, store them inside other objects, switch linked commands at runtime, etc.</p>
 <p>Here’s an example: you’re developing a GUI component such as a context menu, and you want your users to be able to configure menu items that trigger operations when an end user clicks an item.</p>
@@ -731,113 +514,55 @@ the objects contain duplicate states which can be extracted and shared between m
 <p>To be able to revert operations, you need to implement the history of performed operations. The command history is a stack that contains all executed command objects along with related backups of the application’s state.</p>
 <p>This method has two drawbacks. First, it isn’t that easy to save an application’s state because some of it can be private. This problem can be mitigated with the Memento pattern.</p>
 <p>Second, the state backups may consume quite a lot of RAM. Therefore, sometimes you can resort to an alternative implementation: instead of restoring the past state, the command performs the inverse operation. The reverse operation also has a price: it may turn out to be hard or even impossible to implement.</p>
-<h2 id="vistord">
-  vistord
-  <a class="heading-link" href="#vistord">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="vistord">vistord</h2>
 <p>类别：行为模式
 拜访者模式：其实是允许向已经定义好的class里（用最小的类修改）加功能函数的一个方法~~（有意思的是，要我说，其实无论怎么样，加功能，改类，就是容易出bug，搞个这个模式复杂化后应该更容易出问题才是）~~。</p>
 <p>具体做法中，让功能类继承一个accept函数，用于接受一个vistor，这个accept就只用调用vistor里的访问功能类的函数就对了。相当于让vistor里的函数可以让本来功能类使用。vistor类里的函数可能得要写多个vistor函数，因为可能需要访问多种不一样的class，那就需要多种函数了。</p>
-<h3 id="适用条件-20">
-  适用条件
-  <a class="heading-link" href="#%e9%80%82%e7%94%a8%e6%9d%a1%e4%bb%b6-20">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="适用条件-20">适用条件</h3>
 <p>Use the Visitor when you need to perform an operation on all elements of a complex object structure (for example, an object tree).</p>
 <p>The Visitor pattern lets you execute an operation over a set of objects with different classes by having a visitor object implement several variants of the same operation, which correspond to all target classes.</p>
 <p>Use the Visitor to clean up the business logic of auxiliary behaviors.</p>
 <p>The pattern lets you make the primary classes of your app more focused on their main jobs by extracting all other behaviors into a set of visitor classes.</p>
 <p>Use the pattern when a behavior makes sense only in some classes of a class hierarchy, but not in others.</p>
 <p>You can extract this behavior into a separate visitor class and implement only those visiting methods that accept objects of relevant classes, leaving the rest empty.</p>
-
-      </div>
-
-
-      <footer>
-        
-
-
-        
-        
-        
-        
-        
-        
-        
-      </footer>
-    </article>
-
-    
-  </section>
-
+</div><div data-pagefind-ignore><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2026-08-21</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span></span>
+            </div>
+        </div>
     </div>
 
-    <footer class="footer">
-  <section class="container">
-    ©
-    
-    2026
-     UOGOG 
-    ·
-    
-    技术支持 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
-    
-  </section>
-</footer>
+    <div class="post-info-more">
+        <section class="post-tags"><i class="fas fa-tags" aria-hidden="true"></i>&nbsp;<a href="/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">设计模式</a>,&nbsp;<a href="/tags/c&#43;&#43;/">C&#43;&#43;</a>,&nbsp;<a href="/tags/%E7%BC%96%E7%A8%8B/">编程</a></section>
+        <section>
+            <span><button type="button" class="link-like" onclick="window.history.back();">返回</button></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
 
-  </main>
+    <div class="post-nav"><a href="/posts/ros2/" class="prev" rel="prev" title="ROS2 学习"><i class="fas fa-angle-left" aria-hidden="true"></i>ROS2 学习</a></div>
+</div>
+</div><div data-pagefind-ignore></div>
+    </article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.170.1">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.1"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright" aria-hidden="true"></i><span itemprop="copyrightYear">2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="https://github.com/uogog/" target="_blank">UOGOG</a></span></div>
+        </div>
+    </footer></div>
 
-  
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+            </a>
+        </div>
 
-  
-  
-  <script src="/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-</body>
-
+        <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment" aria-hidden="true"></i>
+            </a>
+        </div><script src="/lib/autocomplete/autocomplete.min.js"></script><script src="/lib/lazysizes/lazysizes.min.js"></script><script src="/lib/twemoji/twemoji.min.js"></script><script src="/lib/clipboard/clipboard.min.js"></script><script>window.config={"comment":{},"search":{"fuseIndexURL":"/index.json","fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":false,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"/lib/fuse/fuse.min.js","highlightTag":"em","maxResultLength":10,"noResultsFound":"没有找到结果","snippetLength":30,"type":"fuse"},"twemoji":true};</script><script src="/js/theme.js"></script></body>
 </html>

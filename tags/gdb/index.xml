@@ -1,24 +1,40 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-	<channel>
-		<title>Gdb on UOG的BLOG</title>
-		<link>https://uogog.github.io/tags/gdb/</link>
-		<description>Recent content in Gdb on UOG的BLOG</description>
-		<generator>Hugo</generator>
-		<language>zh-cn</language>
-		
-		
-		
-		
-			<lastBuildDate>Fri, 12 Jun 2026 14:05:24 +0800</lastBuildDate>
-		
-			<atom:link href="https://uogog.github.io/tags/gdb/index.xml" rel="self" type="application/rss+xml" />
-			<item>
-				<title>GDB 调试</title>
-				<link>https://uogog.github.io/posts/gdb/</link>
-				<pubDate>Fri, 12 Jun 2026 14:05:24 +0800</pubDate>
-				<guid>https://uogog.github.io/posts/gdb/</guid>
-				<description>&lt;h2 id=&#34;gdb用于调试c程序&#34;&gt;&#xA;  gdb用于调试C程序&#xA;  &lt;a class=&#34;heading-link&#34; href=&#34;#gdb%e7%94%a8%e4%ba%8e%e8%b0%83%e8%af%95c%e7%a8%8b%e5%ba%8f&#34;&gt;&#xA;    &lt;i class=&#34;fa-solid fa-link&#34; aria-hidden=&#34;true&#34; title=&#34;链接到标题&#34;&gt;&lt;/i&gt;&#xA;    &lt;span class=&#34;sr-only&#34;&gt;链接到标题&lt;/span&gt;&#xA;  &lt;/a&gt;&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;常用指令&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;gdb &amp;lt;可执行文件&amp;gt; &lt;span class=&#34;c1&#34;&gt;# 注意这里的可执行文件一定要用 -g参数生成的&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;list &amp;lt;number&amp;gt; &lt;span class=&#34;c1&#34;&gt;#看源文件的&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;b &lt;span class=&#34;o&#34;&gt;[{&lt;/span&gt;num&lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;函数名&lt;span class=&#34;o&#34;&gt;}]&lt;/span&gt; &lt;span class=&#34;k&#34;&gt;if&lt;/span&gt; &lt;span class=&#34;nv&#34;&gt;i&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;4&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; i!&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;2&lt;/span&gt; &lt;span class=&#34;c1&#34;&gt;#设断点&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;r &lt;span class=&#34;o&#34;&gt;[&lt;/span&gt;参数&lt;span class=&#34;o&#34;&gt;]&lt;/span&gt; &lt;span class=&#34;c1&#34;&gt;# 开始执行&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;n &lt;span class=&#34;c1&#34;&gt;# 下一行&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;s &lt;span class=&#34;c1&#34;&gt;# 进入函数&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;p &lt;span class=&#34;c1&#34;&gt;# 查看变量&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;display &lt;span class=&#34;c1&#34;&gt;# 一直查看变量&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;undisplay &lt;span class=&#34;c1&#34;&gt;# 取消一直查看&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;c &lt;span class=&#34;c1&#34;&gt;# 运行到断点&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;q &lt;span class=&#34;c1&#34;&gt;# 退出&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;f &lt;span class=&#34;c1&#34;&gt;# 跳出函数&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;set&lt;/span&gt; args &lt;span class=&#34;c1&#34;&gt;# 设置参数 和 r 【】 一样效果&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;info b &lt;span class=&#34;c1&#34;&gt;# 看所有断点&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;ptype &lt;span class=&#34;c1&#34;&gt;# 看变量类型&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;bt &lt;span class=&#34;c1&#34;&gt;# 看栈帧&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;frame &lt;span class=&#34;c1&#34;&gt;# 切换栈帧&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;set&lt;/span&gt; follow-fork-mode parent&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;set&lt;/span&gt; follow-fork-mode child&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description>
-			</item>
-	</channel>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title>Gdb - 标签 - UOG的BLOG</title>
+        <link>https://uogog.github.io/tags/gdb/</link>
+        <description>Gdb - 标签 - UOG的BLOG</description>
+        <generator>Hugo -- gohugo.io</generator><language>zh-CN</language><lastBuildDate>Fri, 12 Jun 2026 14:05:24 &#43;0800</lastBuildDate><atom:link href="https://uogog.github.io/tags/gdb/" rel="self" type="application/rss+xml" /><item>
+    <title>GDB 调试</title>
+    <link>https://uogog.github.io/posts/gdb/</link>
+    <pubDate>Fri, 12 Jun 2026 14:05:24 &#43;0800</pubDate>
+    <author>UOGOG</author>
+    <guid>https://uogog.github.io/posts/gdb/</guid>
+    <description><![CDATA[<h2 id="gdb用于调试c程序">gdb用于调试C程序</h2>
+<p>常用指令</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">gdb &lt;可执行文件&gt; <span class="c1"># 注意这里的可执行文件一定要用 -g参数生成的</span>
+</span></span><span class="line"><span class="cl">list &lt;number&gt; <span class="c1">#看源文件的</span>
+</span></span><span class="line"><span class="cl">b <span class="o">[{</span>num<span class="p">|</span>函数名<span class="o">}]</span> <span class="k">if</span> <span class="nv">i</span><span class="o">=</span><span class="m">4</span> <span class="o">&amp;&amp;</span> i!<span class="o">=</span><span class="m">2</span> <span class="c1">#设断点</span>
+</span></span><span class="line"><span class="cl">r <span class="o">[</span>参数<span class="o">]</span> <span class="c1"># 开始执行</span>
+</span></span><span class="line"><span class="cl">n <span class="c1"># 下一行</span>
+</span></span><span class="line"><span class="cl">s <span class="c1"># 进入函数</span>
+</span></span><span class="line"><span class="cl">p <span class="c1"># 查看变量</span>
+</span></span><span class="line"><span class="cl">display <span class="c1"># 一直查看变量</span>
+</span></span><span class="line"><span class="cl">undisplay <span class="c1"># 取消一直查看</span>
+</span></span><span class="line"><span class="cl">c <span class="c1"># 运行到断点</span>
+</span></span><span class="line"><span class="cl">q <span class="c1"># 退出</span>
+</span></span><span class="line"><span class="cl">f <span class="c1"># 跳出函数</span>
+</span></span><span class="line"><span class="cl"><span class="nb">set</span> args <span class="c1"># 设置参数 和 r 【】 一样效果</span>
+</span></span><span class="line"><span class="cl">info b <span class="c1"># 看所有断点</span>
+</span></span><span class="line"><span class="cl">ptype <span class="c1"># 看变量类型</span>
+</span></span><span class="line"><span class="cl">bt <span class="c1"># 看栈帧</span>
+</span></span><span class="line"><span class="cl">frame <span class="c1"># 切换栈帧</span>
+</span></span><span class="line"><span class="cl"><span class="nb">set</span> follow-fork-mode parent
+</span></span><span class="line"><span class="cl"><span class="nb">set</span> follow-fork-mode child</span></span></code></pre></div></div>]]></description>
+</item>
+</channel>
 </rss>

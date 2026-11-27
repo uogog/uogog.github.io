@@ -1,207 +1,207 @@
 <!DOCTYPE html>
-<html lang="zh-cn">
+<html lang="zh-CN" dir="ltr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noodp" />
+        <title>2024年的综述阅读总结 - UOG的BLOG</title><meta name="Description" content="某种意义上的第一次正式阅读文献"><meta property="og:url" content="https://uogog.github.io/posts/survey_reading/">
+    <meta property="og:site_name" content="UOG的BLOG">
+    <meta property="og:title" content="2024年的综述阅读总结">
+    <meta property="og:description" content="某种意义上的第一次正式阅读文献">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+        <meta property="article:section" content="posts">
+        <meta property="article:published_time" content="2026-04-01T18:13:49+08:00">
+        <meta property="article:modified_time" content="2026-04-01T18:13:49+08:00">
+        <meta property="article:tag" content="AIOps">
+        <meta property="article:tag" content="LLM">
+        <meta property="article:tag" content="论文">
+        <meta property="article:tag" content="综述">
+    <meta property="og:image" content="https://uogog.github.io/images/avatar.jpg">
 
-<head>
-  <title>
-  2024年的综述阅读总结 · UOG的BLOG
-</title>
-  <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://uogog.github.io/images/avatar.jpg">
+    <meta name="twitter:title" content="2024年的综述阅读总结">
+    <meta name="twitter:description" content="某种意义上的第一次正式阅读文献">
+<meta name="application-name" content="UOG的BLOG">
+<meta name="apple-mobile-web-app-title" content="UOG的BLOG">
+<meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#212121"><meta name="msapplication-TileColor" content="#ffffff"><link rel="canonical" href="https://uogog.github.io/posts/survey_reading/" /><link rel="prev" href="https://uogog.github.io/posts/docker_net/" /><link rel="next" href="https://uogog.github.io/posts/docker_compose/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="/lib/fontawesome-free/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/fontawesome-free/css/all.min.css"></noscript><link rel="preload" href="/lib/animate/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="/lib/animate/animate.min.css"></noscript><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"UOGOG"},"dateModified":"2026-04-01T18:13:49+08:00","datePublished":"2026-04-01T18:13:49+08:00","description":"某种意义上的第一次正式阅读文献","genre":"posts","headline":"2024年的综述阅读总结","image":["https://uogog.github.io/images/avatar.jpg"],"inLanguage":"zh-CN","keywords":"AIOps, LLM, 论文, 综述","mainEntityOfPage":{"@id":"https://uogog.github.io/posts/survey_reading/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":"https://uogog.github.io/images/avatar.jpg","name":"UOGOG"},"url":"https://uogog.github.io/posts/survey_reading/","wordCount":12130}</script></head>
+    <body data-header-desktop="fixed" data-header-mobile="auto"><script>
+          const query = window.matchMedia('(prefers-color-scheme: dark)');
+          function applyTheme() {
+            let theme = window.localStorage?.getItem('theme') || 'dark';
+            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
+            document.body.setAttribute('theme', isDark? 'dark' : 'light');
+            document.body.setAttribute('cfg-theme', theme);
+          }
 
+          applyTheme();
+          query.addEventListener('change', applyTheme);
+        </script>
 
+        <a href="#main-content" class="skip-link">跳到正文</a>
 
-
-<meta name="author" content="UOGOG">
-<meta name="description" content="某种意义上的第一次正式阅读文献">
-<meta name="keywords" content="blog,developer,personal">
-
-
-
-	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="2024年的综述阅读总结">
-	<meta name="twitter:description" content="某种意义上的第一次正式阅读文献">
-
-<meta property="og:url" content="https://uogog.github.io/posts/survey_reading/">
-	<meta property="og:site_name" content="UOG的BLOG">
-	<meta property="og:title" content="2024年的综述阅读总结">
-	<meta property="og:description" content="某种意义上的第一次正式阅读文献">
-	<meta property="og:locale" content="zh_cn">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="posts">
-		<meta property="article:published_time" content="2026-04-01T18:13:49+08:00">
-		<meta property="article:modified_time" content="2026-04-01T18:13:49+08:00">
-		<meta property="article:tag" content="AIOps">
-		<meta property="article:tag" content="LLM">
-		<meta property="article:tag" content="论文">
-		<meta property="article:tag" content="综述">
-
-
-
-
-<link rel="canonical" href="https://uogog.github.io/posts/survey_reading/">
-
-
-<link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fa-regular-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
-
-
-  
-  
-  <link rel="stylesheet" href="/css/coder.min.eb24cf90dc36787516f31b2daef18b57a332c84021386a167d6a040e78be5c1e.css" integrity="sha256-6yTPkNw2eHUW8xstrvGLV6MyyEAhOGoWfWoEDni&#43;XB4=" crossorigin="anonymous" media="screen" />
-
-
-
-
-
-
-  
-    
-    
-    <link rel="stylesheet" href="/css/coder-dark.min.ad48f476275974885bdc03d5251e3cdbe1678c54a63ff772376b0ed2adc468dd.css" integrity="sha256-rUj0didZdIhb3APVJR482&#43;FnjFSmP/dyN2sO0q3EaN0=" crossorigin="anonymous" media="screen" />
-  
-
-
-
- 
-
-
-
-
-<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" sizes="any">
-<link rel="icon" type="image/png" href="/img/favicon.ico" sizes="32x32">
-<link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
-
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
-
-
-
-
-
-
-
-
-
-
-</head>
-
-
-
-
-
-
-<body class="preload-transitions colorscheme-dark">
-  
-<div class="float-container">
-    <a id="dark-mode-toggle" class="colorscheme-toggle">
-        <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
-    </a>
+        <div id="mask"></div><div class="wrapper"><header class="desktop" id="header-desktop">
+    <div class="header-wrapper">
+        <div class="header-title">
+            <a href="/" title="UOG的BLOG">UOG的BLOG</a>
+        </div>
+        <div class="menu">
+            <div class="menu-inner"><a class="menu-item" href="/posts/"> 博客(Blog) </a><a class="menu-item" href="/about/"> 关于(About) </a><span class="menu-item delimiter"></span><span class="menu-item search" id="search-desktop">
+                        <input type="text" placeholder="搜索" id="search-input-desktop" aria-label="搜索">
+                        <button type="button" class="search-button search-toggle link-like" id="search-toggle-desktop" title="搜索" aria-label="搜索">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="search-button search-clear link-like" id="search-clear-desktop" title="清空" aria-label="清空">
+                            <i class="fas fa-times-circle" aria-hidden="true"></i>
+                        </button>
+                        <span class="search-button search-loading" id="search-loading-desktop">
+                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </span><button type="button" class="menu-item theme-switch link-like" title="切换主题" aria-label="切换主题" data-label="切换主题" data-label-auto="跟随系统" data-label-light="浅色" data-label-dark="深色">
+    <i class="fas fa-adjust" aria-hidden="true"></i>
+</button>
 </div>
-
-
-  <main class="wrapper">
-    <nav class="navigation">
-  <section class="container">
-    
-    <a class="navigation-title" href="https://uogog.github.io/">
-      UOG的BLOG
-    </a>
-    
-    
-      <input type="checkbox" id="menu-toggle" />
-      <label class="menu-button float-right" for="menu-toggle">
-        <i class="fa-solid fa-bars fa-fw" aria-hidden="true"></i>
-      </label>
-      <ul class="navigation-list">
-        
-          
-            <li class="navigation-item">
-              <a class="navigation-link " href="/posts/">博客(Blog)</a>
-            </li>
-          
-            <li class="navigation-item">
-              <a class="navigation-link " href="/about/">关于(About)</a>
-            </li>
-          
-        
-        
+        </div>
+    </div>
+</header><header class="mobile" id="header-mobile">
+    <div class="header-container">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <a href="/" title="UOG的BLOG">UOG的BLOG</a>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle-mobile" title="菜单" aria-label="菜单" aria-controls="menu-mobile" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="menu" id="menu-mobile"><div class="search-wrapper">
+                    <div class="search mobile" id="search-mobile">
+                        <input type="text" placeholder="搜索" id="search-input-mobile" aria-label="搜索">
+                        <button type="button" class="search-button search-toggle link-like" id="search-toggle-mobile" title="搜索" aria-label="搜索">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="search-button search-clear link-like" id="search-clear-mobile" title="清空" aria-label="清空">
+                            <i class="fas fa-times-circle" aria-hidden="true"></i>
+                        </button>
+                        <span class="search-button search-loading" id="search-loading-mobile">
+                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                    <button type="button" class="search-cancel link-like" id="search-cancel-mobile">
+                        取消
+                    </button>
+                </div><a class="menu-item" href="/posts/" title="">博客(Blog)</a><a class="menu-item" href="/about/" title="">关于(About)</a><button type="button" class="menu-item theme-switch link-like" title="切换主题" aria-label="切换主题" data-label="切换主题" data-label-auto="跟随系统" data-label-light="浅色" data-label-dark="深色">
+    <i class="fas fa-adjust" aria-hidden="true"></i>
+</button>
+</div>
+    </div>
+</header><div class="search-dropdown desktop">
+        <div id="search-dropdown-desktop"></div>
+    </div>
+    <div class="search-dropdown mobile">
+        <div id="search-dropdown-mobile"></div>
+    </div><main class="main" id="main-content" tabindex="-1">
+                <div class="container"><div class="toc" id="toc-auto">
+            <h2 class="toc-title">目录</h2>
+            <div class="toc-content" id="toc-content-auto"></div>
+        </div><article class="page single" data-pagefind-body><h1 class="single-title animate__animated animate__flipInX" data-pagefind-meta="title[data-title]" data-title="2024年的综述阅读总结">2024年的综述阅读总结</h1><div class="post-meta" data-pagefind-ignore>
+            <div class="post-meta-line"><span class="post-author"><a href="https://github.com/uogog/" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>UOGOG</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/ai%E4%B8%8E%E8%AE%BA%E6%96%87/"><i class="far fa-folder" aria-hidden="true"></i>AI与论文</a></span></div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-04-01">2026-04-01</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 12130 字&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 25 分钟&nbsp;</div>
+        </div><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
+                <div class="details-summary toc-title">
+                    <span>目录</span>
+                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+                </div>
+                <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#文章是2024年的综述文章">文章是2024年的综述文章</a>
+      <ul>
+        <li><a href="#传统与llm的aiops的区别">传统与LLM的AIOps的区别</a>
+          <ul>
+            <li><a href="#传统的缺陷">传统的缺陷</a></li>
+          </ul>
+        </li>
+        <li><a href="#aiops的数据来源">AIOps的数据来源</a>
+          <ul>
+            <li><a href="#系统生成"><strong>系统生成</strong></a></li>
+            <li><a href="#人类写的"><strong>人类写的</strong></a></li>
+          </ul>
+        </li>
+        <li><a href="#基于llm的aiops方法">基于LLM的AIOps方法</a>
+          <ul>
+            <li><a href="#基础模型">基础模型</a></li>
+            <li><a href="#微调方法">微调方法</a></li>
+            <li><a href="#基于嵌入的方法">基于嵌入的方法</a></li>
+            <li><a href="#基于提示的方法">基于提示的方法</a></li>
+          </ul>
+        </li>
+        <li><a href="#aiops在fm失败管理中的任务">AIOps在FM失败管理中的任务</a>
+          <ul>
+            <li><a href="#数据预处理">数据预处理</a></li>
+            <li><a href="#failure--perception-故障检测">Failure  Perception 故障检测</a></li>
+            <li><a href="#root-cause-analysis-根因分析">Root Cause Analysis 根因分析</a></li>
+            <li><a href="#自动修复">自动修复</a></li>
+          </ul>
+        </li>
       </ul>
-    
-  </section>
-</nav>
-
-
-    <div class="content">
-      
-  <section class="container post">
-    <article>
-      <header>
-        <div class="post-title">
-          <h1 class="title">
-            <a class="title-link" href="https://uogog.github.io/posts/survey_reading/">
-              2024年的综述阅读总结
-            </a>
-          </h1>
-        </div>
-        <div class="post-meta">
-          <div class="date">
-            <span class="posted-on">
-              <i class="fa-solid fa-calendar" aria-hidden="true"></i>
-              <time datetime="2026-04-01T18:13:49&#43;08:00">
-                April 1, 2026
-              </time>
-            </span>
-            <span class="reading-time">
-              <i class="fa-solid fa-clock" aria-hidden="true"></i>
-              阅读时间：6 分钟
-            </span>
-          </div>
-          <div class="authors">
-  <i class="fa-solid fa-user" aria-hidden="true"></i>
-    <a href="/authors/uogog/">Uogog</a></div>
-
-          <div class="categories">
-  <i class="fa-solid fa-folder" aria-hidden="true"></i>
-    <a href="/categories/ai%E4%B8%8E%E8%AE%BA%E6%96%87/">AI与论文</a></div>
-
-          <div class="tags">
-  <i class="fa-solid fa-tag" aria-hidden="true"></i>
-    <span class="tag">
-      <a href="/tags/aiops/">AIOps</a>
-    </span>
-      <span class="separator">•</span>
-    <span class="tag">
-      <a href="/tags/llm/">LLM</a>
-    </span>
-      <span class="separator">•</span>
-    <span class="tag">
-      <a href="/tags/%E8%AE%BA%E6%96%87/">论文</a>
-    </span>
-      <span class="separator">•</span>
-    <span class="tag">
-      <a href="/tags/%E7%BB%BC%E8%BF%B0/">综述</a>
-    </span></div>
-
-        </div>
-      </header>
-
-      
-
-
-      <div class="post-content">
-        
-        <h2 id="文章是2024年的综述文章">
-  文章是2024年的综述文章
-  <a class="heading-link" href="#%e6%96%87%e7%ab%a0%e6%98%af2024%e5%b9%b4%e7%9a%84%e7%bb%bc%e8%bf%b0%e6%96%87%e7%ab%a0">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+    </li>
+    <li><a href="#data-preocessing-数据预处理">DATA PREOCESSING 数据预处理</a>
+      <ul>
+        <li><a href="#日志解析">日志解析</a>
+          <ul>
+            <li><a href="#emprical-study-实证研究">Emprical study 实证研究</a></li>
+            <li><a href="#prompt-based-approch-基于提示的方法">prompt-based approch 基于提示的方法</a></li>
+            <li><a href="#fine-tuning-approach-微调方法">Fine-tuning Approach 微调方法</a></li>
+          </ul>
+        </li>
+        <li><a href="#metrics-imputation-指标补全">Metrics imputation 指标补全</a></li>
+        <li><a href="#input-summarization-输入摘要">Input Summarization 输入摘要</a></li>
+        <li><a href="#failure-perception-失败感知">FAILURE PERCEPTION 失败感知</a>
+          <ul>
+            <li><a href="#failure-prediction--故障预测">failure prediction  故障预测</a></li>
+            <li><a href="#anomaly-detection-异常检测">anomaly detection 异常检测</a>
+              <ul>
+                <li><a href="#prediction-based-methods-基于预测的方法">Prediction-Based Methods 基于预测的方法</a></li>
+                <li><a href="#reconstruction-based-methods">Reconstruction-Based Methods</a></li>
+                <li><a href="#classification-based-methods">classification-Based Methods</a>
+                  <ul>
+                    <li><a href="#llm-assisted-classification-methods">LLM Assisted classification methods</a></li>
+                    <li><a href="#llm-decision-classification-methods">LLM-decision classification methods</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a href="#root-cause-analysis">Root Cause Analysis</a>
+          <ul>
+            <li><a href="#faliure-localization-故障定位">faliure localization 故障定位</a></li>
+            <li><a href="#failure-category-classification-故障分类">failure category classification 故障分类</a>
+              <ul>
+                <li><a href="#fine-tuning-based-methods-基于微调的方法">Fine-tuning-based methods 基于微调的方法</a></li>
+                <li><a href="#prompt-based-methods-基于提示的方法">Prompt-based methods 基于提示的方法</a></li>
+              </ul>
+            </li>
+            <li><a href="#report-generation-根因报告生成">report generation 根因报告生成</a></li>
+          </ul>
+        </li>
+        <li><a href="#auto-remediation-自动修复">auto remediation 自动修复</a>
+          <ul>
+            <li><a href="#assisted-questioning-辅助提问">Assisted Questioning 辅助提问</a></li>
+            <li><a href="#migation-solution-generation-缓解方案生成">migation solution generation 缓解方案生成</a></li>
+            <li><a href="#command-recommendation-命令推荐">command recommendation 命令推荐</a></li>
+            <li><a href="#sript-generation-脚本生成">Sript Generation 脚本生成</a></li>
+            <li><a href="#automatic-execution-自动执行">automatic execution 自动执行</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav></div>
+            </div><div class="content" id="content"><h2 id="文章是2024年的综述文章">文章是2024年的综述文章</h2>
 <p>本文开头就写出现了传统AIOps和基于LLM的AIOps
 说了传统的有缺陷，LLM的有优势。
 二者有不同，然后会分点讨论不同和方法。</p>
@@ -217,22 +217,10 @@
 <li>适用于不同AIOps子任务的LLM方法</li>
 <li>该领域的挑战和未来方向</li>
 </ul>
-<h3 id="传统与llm的aiops的区别">
-  传统与LLM的AIOps的区别
-  <a class="heading-link" href="#%e4%bc%a0%e7%bb%9f%e4%b8%8ellm%e7%9a%84aiops%e7%9a%84%e5%8c%ba%e5%88%ab">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="传统与llm的aiops的区别">传统与LLM的AIOps的区别</h3>
 <p>这里主要说传统的AIOps是基于机器学习的有缺陷。
 基于LLM的有优势，并分析了原因。</p>
-<h4 id="传统的缺陷">
-  传统的缺陷
-  <a class="heading-link" href="#%e4%bc%a0%e7%bb%9f%e7%9a%84%e7%bc%ba%e9%99%b7">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="传统的缺陷">传统的缺陷</h4>
 <p><em><strong>有如下原因：</strong></em></p>
 <ul>
 <li>Need for complex feature extraction engineering.需要复杂的特征工程</li>
@@ -241,47 +229,23 @@
 <li>Limited model adaptability.模型适应性受限 系统迭代时模型需要重新训练</li>
 <li>Restricted levels of automation.自动化程度受限</li>
 </ul>
-<h3 id="aiops的数据来源">
-  AIOps的数据来源
-  <a class="heading-link" href="#aiops%e7%9a%84%e6%95%b0%e6%8d%ae%e6%9d%a5%e6%ba%90">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="aiops的数据来源">AIOps的数据来源</h3>
 <p>两个大来源：<em><strong>系统生成的</strong></em>，<em><strong>人类写的</strong></em></p>
-<h4 id="系统生成">
-  <strong>系统生成</strong>
-  <a class="heading-link" href="#%e7%b3%bb%e7%bb%9f%e7%94%9f%e6%88%90">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="系统生成"><strong>系统生成</strong></h4>
 <p>文章中就写了三类: 日志、指标、跟踪</p>
 <ul>
 <li>日志(logs): 就是各种系统日志、应用日志、错误日志等文本数据，对于诊断问题，理解系统行为和追踪问题很重要</li>
 <li>指标(metrics): 就是CPU利用率、内存使用率，网络延迟等量化指标</li>
 <li>跟踪(traves): 是分布式系统中请求的跟踪数据，记录了请求在系统中的路径和时间信息，对于分析性能瓶颈和故障传播很有用</li>
 </ul>
-<h4 id="人类写的">
-  <strong>人类写的</strong>
-  <a class="heading-link" href="#%e4%ba%ba%e7%b1%bb%e5%86%99%e7%9a%84">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="人类写的"><strong>人类写的</strong></h4>
 <p>三种：软件信息(software information)，问题和回答(question and answer)，事件报告（incident report工单？）</p>
 <ul>
 <li>软件信息：就是系统文档、设计文档、代码注释、源代码等文本数据，提供了系统的结构和功能信息，可以让LLM更好地理解系统的工作原理和潜在问题。</li>
 <li>问题和回答：就是问答对，可能是系统管理员或者用户提出的问题和相应的回答，这些数据可以帮操作员更快地找到解决方案，或者让LLM学习如何回答类似的问题,还有和软件信息一样的功能</li>
 <li>事件报告：就是系统发生故障或者异常时的报告，一般都是人记录的，以前一般交付给值班人员。现在有LLM可以自动分析这些报告，提取关键信息，甚至提供解决方案建议。</li>
 </ul>
-<h3 id="基于llm的aiops方法">
-  基于LLM的AIOps方法
-  <a class="heading-link" href="#%e5%9f%ba%e4%ba%8ellm%e7%9a%84aiops%e6%96%b9%e6%b3%95">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="基于llm的aiops方法">基于LLM的AIOps方法</h3>
 <p>文章把现在有的方法分类成4类：</p>
 <ul>
 <li>foundation model 基础模型:指直接用现有大模型而不微调</li>
@@ -289,25 +253,13 @@
 <li>embedding-based approach 基于嵌入的方法:基于嵌入的方法利用预训练模型生成的表示来捕捉语义信息并提高任务性能</li>
 <li>prompt-based approach 基于提示的方法:指人写提示来应用模型</li>
 </ul>
-<h4 id="基础模型">
-  基础模型
-  <a class="heading-link" href="#%e5%9f%ba%e7%a1%80%e6%a8%a1%e5%9e%8b">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="基础模型">基础模型</h4>
 <p>分两类：</p>
 <ol>
 <li>用tansformer模型</li>
 <li>用其他的RNN，CNN等模型</li>
 </ol>
-<h4 id="微调方法">
-  微调方法
-  <a class="heading-link" href="#%e5%be%ae%e8%b0%83%e6%96%b9%e6%b3%95">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="微调方法">微调方法</h4>
 <p>分两类：</p>
 <ol>
 <li>全面微调 Full Fine-Tuning:所有参数都微调，但现在都没钱，多用BERT和T5</li>
@@ -319,13 +271,7 @@
 <li>适配器微调Adapter Tuning 这个也要冻结原模型，但要求在模型里加入adapter层</li>
 </ul>
 <p>这3种技术文中都有介绍，具体实现我还不清楚,目前这个方法最流行</p>
-<h4 id="基于嵌入的方法">
-  基于嵌入的方法
-  <a class="heading-link" href="#%e5%9f%ba%e4%ba%8e%e5%b5%8c%e5%85%a5%e7%9a%84%e6%96%b9%e6%b3%95">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="基于嵌入的方法">基于嵌入的方法</h4>
 <p>这里<strong>嵌入embedding-based</strong>的含义是指将输入数据（如文本、指标等）转换为向量表示，以便于机器学习模型处理和理解。基于嵌入的方法利用预训练模型生成的表示来捕捉语义信息并提高任务性能。</p>
 <ol>
 <li>预训练嵌入（Pre-Trained Embedding）
@@ -333,13 +279,7 @@
 <li>提示嵌入（Prompt Embedding）
 提示嵌入方法侧重于为 LLM 设计特定的嵌入方法，以有效捕获 AIOps 中各种数据源的语义信息。通过提供自然语言提示词或指令，这些方法激活 LLM 的处理能力，生成任务特定的嵌入向量。这种方法能够产生灵活且针对特定任务的嵌入，适用于不同的 AIOps 应用。目前，许多基于指标（metrics）的工作采用这种方法，将指标数据转换为更适合 LLM 理解的格式。这个主要是写提示词加metrics数据一起输入模型，模型会把它们转换。</li>
 </ol>
-<h4 id="基于提示的方法">
-  基于提示的方法
-  <a class="heading-link" href="#%e5%9f%ba%e4%ba%8e%e6%8f%90%e7%a4%ba%e7%9a%84%e6%96%b9%e6%b3%95">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="基于提示的方法">基于提示的方法</h4>
 <p>这个就是直接写prompt来让模型完成任务,说白了就是提示词工程。<del>真的有用吗？？？</del>&#x1f625;</p>
 <p><strong>4个类：</strong></p>
 <ol>
@@ -348,13 +288,7 @@
 <li>任务指令提示（Task Instruction Prompting）。任务指令提示是指向模型明确说明要执行的任务。该方法利用模型遵循详细自然语言指令的能力，有效完成特定任务。在本综述中，我们将许多简单或零样本方法归入此类。许多早期 AIOps 工作使用这种方法来完成特定任务。</li>
 <li>基于知识的方法（Knowledge-Based Approach）。这种方法将外部知识整合到模型的响应中。例如工具增强生成（Tool Augmented Generation, TAG），即模型使用外部工具或 API 来增强其能力；以及检索增强生成（Retrieval Augmented Generation, RAG），即从外部来源检索相关信息以改进模型的响应。这是 AIOps 工作中最常用的方法，也是在特定任务上提升 LLM 性能最有效的方法。</li>
 </ol>
-<h3 id="aiops在fm失败管理中的任务">
-  AIOps在FM失败管理中的任务
-  <a class="heading-link" href="#aiops%e5%9c%a8fm%e5%a4%b1%e8%b4%a5%e7%ae%a1%e7%90%86%e4%b8%ad%e7%9a%84%e4%bb%bb%e5%8a%a1">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="aiops在fm失败管理中的任务">AIOps在FM失败管理中的任务</h3>
 <p>文章中提到的任务有：</p>
 <ol>
 <li>Data Preprocessing 数据预处理</li>
@@ -362,13 +296,7 @@
 <li>Root Cause Analysis 根因分析</li>
 <li>Auto Remediation 自动修复</li>
 </ol>
-<h4 id="数据预处理">
-  数据预处理
-  <a class="heading-link" href="#%e6%95%b0%e6%8d%ae%e9%a2%84%e5%a4%84%e7%90%86">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="数据预处理">数据预处理</h4>
 <p>这里和传统的不同，不是爬取和清洗。
 有3种方法：</p>
 <ul>
@@ -376,60 +304,44 @@
 <li>Metrics imputation 指标补全：处理缺失的指标数据，使用插值或预测方法填补缺失值，以确保数据的完整性。</li>
 <li>Input summarization 输入摘要：将大量的输入数据（如日志、指标等）进行摘要，提取关键信息，这样后面调用llm可以减少输入长度，提高效率。</li>
 </ul>
-<h4 id="failure--perception-故障检测">
-  Failure  Perception 故障检测
-  <a class="heading-link" href="#failure--perception-%e6%95%85%e9%9a%9c%e6%a3%80%e6%b5%8b">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="failure--perception-故障检测">Failure  Perception 故障检测</h4>
 <ul>
 <li>failure prediction 故障预测：使用机器学习或深度学习模型分析历史数据，预测系统可能发生的故障。这有助于提前采取措施，避免故障发生。单实际很难搞。</li>
 <li>Anomaly Detection
 异常检测：识别系统中不正常的行为或模式，这些异常可能是潜在故障的迹象。常用方法包括统计方法、机器学习算法和深度学习模型。这里其实蛮难的。</li>
 </ul>
-<h4 id="root-cause-analysis-根因分析">
-  Root Cause Analysis 根因分析
-  <a class="heading-link" href="#root-cause-analysis-%e6%a0%b9%e5%9b%a0%e5%88%86%e6%9e%90">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="root-cause-analysis-根因分析">Root Cause Analysis 根因分析</h4>
 <p>检测到故障后，分析导致故障的根本原因。这通常涉及分析日志、指标和其他相关数据，以确定引发问题的具体因素。LLM可以帮助理解复杂的系统交互和依赖关系，从而更有效地进行根因分析。</p>
 <p>3种任务：</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">任务类型</th>
-					<th style="text-align: left">任务定义</th>
-					<th style="text-align: left">描述</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left">fault localization 故障定位</td>
-					<td style="text-align: left">确定故障发生的位置</td>
-					<td style="text-align: left">通过分析系统数据，确定故障发生的具体组件或模块</td>
-			</tr>
-			<tr>
-					<td style="text-align: left">failure category classification 故障分类</td>
-					<td style="text-align: left">将故障归类到预定义的类别中</td>
-					<td style="text-align: left">根据故障的特征和影响，将其分类为特定类型，如硬件故障、软件缺陷等</td>
-			</tr>
-			<tr>
-					<td style="text-align: left">root cause report generation 根因报告生成</td>
-					<td style="text-align: left">生成描述根因分析结果的报告</td>
-					<td style="text-align: left">基于分析结果，生成详细的报告，说明故障的根本原因和可能的解决方案,这个一般包含前两个任务</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="自动修复">
-  自动修复
-  <a class="heading-link" href="#%e8%87%aa%e5%8a%a8%e4%bf%ae%e5%a4%8d">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">任务类型</th>
+        <th style="text-align: left">任务定义</th>
+        <th style="text-align: left">描述</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left">fault localization 故障定位</td>
+        <td style="text-align: left">确定故障发生的位置</td>
+        <td style="text-align: left">通过分析系统数据，确定故障发生的具体组件或模块</td>
+      </tr>
+      <tr>
+        <td style="text-align: left">failure category classification 故障分类</td>
+        <td style="text-align: left">将故障归类到预定义的类别中</td>
+        <td style="text-align: left">根据故障的特征和影响，将其分类为特定类型，如硬件故障、软件缺陷等</td>
+      </tr>
+      <tr>
+        <td style="text-align: left">root cause report generation 根因报告生成</td>
+        <td style="text-align: left">生成描述根因分析结果的报告</td>
+        <td style="text-align: left">基于分析结果，生成详细的报告，说明故障的根本原因和可能的解决方案,这个一般包含前两个任务</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h4 id="自动修复">自动修复</h4>
 <p>5种任务:</p>
 <ul>
 <li>Assisted Questioning。就是现在最常见的修bug方法，人问，LLM回答。</li>
@@ -438,99 +350,65 @@
 <li>Script generation 脚本生成：基于故障分析结果，自动生成修复脚本，以便快速执行修复操作。这是直接让LLM生成脚本，可能需要人审核。</li>
 <li>Automatic execution 自动执行：在某些情况下，系统可以配置为在检测到特定故障时自动执行预定义的修复措施。这需要高度的信任和准确性，以避免误操作。这个目前研究不多，毕竟风险比较大,准确度不够高。</li>
 </ul>
-<h2 id="data-preocessing-数据预处理">
-  DATA PREOCESSING 数据预处理
-  <a class="heading-link" href="#data-preocessing-%e6%95%b0%e6%8d%ae%e9%a2%84%e5%a4%84%e7%90%86">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h2>
+<h2 id="data-preocessing-数据预处理">DATA PREOCESSING 数据预处理</h2>
 <p>对于人类写的输入，主要是用LLM来做输入摘要，提取关键信息，减少输入长度，提高效率。</p>
-<h3 id="日志解析">
-  日志解析
-  <a class="heading-link" href="#%e6%97%a5%e5%bf%97%e8%a7%a3%e6%9e%90">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="日志解析">日志解析</h3>
 <p>日志解析是将半结构化的文本日志转换成独立的事件模板(event template),转换成事件模板后就可以做成序列组（sequence group）了。后面Failure Perception和RCA就可以用了.</p>
 <p>原有的模型泛化性不好，LLM可以提供很好的泛化能力，适用于不同系统和日志格式。但是，LLM在专门的日志解析能力上并不好，因为不一致性和计算开销太大，有很多研究在这方面。</p>
-<h4 id="emprical-study-实证研究">
-  Emprical study 实证研究
-  <a class="heading-link" href="#emprical-study-%e5%ae%9e%e8%af%81%e7%a0%94%e7%a9%b6">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="emprical-study-实证研究">Emprical study 实证研究</h4>
 <p>Priyanka用chatgpt做过zero-shot的日志解析，结果不太好，主要是不一致和scalability(这个专指开销).
 用好的提示词可以提高性能，特别是fewshot的情况</p>
-<h4 id="prompt-based-approch-基于提示的方法">
-  prompt-based approch 基于提示的方法
-  <a class="heading-link" href="#prompt-based-approch-%e5%9f%ba%e4%ba%8e%e6%8f%90%e7%a4%ba%e7%9a%84%e6%96%b9%e6%b3%95">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="prompt-based-approch-基于提示的方法">prompt-based approch 基于提示的方法</h4>
 <p>这一段介绍了很多我没见过的方法和东西，很多名词我不懂，用ai告诉我的总结如下：</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">方法</th>
-					<th style="text-align: left">解决什么问题</th>
-					<th style="text-align: left">关键技术</th>
-					<th style="text-align: left">一句话理解</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><em><strong>LILAC</strong></em></td>
-					<td style="text-align: left">LLM调用太慢太贵</td>
-					<td style="text-align: left">缓存机制 + 层次采样</td>
-					<td style="text-align: left">把解析过的模板存起来，下次直接用</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><em><strong>LLMParser</strong></em></td>
-					<td style="text-align: left">是不是非得用大模型？</td>
-					<td style="text-align: left">对比4个不同尺寸模型</td>
-					<td style="text-align: left"><em><strong>小模型也能做，可能更好</strong></em></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><em><strong>Lemur</strong></em></td>
-					<td style="text-align: left">怎么选给LLM看的示例？</td>
-					<td style="text-align: left">信息熵聚类 + 思维链</td>
-					<td style="text-align: left">选&quot;最具代表性&quot;的日志当例子</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><em><strong>DivLog</strong></em></td>
-					<td style="text-align: left">怎么提高模板准确性？</td>
-					<td style="text-align: left">RAG检索 + ICL学习</td>
-					<td style="text-align: left">先从库里找相似的，再让LLM改</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><em><strong>Sun et al.</strong></em></td>
-					<td style="text-align: left">怎么落地到实际系统？</td>
-					<td style="text-align: left">云原生平台 + GPT-3.5</td>
-					<td style="text-align: left">做了个完整系统，不只是算法</td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">方法</th>
+        <th style="text-align: left">解决什么问题</th>
+        <th style="text-align: left">关键技术</th>
+        <th style="text-align: left">一句话理解</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><em><strong>LILAC</strong></em></td>
+        <td style="text-align: left">LLM调用太慢太贵</td>
+        <td style="text-align: left">缓存机制 + 层次采样</td>
+        <td style="text-align: left">把解析过的模板存起来，下次直接用</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><em><strong>LLMParser</strong></em></td>
+        <td style="text-align: left">是不是非得用大模型？</td>
+        <td style="text-align: left">对比4个不同尺寸模型</td>
+        <td style="text-align: left"><em><strong>小模型也能做，可能更好</strong></em></td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><em><strong>Lemur</strong></em></td>
+        <td style="text-align: left">怎么选给LLM看的示例？</td>
+        <td style="text-align: left">信息熵聚类 + 思维链</td>
+        <td style="text-align: left">选&quot;最具代表性&quot;的日志当例子</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><em><strong>DivLog</strong></em></td>
+        <td style="text-align: left">怎么提高模板准确性？</td>
+        <td style="text-align: left">RAG检索 + ICL学习</td>
+        <td style="text-align: left">先从库里找相似的，再让LLM改</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><em><strong>Sun et al.</strong></em></td>
+        <td style="text-align: left">怎么落地到实际系统？</td>
+        <td style="text-align: left">云原生平台 + GPT-3.5</td>
+        <td style="text-align: left">做了个完整系统，不只是算法</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <p>我还需要看看这几个原文的摘要。
 2025年的定论：LLMParser和DivLog不是&quot;谁对谁错&quot;，而是&quot;各司其职&quot;。最优方案是&quot;微调后的小模型作为大脑，RAG作为知识库，缓存作为快捷键&quot;的分层架构。小模型+RAG不仅在理论上可行，在特定领域已超越大模型</p>
-<h4 id="fine-tuning-approach-微调方法">
-  Fine-tuning Approach 微调方法
-  <a class="heading-link" href="#fine-tuning-approach-%e5%be%ae%e8%b0%83%e6%96%b9%e6%b3%95">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="fine-tuning-approach-微调方法">Fine-tuning Approach 微调方法</h4>
 <p>这个就好理解多了，就是微调大模型，让大模型专门搞日志解析，目前有OWL和BERT这两种。具体的得看原文了。</p>
-<h3 id="metrics-imputation-指标补全">
-  Metrics imputation 指标补全
-  <a class="heading-link" href="#metrics-imputation-%e6%8c%87%e6%a0%87%e8%a1%a5%e5%85%a8">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="metrics-imputation-指标补全">Metrics imputation 指标补全</h3>
 <p>挑战是生成的metrics过多（一秒千个），而且容易缺失,缺失的数据不一定表示系统又问题，补全可以让子任务更好地工作。</p>
 <p>一般有记录矩阵M[F][T],M[f][t]表示在时间t上指标f的值，缺失值用NaN表示。目标是预测这些NaN的值，让预测的值接近真实值。本质就是个回归问题，输入是时间t和指标f，输出是M[f][t]的值。</p>
 <p>指标插补方法可根据其生成多样化插补结果以反映插补过程固有不确定性的能力，分为两类:</p>
@@ -540,365 +418,333 @@
 <li>生成式方法。
 生成式方法建立在VAE、GAN和扩散模型等基础上。该类别中基于LLM的工作较少。GP-VAE、V-RIN和supnotMIWAE使用VAE方法进行指标插补，采用编码器-解码器结构，通过最大化边缘似然的证据下界（ELBO）来逼近真实数据分布。NAOMI和USGAN利用GAN进行生成式指标插补。SSSD和CSBI基于扩散模型，通过马尔可夫链的扩散步骤逐步添加噪声再逆向还原，从而捕捉复杂的数据分布。</li>
 </ol>
-<h3 id="input-summarization-输入摘要">
-  Input Summarization 输入摘要
-  <a class="heading-link" href="#input-summarization-%e8%be%93%e5%85%a5%e6%91%98%e8%a6%81">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="input-summarization-输入摘要">Input Summarization 输入摘要</h3>
 <p>输入在一般情况下是日志、指标和跟踪数据的组合，直接输入LLM会导致输入过长，效率低下。输入摘要方法通过提取关键信息来减少输入长度，提高效率。</p>
 <p>输入摘要方法由是否使用大模型分成两类：</p>
 <ol>
 <li>
 <p>无大模型方法。
 这种类型的方法不使用大模型</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">类别</th>
-					<th style="text-align: left">核心机制</th>
-					<th style="text-align: left">代表方法</th>
-					<th style="text-align: left">具体做法</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>提示剪枝 (Prompt Pruning)</strong></td>
-					<td style="text-align: left">在线移除不重要的信息</td>
-					<td style="text-align: left">DYNAICL, Selective Context, LLMLingua, LongLLMLingua</td>
-					<td style="text-align: left">基于预定义或可学习的重要性指标，从输入提示中移除不重要的token、句子或文档</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>语义压缩 (Semantic Compression)</strong></td>
-					<td style="text-align: left">将原始提示浓缩为简短摘要</td>
-					<td style="text-align: left">RECOMP, SemanticCompression</td>
-					<td style="text-align: left">将原始提示压缩成更短的摘要形式，同时保留相似的语义信息</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>基于度量的软提示 (Metric-based Soft Prompt)</strong></td>
-					<td style="text-align: left">设计场景特定的短提示</td>
-					<td style="text-align: left">Nate et al., TEST</td>
-					<td style="text-align: left">使用软提示策略为特定场景和数据设计专门的短提示，比原始提示显著更短</td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">类别</th>
+        <th style="text-align: left">核心机制</th>
+        <th style="text-align: left">代表方法</th>
+        <th style="text-align: left">具体做法</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><strong>提示剪枝 (Prompt Pruning)</strong></td>
+        <td style="text-align: left">在线移除不重要的信息</td>
+        <td style="text-align: left">DYNAICL, Selective Context, LLMLingua, LongLLMLingua</td>
+        <td style="text-align: left">基于预定义或可学习的重要性指标，从输入提示中移除不重要的token、句子或文档</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>语义压缩 (Semantic Compression)</strong></td>
+        <td style="text-align: left">将原始提示浓缩为简短摘要</td>
+        <td style="text-align: left">RECOMP, SemanticCompression</td>
+        <td style="text-align: left">将原始提示压缩成更短的摘要形式，同时保留相似的语义信息</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>基于度量的软提示 (Metric-based Soft Prompt)</strong></td>
+        <td style="text-align: left">设计场景特定的短提示</td>
+        <td style="text-align: left">Nate et al., TEST</td>
+        <td style="text-align: left">使用软提示策略为特定场景和数据设计专门的短提示，比原始提示显著更短</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 </li>
 <li>
 <p>用大模型的方法：</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">类别</th>
-					<th style="text-align: left">核心机制</th>
-					<th style="text-align: left">代表方法</th>
-					<th style="text-align: left">具体做法</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>零样本直接压缩 (Zero-shot Compression)</strong></td>
-					<td style="text-align: left">直接输入提示测试LLM压缩效果</td>
-					<td style="text-align: left">Priyanka et al., Chris et al.</td>
-					<td style="text-align: left">直接将提示输入ChatGPT，测试其对日志数据的压缩效果</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>事件报告摘要 (Incident Report Summarization)</strong></td>
-					<td style="text-align: left">总结大量事件报告</td>
-					<td style="text-align: left">Zhang et al., Drishti et al., Chen et al., Oasis</td>
-					<td style="text-align: left">尝试对大量的事件报告进行摘要总结</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>外部技术文档/代码摘要 (External Doc/Code Summarization)</strong></td>
-					<td style="text-align: left">总结外部资料构建辅助知识库</td>
-					<td style="text-align: left">Zhou et al., D-Bot</td>
-					<td style="text-align: left">总结外部技术文档或代码，创建辅助知识库</td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">类别</th>
+        <th style="text-align: left">核心机制</th>
+        <th style="text-align: left">代表方法</th>
+        <th style="text-align: left">具体做法</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><strong>零样本直接压缩 (Zero-shot Compression)</strong></td>
+        <td style="text-align: left">直接输入提示测试LLM压缩效果</td>
+        <td style="text-align: left">Priyanka et al., Chris et al.</td>
+        <td style="text-align: left">直接将提示输入ChatGPT，测试其对日志数据的压缩效果</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>事件报告摘要 (Incident Report Summarization)</strong></td>
+        <td style="text-align: left">总结大量事件报告</td>
+        <td style="text-align: left">Zhang et al., Drishti et al., Chen et al., Oasis</td>
+        <td style="text-align: left">尝试对大量的事件报告进行摘要总结</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>外部技术文档/代码摘要 (External Doc/Code Summarization)</strong></td>
+        <td style="text-align: left">总结外部资料构建辅助知识库</td>
+        <td style="text-align: left">Zhou et al., D-Bot</td>
+        <td style="text-align: left">总结外部技术文档或代码，创建辅助知识库</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 </li>
 </ol>
-<h3 id="failure-perception-失败感知">
-  FAILURE PERCEPTION 失败感知
-  <a class="heading-link" href="#failure-perception-%e5%a4%b1%e8%b4%a5%e6%84%9f%e7%9f%a5">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="failure-perception-失败感知">FAILURE PERCEPTION 失败感知</h3>
 <p>用处理过的数据来做故障检测，这是最重要的任务,2 个:</p>
 <ol>
 <li>failure prediction → 故障预测</li>
 <li>anomaly detection → 异常检测</li>
 </ol>
-<h4 id="failure-prediction--故障预测">
-  failure prediction  故障预测
-  <a class="heading-link" href="#failure-prediction--%e6%95%85%e9%9a%9c%e9%a2%84%e6%b5%8b">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="failure-prediction--故障预测">failure prediction  故障预测</h4>
 <p>这个主要是在线预测,预测给定时间窗口出现failure的概率。
 但是因为难以检测，所以研究要么只局限于特定类型的故障，要么存在较高的漏检率。</p>
 <p>但是也有一些研究</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">研究/方法</th>
-					<th style="text-align: left">核心贡献</th>
-					<th style="text-align: left">具体做法</th>
-					<th style="text-align: left">关键特点/局限</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>Clairvoyant</strong></td>
-					<td style="text-align: left">基于BERT的自监督故障预测模型</td>
-					<td style="text-align: left">利用日志数据训练，预测HPC系统中的节点故障</td>
-					<td style="text-align: left">仅能预测故障，无法预测提前时间</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Time Machine</strong></td>
-					<td style="text-align: left">扩展Clairvoyant的预测能力</td>
-					<td style="text-align: left">采用双栈Transformer-Decoder架构</td>
-					<td style="text-align: left">不仅能预测故障，还能预测<strong>提前时间（lead times）</strong></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Yang et al.</strong></td>
-					<td style="text-align: left">通过数据插补提升数据质量</td>
-					<td style="text-align: left">基于样本高效的扩散模型进行数据插补</td>
-					<td style="text-align: left">改善下游故障预测任务的性能</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Xiong et al.</strong></td>
-					<td style="text-align: left">系统性LLM置信度校准框架</td>
-					<td style="text-align: left">三组件设计：①提示策略（获取语言化置信度）②采样方法（生成多响应）③聚合技术（计算一致性）</td>
-					<td style="text-align: left">发现LLM存在<strong>过度自信</strong>问题；通过人类启发式提示、多响应一致性、优化聚合策略可缓解过度自信，效果接近微调模型</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="anomaly-detection-异常检测">
-  anomaly detection 异常检测
-  <a class="heading-link" href="#anomaly-detection-%e5%bc%82%e5%b8%b8%e6%a3%80%e6%b5%8b">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">研究/方法</th>
+        <th style="text-align: left">核心贡献</th>
+        <th style="text-align: left">具体做法</th>
+        <th style="text-align: left">关键特点/局限</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><strong>Clairvoyant</strong></td>
+        <td style="text-align: left">基于BERT的自监督故障预测模型</td>
+        <td style="text-align: left">利用日志数据训练，预测HPC系统中的节点故障</td>
+        <td style="text-align: left">仅能预测故障，无法预测提前时间</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Time Machine</strong></td>
+        <td style="text-align: left">扩展Clairvoyant的预测能力</td>
+        <td style="text-align: left">采用双栈Transformer-Decoder架构</td>
+        <td style="text-align: left">不仅能预测故障，还能预测<strong>提前时间（lead times）</strong></td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Yang et al.</strong></td>
+        <td style="text-align: left">通过数据插补提升数据质量</td>
+        <td style="text-align: left">基于样本高效的扩散模型进行数据插补</td>
+        <td style="text-align: left">改善下游故障预测任务的性能</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Xiong et al.</strong></td>
+        <td style="text-align: left">系统性LLM置信度校准框架</td>
+        <td style="text-align: left">三组件设计：①提示策略（获取语言化置信度）②采样方法（生成多响应）③聚合技术（计算一致性）</td>
+        <td style="text-align: left">发现LLM存在<strong>过度自信</strong>问题；通过人类启发式提示、多响应一致性、优化聚合策略可缓解过度自信，效果接近微调模型</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h4 id="anomaly-detection-异常检测">anomaly detection 异常检测</h4>
 <p>也是看特定时间的数据是否异常，3种方法：
 Prediction-Based Methods, Reconstruction-Based Methods, and Classification-Based Methods</p>
-<h5 id="prediction-based-methods-基于预测的方法">
-  Prediction-Based Methods 基于预测的方法
-  <a class="heading-link" href="#prediction-based-methods-%e5%9f%ba%e4%ba%8e%e9%a2%84%e6%b5%8b%e7%9a%84%e6%96%b9%e6%b3%95">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h5>
+<h5 id="prediction-based-methods-基于预测的方法">Prediction-Based Methods 基于预测的方法</h5>
 <p>基于预测的方法通过训练模型预测系统的正常行为，然后将实际观察到的行为与预测结果进行比较，以检测异常。可以看成指标时间序列预测和日志事件预测任务</p>
 <p>目前这些方法多预测metics，预测日志事件的还比较少。
 又通过如何利用LLM分成4类：
 foundational model, fine-tuning approach,
 prompt-based approach, and embedding-based approach.</p>
 <p>foundational model 基础模型:设计一个模型并预训练并不是大模型,表中是已有工作</p>
-<table>
-	<thead>
-			<tr>
-					<th>模型</th>
-					<th>引用</th>
-					<th>架构/方法特点</th>
-					<th>主要功能/优势</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>TimeGPT</strong></td>
-					<td></td>
-					<td>多层编码器-解码器结构</td>
-					<td>首个专门为时间序列预训练的基础模型</td>
-			</tr>
-			<tr>
-					<td><strong>Lag-llama</strong></td>
-					<td></td>
-					<td>仅解码器Transformer，使用滞后项（lags）作为协变量</td>
-					<td>单变量概率时间序列预测的通用基础模型</td>
-			</tr>
-			<tr>
-					<td><strong>TimesFM</strong></td>
-					<td></td>
-					<td>分块解码器（patched-decoder）风格的注意力模型</td>
-					<td>适用于不同预测历史长度、预测长度和时间粒度</td>
-			</tr>
-			<tr>
-					<td><strong>TTM</strong></td>
-					<td></td>
-					<td>轻量级TSMixer架构，自适应分块、多样化分辨率采样、分辨率前缀调优</td>
-					<td>以最小模型容量处理多分辨率数据集预训练</td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>模型</th>
+        <th>引用</th>
+        <th>架构/方法特点</th>
+        <th>主要功能/优势</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>TimeGPT</strong></td>
+        <td></td>
+        <td>多层编码器-解码器结构</td>
+        <td>首个专门为时间序列预训练的基础模型</td>
+      </tr>
+      <tr>
+        <td><strong>Lag-llama</strong></td>
+        <td></td>
+        <td>仅解码器Transformer，使用滞后项（lags）作为协变量</td>
+        <td>单变量概率时间序列预测的通用基础模型</td>
+      </tr>
+      <tr>
+        <td><strong>TimesFM</strong></td>
+        <td></td>
+        <td>分块解码器（patched-decoder）风格的注意力模型</td>
+        <td>适用于不同预测历史长度、预测长度和时间粒度</td>
+      </tr>
+      <tr>
+        <td><strong>TTM</strong></td>
+        <td></td>
+        <td>轻量级TSMixer架构，自适应分块、多样化分辨率采样、分辨率前缀调优</td>
+        <td>以最小模型容量处理多分辨率数据集预训练</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <p>光有基础模型还不够，还需要微调。</p>
-<table>
-	<thead>
-			<tr>
-					<th>方法</th>
-					<th>引用</th>
-					<th>技术特点</th>
-					<th>应用场景</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>FPT</strong> (Zhou et al.)</td>
-					<td></td>
-					<td>冻结预训练Transformer（Frozen Pretrained Transformer）</td>
-					<td>将语言或计算机视觉模型迁移到时间序列任务</td>
-			</tr>
-			<tr>
-					<td><strong>LLM4TS</strong></td>
-					<td></td>
-					<td>两阶段微调：①监督微调适应时序数据 → ②任务特定下游微调</td>
-					<td>使大语言模型适应时间序列预测</td>
-			</tr>
-			<tr>
-					<td><strong>Khanal et al.</strong></td>
-					<td></td>
-					<td>单步微调，融合源域数据，渐进解冻（gradual unfreezing）</td>
-					<td>跨域迁移学习，提供多样化时间序列实例</td>
-			</tr>
-			<tr>
-					<td><strong>LogFiT</strong></td>
-					<td></td>
-					<td>基于BERT的预训练模型，使用日志数据微调</td>
-					<td>日志异常检测（通过top-k预测准确率判断偏离程度）</td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>方法</th>
+        <th>引用</th>
+        <th>技术特点</th>
+        <th>应用场景</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>FPT</strong> (Zhou et al.)</td>
+        <td></td>
+        <td>冻结预训练Transformer（Frozen Pretrained Transformer）</td>
+        <td>将语言或计算机视觉模型迁移到时间序列任务</td>
+      </tr>
+      <tr>
+        <td><strong>LLM4TS</strong></td>
+        <td></td>
+        <td>两阶段微调：①监督微调适应时序数据 → ②任务特定下游微调</td>
+        <td>使大语言模型适应时间序列预测</td>
+      </tr>
+      <tr>
+        <td><strong>Khanal et al.</strong></td>
+        <td></td>
+        <td>单步微调，融合源域数据，渐进解冻（gradual unfreezing）</td>
+        <td>跨域迁移学习，提供多样化时间序列实例</td>
+      </tr>
+      <tr>
+        <td><strong>LogFiT</strong></td>
+        <td></td>
+        <td>基于BERT的预训练模型，使用日志数据微调</td>
+        <td>日志异常检测（通过top-k预测准确率判断偏离程度）</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <p>训练基础模型或进行微调需要大量的时间和硬件资源。因此，已有若干研究工作提出了无需重新训练预训练模型即可执行预测的方法.</p>
-<table>
-	<thead>
-			<tr>
-					<th>方法</th>
-					<th>引用</th>
-					<th>核心思想</th>
-					<th>技术特点</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>PromptCast</strong></td>
-					<td></td>
-					<td>将数值输入/输出转换为文本提示</td>
-					<td>以句子到句子（sentence-to-sentence）的方式构建预测任务</td>
-			</tr>
-			<tr>
-					<td><strong>Time-LLM</strong></td>
-					<td></td>
-					<td>提示作为前缀（Prompt-as-Prefix, PaP）</td>
-					<td>丰富输入上下文，引导重编程输入分块的转换，再投影获得预测</td>
-			</tr>
-			<tr>
-					<td><strong>TEMPO</strong></td>
-					<td></td>
-					<td>时间序列解耦 + 提示池</td>
-					<td>分解为趋势/季节/残差分量，构建提示池为不同分量分配提示，利用历史信息适应分布变化</td>
-			</tr>
-			<tr>
-					<td><strong>LSTPrompt</strong></td>
-					<td></td>
-					<td>任务分解 + 思维链</td>
-					<td>将预测分解为短期和长期子任务，使用Chain-of-Thought（CoT）为各子任务定制提示</td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>方法</th>
+        <th>引用</th>
+        <th>核心思想</th>
+        <th>技术特点</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>PromptCast</strong></td>
+        <td></td>
+        <td>将数值输入/输出转换为文本提示</td>
+        <td>以句子到句子（sentence-to-sentence）的方式构建预测任务</td>
+      </tr>
+      <tr>
+        <td><strong>Time-LLM</strong></td>
+        <td></td>
+        <td>提示作为前缀（Prompt-as-Prefix, PaP）</td>
+        <td>丰富输入上下文，引导重编程输入分块的转换，再投影获得预测</td>
+      </tr>
+      <tr>
+        <td><strong>TEMPO</strong></td>
+        <td></td>
+        <td>时间序列解耦 + 提示池</td>
+        <td>分解为趋势/季节/残差分量，构建提示池为不同分量分配提示，利用历史信息适应分布变化</td>
+      </tr>
+      <tr>
+        <td><strong>LSTPrompt</strong></td>
+        <td></td>
+        <td>任务分解 + 思维链</td>
+        <td>将预测分解为短期和长期子任务，使用Chain-of-Thought（CoT）为各子任务定制提示</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <p>一些方法依赖大模型的嵌入能力来执行预测任务，特别是在日志数据的背景下。这些大模型的嵌入能力在提取日志语义信息方面非常有效。</p>
-<table>
-	<thead>
-			<tr>
-					<th>方法</th>
-					<th>引用</th>
-					<th>模型/技术</th>
-					<th>应用场景</th>
-					<th>核心机制</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>Egil et al.</strong></td>
-					<td></td>
-					<td>自编码器 + 自监督学习</td>
-					<td>日志异常检测</td>
-					<td>压缩嵌入表示，通过自监督学习检测异常</td>
-			</tr>
-			<tr>
-					<td><strong>Harold et al.</strong></td>
-					<td></td>
-					<td>BERT/GPT-2/XLNet + BiLSTM</td>
-					<td>系统行为学习</td>
-					<td>将大模型嵌入向量按时间链式输入双向LSTM学习正常行为</td>
-			</tr>
-			<tr>
-					<td><strong>LogADSBERT</strong></td>
-					<td></td>
-					<td>Sentence-BERT + BiLSTM</td>
-					<td>日志事件预测</td>
-					<td>先用Sentence-BERT提取语义特征，再用BiLSTM预测日志事件</td>
-			</tr>
-	</tbody>
-</table>
-<h5 id="reconstruction-based-methods">
-  Reconstruction-Based Methods
-  <a class="heading-link" href="#reconstruction-based-methods">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h5>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>方法</th>
+        <th>引用</th>
+        <th>模型/技术</th>
+        <th>应用场景</th>
+        <th>核心机制</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Egil et al.</strong></td>
+        <td></td>
+        <td>自编码器 + 自监督学习</td>
+        <td>日志异常检测</td>
+        <td>压缩嵌入表示，通过自监督学习检测异常</td>
+      </tr>
+      <tr>
+        <td><strong>Harold et al.</strong></td>
+        <td></td>
+        <td>BERT/GPT-2/XLNet + BiLSTM</td>
+        <td>系统行为学习</td>
+        <td>将大模型嵌入向量按时间链式输入双向LSTM学习正常行为</td>
+      </tr>
+      <tr>
+        <td><strong>LogADSBERT</strong></td>
+        <td></td>
+        <td>Sentence-BERT + BiLSTM</td>
+        <td>日志事件预测</td>
+        <td>先用Sentence-BERT提取语义特征，再用BiLSTM预测日志事件</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h5 id="reconstruction-based-methods">Reconstruction-Based Methods</h5>
 <p>基于重构的异常检测利用模型重构输入数据，并通过测量重构误差来检测异常。如果重构误差超过某个阈值，该数据点即被视为异常。这种方法假设异常无法被模型准确重构。</p>
 <p>这个方法的想法还蛮怪的，就是类似于用模型抽特征，再用特征重画输出，输出看起来正常就表示输入正常(因为模型应该不认识异常)，输出看起来不正常就表示输入异常。这个方法的核心是重构误差，重构误差越大，越可能是异常。这个和classification有区别吗，我是看不出区别的，还是得看看原论文了。</p>
 <p>已有工作：</p>
-<table>
-	<thead>
-			<tr>
-					<th>方法</th>
-					<th>技术基础</th>
-					<th>核心机制</th>
-					<th>特点/创新</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>LANoBERT</strong></td>
-					<td>BERT + 掩码语言建模(MLM)</td>
-					<td>通过掩码语言建模损失函数检测日志键异常</td>
-					<td>无监督检测，针对日志键级别</td>
-			</tr>
-			<tr>
-					<td><strong>Prog-BERT-LSTM</strong></td>
-					<td>渐进式掩码策略</td>
-					<td>聚合文本语义向量与序列特征向量</td>
-					<td>渐进式掩码，融合文本与时序特征</td>
-			</tr>
-			<tr>
-					<td><strong>SimMTM</strong></td>
-					<td>掩码重建 + 邻域聚合</td>
-					<td>基于未掩码部分重建掩码内容，通过流形外邻居加权聚合恢复时间点</td>
-					<td>利用多个掩码序列的互补信息，简化重构任务</td>
-			</tr>
-	</tbody>
-</table>
-<h5 id="classification-based-methods">
-  classification-Based Methods
-  <a class="heading-link" href="#classification-based-methods">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h5>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>方法</th>
+        <th>技术基础</th>
+        <th>核心机制</th>
+        <th>特点/创新</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>LANoBERT</strong></td>
+        <td>BERT + 掩码语言建模(MLM)</td>
+        <td>通过掩码语言建模损失函数检测日志键异常</td>
+        <td>无监督检测，针对日志键级别</td>
+      </tr>
+      <tr>
+        <td><strong>Prog-BERT-LSTM</strong></td>
+        <td>渐进式掩码策略</td>
+        <td>聚合文本语义向量与序列特征向量</td>
+        <td>渐进式掩码，融合文本与时序特征</td>
+      </tr>
+      <tr>
+        <td><strong>SimMTM</strong></td>
+        <td>掩码重建 + 邻域聚合</td>
+        <td>基于未掩码部分重建掩码内容，通过流形外邻居加权聚合恢复时间点</td>
+        <td>利用多个掩码序列的互补信息，简化重构任务</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h5 id="classification-based-methods">classification-Based Methods</h5>
 <p>这个就是把异常检测当成分类问题，训练一个分类器来区分正常和异常数据点。这个方法的核心是训练一个能够区分正常和异常的分类模型。
 又根据是否使用大模型分成两类：</p>
-<h6 id="llm-assisted-classification-methods">
-  LLM Assisted classification methods
-  <a class="heading-link" href="#llm-assisted-classification-methods">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h6>
+<h6 id="llm-assisted-classification-methods">LLM Assisted classification methods</h6>
 <p>LLM辅助的分类方法，本质上是一种&quot;大模型出脑子，小模型出手&quot;的协作模式。
 大语言模型负责提供嵌入向量或特征提取，把那些高维、晦涩的原始数据转化成富含语义信息的表征。而真正做最终判决的，往往是那些更轻量、更 specialized 的小模型。这种架构在日志异常检测领域尤为流行——毕竟日志文本里藏着太多语义细节，传统方法根本抓不住那股&quot;弦外之音&quot;。
 早期的探索者走的是另一条路。RobustLog算是开先河者之一，它用FastText算法从日志事件里抽取语义信息，转化成向量后，交给基于注意力机制的Bi-LSTM做分类。后来者的PLELog沿用了类似的语义提取思路，但把整套算法改成了半监督学习的路子，摆脱了对标注数据的过度依赖。NeuralLog则更进一步，直接用Word2Vec做语义转换，干脆取消了日志解析这一步——毕竟解析出错是日志分析里的老大难问题，一了百了反倒干净。
@@ -906,13 +752,7 @@ prompt-based approach, and embedding-based approach.</p>
 真正的转折点出现在Egil等人的工作里。他们换上了BERT来做语义提取，实验结果证明，用正经的LLM来抽特征，检测效果确实更上一层楼。
 此后这路技术便如星火燎原。MultiLog项目在分布式软件场景下，让BERT去萃取每个节点的日志语义，做完语义压缩后，在协调节点上用自编码器做最终的融合与分类。LogST则选用了SBERT来抓取日志事件的语义，最后交给GRU模型来把关异常。Ji等人的方案更为花哨——他们用SBERT提取日志嵌入，再用GPT-2做语义转换，最后架了一层告警策略层来综合判定异常。
 每一条技术路线，都在试图回答同一个问题：如何让机器真正读懂那些看似杂乱无章的日志背后，到底藏着什么猫腻。</p>
-<h6 id="llm-decision-classification-methods">
-  LLM-decision classification methods
-  <a class="heading-link" href="#llm-decision-classification-methods">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h6>
+<h6 id="llm-decision-classification-methods">LLM-decision classification methods</h6>
 <p>这个就是让大模型直接决定是否有问题。</p>
 <p>LLM-decision分类方法直接利用大型语言模型进行决策。这类方法通过对LLM进行微调或提示，使其将输入数据分类为正常或异常，而无需依赖较小的模型进行最终分类。这些方法可分为两大类：基于训练的方法和基于提示的方法。
 在基于训练的方法中，许多研究工作利用BERT及其变体，主要专注于日志数据。BERT-Log采用预训练语言模型学习正常和异常日志的语义表示，并使用全连接神经网络对BERT模型进行微调以检测异常。LogPrompt利用提示引导预训练语言模型更好地理解日志的语义和时序信息，避免了从头训练模型的需要。HilBERT使用来自Loghub上17个日志数据集的日志模板信息，在异常检测任务中进行全量微调。为了降低全量微调的高昂成本，LogBP-LORA提出了一种基于BERT和低秩适应（LoRA）的参数高效日志异常检测方案，该方案引入旁路权重矩阵，仅更新旁路参数而非所有原始参数。
@@ -920,566 +760,471 @@ prompt-based approach, and embedding-based approach.</p>
 基于提示的方法则采用了更新的思路，避免了模型训练，转而利用提示工程来引导LLM执行分类任务。随着大型语言模型规模的不断增长，人们普遍认为它们天生具备异常检测能力，可以通过有效的提示来激发这些能力。
 一些方法直接向LLM输入提示以确定异常的存在，其中许多研究工作专注于日志数据。Priyanka等人开展了一项使用ChatGPT进行零样本日志异常检测的研究，表明当前版本的ChatGPT在这项任务中的性能有限。Chris等人不仅提示ChatGPT检测日志片段中的异常，还采用输入摘要技术结合历史数据进行更全面的评估，取得了更好的效果。RAGLog通过将检索增强生成（RAG）技术与向量数据库相结合，增强了基于LLM的异常检测能力，提高了检测准确性。LogGPT采用思维链（CoT）提示来增强LLM在异常检测中的性能，实现了更细致和有效的分析。
 与基于日志数据的方法不同，基于指标数据的研究工作通常需要对指标数据进行特殊的提示嵌入处理。TEST首先对指标数据进行分词，构建编码器通过实例级、特征级和文本原型对齐对比的方式对其进行嵌入，然后创建提示使LLM更容易接受这些嵌入表示，最终实现了基于指标数据的分类。SigLLM采用时间序列到文本的转换模块，以及端到端的流程来提示语言模型执行时间序列异常检测，直接要求语言模型指出输入中哪些元素是异常。TabLLM将指标数据序列化为自然语言字符串来提示大型语言模型，用于少样本和零样本的指标数据分类。</p>
-<h3 id="root-cause-analysis">
-  Root Cause Analysis
-  <a class="heading-link" href="#root-cause-analysis">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<h3 id="root-cause-analysis">Root Cause Analysis</h3>
 <p>在大型语言模型兴起之前，这些任务通常依赖系统生成的数据，利用自动化的故障感知方法来识别异常，进而用于故障定位和故障类别分类。然而，随着大型语言模型的出现，根因分析的起点已从自动化的故障感知转向了用户生成的数据，特别是引入了自然语言分析能力的事件报告。
 此外，根因分析现在还整合了其他人工生成的数据（如文档和代码），将其作为补充知识源以增强分析能力。进一步地，基于LLM的自然语言理解与生成能力，现在可以绕过故障定位和故障类别分类的过程，直接生成根因报告。</p>
-<h4 id="faliure-localization-故障定位">
-  faliure localization 故障定位
-  <a class="heading-link" href="#faliure-localization-%e6%95%85%e9%9a%9c%e5%ae%9a%e4%bd%8d">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="faliure-localization-故障定位">faliure localization 故障定位</h4>
 <p>多用causal discovery
 目前使用LLM的反而少。</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">文献</th>
-					<th style="text-align: left">方法</th>
-					<th style="text-align: left">数据源</th>
-					<th style="text-align: left">目标</th>
-					<th style="text-align: left">特点/创新点</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>Komal et al.</strong></td>
-					<td style="text-align: left">零样本提示工程</td>
-					<td style="text-align: left">指标数据</td>
-					<td style="text-align: left">识别有问题的<strong>主机名</strong>和<strong>部署名称</strong></td>
-					<td style="text-align: left">基于指标数据的零样本学习方法</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Devjeet et al.</strong></td>
-					<td style="text-align: left">React</td>
-					<td style="text-align: left"><strong>事故报告</strong></td>
-					<td style="text-align: left">识别有问题的<strong>任务名称</strong></td>
-					<td style="text-align: left"><strong>域外（out-of-domain）</strong>场景；使用真实世界生产事故静态数据集</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>RealTCD</strong></td>
-					<td style="text-align: left">时间因果发现 + LLM</td>
-					<td style="text-align: left">系统隐藏的<strong>文本信息</strong></td>
-					<td style="text-align: left">发现<strong>时间因果关系</strong>（无需干预目标）</td>
-					<td style="text-align: left">引入 <strong>LLM 引导的元初始化（metainitialization）</strong>；提取<strong>元知识</strong>提升发现质量</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>LogConfigLocalizer</strong></td>
-					<td style="text-align: left">两阶段 LLM 策略</td>
-					<td style="text-align: left"><strong>日志</strong></td>
-					<td style="text-align: left">定位根因<strong>配置属性</strong></td>
-					<td style="text-align: left">面向<strong>终端用户</strong>的实用工具</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>mABC</strong></td>
-					<td style="text-align: left">多智能体协作（区块链启发）</td>
-					<td style="text-align: left"><strong>告警数据</strong>（指标数据的加工形式）</td>
-					<td style="text-align: left">定位异常的<strong>具体节点</strong></td>
-					<td style="text-align: left">区块链-inspired 的多智能体协作机制</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="failure-category-classification-故障分类">
-  failure category classification 故障分类
-  <a class="heading-link" href="#failure-category-classification-%e6%95%85%e9%9a%9c%e5%88%86%e7%b1%bb">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">文献</th>
+        <th style="text-align: left">方法</th>
+        <th style="text-align: left">数据源</th>
+        <th style="text-align: left">目标</th>
+        <th style="text-align: left">特点/创新点</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><strong>Komal et al.</strong></td>
+        <td style="text-align: left">零样本提示工程</td>
+        <td style="text-align: left">指标数据</td>
+        <td style="text-align: left">识别有问题的<strong>主机名</strong>和<strong>部署名称</strong></td>
+        <td style="text-align: left">基于指标数据的零样本学习方法</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Devjeet et al.</strong></td>
+        <td style="text-align: left">React</td>
+        <td style="text-align: left"><strong>事故报告</strong></td>
+        <td style="text-align: left">识别有问题的<strong>任务名称</strong></td>
+        <td style="text-align: left"><strong>域外（out-of-domain）</strong>场景；使用真实世界生产事故静态数据集</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>RealTCD</strong></td>
+        <td style="text-align: left">时间因果发现 + LLM</td>
+        <td style="text-align: left">系统隐藏的<strong>文本信息</strong></td>
+        <td style="text-align: left">发现<strong>时间因果关系</strong>（无需干预目标）</td>
+        <td style="text-align: left">引入 <strong>LLM 引导的元初始化（metainitialization）</strong>；提取<strong>元知识</strong>提升发现质量</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>LogConfigLocalizer</strong></td>
+        <td style="text-align: left">两阶段 LLM 策略</td>
+        <td style="text-align: left"><strong>日志</strong></td>
+        <td style="text-align: left">定位根因<strong>配置属性</strong></td>
+        <td style="text-align: left">面向<strong>终端用户</strong>的实用工具</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>mABC</strong></td>
+        <td style="text-align: left">多智能体协作（区块链启发）</td>
+        <td style="text-align: left"><strong>告警数据</strong>（指标数据的加工形式）</td>
+        <td style="text-align: left">定位异常的<strong>具体节点</strong></td>
+        <td style="text-align: left">区块链-inspired 的多智能体协作机制</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h4 id="failure-category-classification-故障分类">failure category classification 故障分类</h4>
 <p>就是有故障就分类，本质是分类问题。
 两种方法：</p>
-<h5 id="fine-tuning-based-methods-基于微调的方法">
-  Fine-tuning-based methods 基于微调的方法
-  <a class="heading-link" href="#fine-tuning-based-methods-%e5%9f%ba%e4%ba%8e%e5%be%ae%e8%b0%83%e7%9a%84%e6%96%b9%e6%b3%95">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h5>
+<h5 id="fine-tuning-based-methods-基于微调的方法">Fine-tuning-based methods 基于微调的方法</h5>
 <p>依赖系统生成的数据。</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">文献</th>
-					<th style="text-align: left">方法</th>
-					<th style="text-align: left">数据源</th>
-					<th style="text-align: left">模型</th>
-					<th style="text-align: left">特点/创新点</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>BERTOps</strong></td>
-					<td style="text-align: left"><strong>全量微调（full fine-tuning）</strong></td>
-					<td style="text-align: left"><strong>日志数据</strong>（12 个 Loghub 数据集 + 5 个专有数据源）</td>
-					<td style="text-align: left">BERT</td>
-					<td style="text-align: left">在故障类别分类任务上取得<strong>最先进（state-of-the-art）</strong>结果</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Zhou et al.</strong></td>
-					<td style="text-align: left"><strong>层冻结（layer-freezing）</strong></td>
-					<td style="text-align: left"><strong>指标数据</strong></td>
-					<td style="text-align: left">GPT-2、BERT 等预训练模型</td>
-					<td style="text-align: left">通过冻结部分层实现高效微调，有效完成故障类别分类任务</td>
-			</tr>
-	</tbody>
-</table>
-<h5 id="prompt-based-methods-基于提示的方法">
-  Prompt-based methods 基于提示的方法
-  <a class="heading-link" href="#prompt-based-methods-%e5%9f%ba%e4%ba%8e%e6%8f%90%e7%a4%ba%e7%9a%84%e6%96%b9%e6%b3%95">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h5>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">文献</th>
+        <th style="text-align: left">方法</th>
+        <th style="text-align: left">数据源</th>
+        <th style="text-align: left">模型</th>
+        <th style="text-align: left">特点/创新点</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><strong>BERTOps</strong></td>
+        <td style="text-align: left"><strong>全量微调（full fine-tuning）</strong></td>
+        <td style="text-align: left"><strong>日志数据</strong>（12 个 Loghub 数据集 + 5 个专有数据源）</td>
+        <td style="text-align: left">BERT</td>
+        <td style="text-align: left">在故障类别分类任务上取得<strong>最先进（state-of-the-art）</strong>结果</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Zhou et al.</strong></td>
+        <td style="text-align: left"><strong>层冻结（layer-freezing）</strong></td>
+        <td style="text-align: left"><strong>指标数据</strong></td>
+        <td style="text-align: left">GPT-2、BERT 等预训练模型</td>
+        <td style="text-align: left">通过冻结部分层实现高效微调，有效完成故障类别分类任务</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h5 id="prompt-based-methods-基于提示的方法">Prompt-based methods 基于提示的方法</h5>
 <p>甚至已成为故障类别分类的主流方法。其中一些方法
 主要依赖系统生成的数据。</p>
 <p><strong>主要依赖系统生成的数据的方法。</strong></p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">文献</th>
-					<th style="text-align: left">核心方法</th>
-					<th style="text-align: left">数据源</th>
-					<th style="text-align: left">技术细节</th>
-					<th style="text-align: left">效果</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>Andres</strong></td>
-					<td style="text-align: left">将 LLM 用作<strong>消息分类器</strong></td>
-					<td style="text-align: left"><strong>日志数据</strong></td>
-					<td style="text-align: left">直接使用 LLM 进行故障类别分类</td>
-					<td style="text-align: left">—</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>TEST</strong></td>
-					<td style="text-align: left">构建编码器 + 提示工程</td>
-					<td style="text-align: left"><strong>指标数据</strong></td>
-					<td style="text-align: left"><strong>实例级（instance-wise）、特征级（feature-wise）、文本原型对齐（text-prototype-aligned）对比学习</strong>嵌入；创建提示使 LLM 更易接受嵌入</td>
-					<td style="text-align: left">在故障类别分类任务上取得<strong>优异结果</strong></td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">文献</th>
+        <th style="text-align: left">核心方法</th>
+        <th style="text-align: left">数据源</th>
+        <th style="text-align: left">技术细节</th>
+        <th style="text-align: left">效果</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><strong>Andres</strong></td>
+        <td style="text-align: left">将 LLM 用作<strong>消息分类器</strong></td>
+        <td style="text-align: left"><strong>日志数据</strong></td>
+        <td style="text-align: left">直接使用 LLM 进行故障类别分类</td>
+        <td style="text-align: left">—</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>TEST</strong></td>
+        <td style="text-align: left">构建编码器 + 提示工程</td>
+        <td style="text-align: left"><strong>指标数据</strong></td>
+        <td style="text-align: left"><strong>实例级（instance-wise）、特征级（feature-wise）、文本原型对齐（text-prototype-aligned）对比学习</strong>嵌入；创建提示使 LLM 更易接受嵌入</td>
+        <td style="text-align: left">在故障类别分类任务上取得<strong>优异结果</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <p><strong>其他方法</strong></p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">文献</th>
-					<th style="text-align: left">数据类型</th>
-					<th style="text-align: left">核心方法</th>
-					<th style="text-align: left">技术细节</th>
-					<th style="text-align: left">输出/目标</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>D-Bot</strong></td>
-					<td style="text-align: left"><strong>系统生成</strong>：指标数据<!-- raw HTML omitted --><strong>人工生成</strong>：技术手册、维护文档、API 描述</td>
-					<td style="text-align: left"><strong>知识增强</strong></td>
-					<td style="text-align: left">检索增强生成（RAG）+ 工具增强生成</td>
-					<td style="text-align: left"><strong>数据库故障分类</strong></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>LLMDB</strong></td>
-					<td style="text-align: left"><strong>系统生成</strong>：指标数据<!-- raw HTML omitted --><strong>人工生成</strong>：技术手册、维护文档、API 描述</td>
-					<td style="text-align: left"><strong>知识增强</strong></td>
-					<td style="text-align: left">检索增强生成（RAG）+ 工具增强生成</td>
-					<td style="text-align: left"><strong>数据库故障分类</strong></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>PACE</strong></td>
-					<td style="text-align: left"><strong>人工生成</strong>：历史事故数据</td>
-					<td style="text-align: left"><strong>两阶段方法</strong></td>
-					<td style="text-align: left">阶段1：<strong>向量检索</strong>评估置信度（考虑证据强度）<!-- raw HTML omitted -->阶段2：LLM 审查预测器生成的根因</td>
-					<td style="text-align: left">事故分类 + 根因审查</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>RCACopilot</strong></td>
-					<td style="text-align: left"><strong>系统生成</strong>：日志、指标、追踪数据<!-- raw HTML omitted -->→ 生成事故报告</td>
-					<td style="text-align: left"><strong>RAG + 上下文学习</strong></td>
-					<td style="text-align: left">综合多源数据生成事故报告；结合检索增强生成与上下文学习</td>
-					<td style="text-align: left">预测<strong>根因类别</strong> + 提供<strong>解释性叙述</strong></td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="report-generation-根因报告生成">
-  report generation 根因报告生成
-  <a class="heading-link" href="#report-generation-%e6%a0%b9%e5%9b%a0%e6%8a%a5%e5%91%8a%e7%94%9f%e6%88%90">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">文献</th>
+        <th style="text-align: left">数据类型</th>
+        <th style="text-align: left">核心方法</th>
+        <th style="text-align: left">技术细节</th>
+        <th style="text-align: left">输出/目标</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><strong>D-Bot</strong></td>
+        <td style="text-align: left"><strong>系统生成</strong>：指标数据<br><strong>人工生成</strong>：技术手册、维护文档、API 描述</td>
+        <td style="text-align: left"><strong>知识增强</strong></td>
+        <td style="text-align: left">检索增强生成（RAG）+ 工具增强生成</td>
+        <td style="text-align: left"><strong>数据库故障分类</strong></td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>LLMDB</strong></td>
+        <td style="text-align: left"><strong>系统生成</strong>：指标数据<br><strong>人工生成</strong>：技术手册、维护文档、API 描述</td>
+        <td style="text-align: left"><strong>知识增强</strong></td>
+        <td style="text-align: left">检索增强生成（RAG）+ 工具增强生成</td>
+        <td style="text-align: left"><strong>数据库故障分类</strong></td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>PACE</strong></td>
+        <td style="text-align: left"><strong>人工生成</strong>：历史事故数据</td>
+        <td style="text-align: left"><strong>两阶段方法</strong></td>
+        <td style="text-align: left">阶段1：<strong>向量检索</strong>评估置信度（考虑证据强度）<br>阶段2：LLM 审查预测器生成的根因</td>
+        <td style="text-align: left">事故分类 + 根因审查</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>RCACopilot</strong></td>
+        <td style="text-align: left"><strong>系统生成</strong>：日志、指标、追踪数据<br>→ 生成事故报告</td>
+        <td style="text-align: left"><strong>RAG + 上下文学习</strong></td>
+        <td style="text-align: left">综合多源数据生成事故报告；结合检索增强生成与上下文学习</td>
+        <td style="text-align: left">预测<strong>根因类别</strong> + 提供<strong>解释性叙述</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h4 id="report-generation-根因报告生成">report generation 根因报告生成</h4>
 <p>Recommending root-cause and mitigation steps for cloud incidents using large language models.下面工作主要是因为这篇论文说可以搞</p>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">文献</th>
-					<th style="text-align: left">方法</th>
-					<th style="text-align: left">数据源</th>
-					<th style="text-align: left">技术细节</th>
-					<th style="text-align: left">特点/创新点</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>Zhang et al.</strong></td>
-					<td style="text-align: left"><strong>上下文学习（in-context learning）</strong></td>
-					<td style="text-align: left">—</td>
-					<td style="text-align: left">基于 <strong>GPT-4</strong></td>
-					<td style="text-align: left"><strong>无需微调（fine-tuning-free）</strong></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Drishti et al.</strong></td>
-					<td style="text-align: left"><strong>检索增强生成（RAG）</strong></td>
-					<td style="text-align: left"><strong>软件开发生命周期（SDLC）</strong>不同阶段的数据</td>
-					<td style="text-align: left"><strong>In-Context Examples Retrieval</strong> 方法</td>
-					<td style="text-align: left">增强 LLM 生成<strong>根因报告</strong>的能力</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>RCAgent</strong></td>
-					<td style="text-align: left"><strong>工具增强（tool-augmented）</strong>技术</td>
-					<td style="text-align: left">—</td>
-					<td style="text-align: left">工具增强技术提升 LLM 生成的根因报告质量；引入<strong>动作轨迹自一致性（Self-Consistency for action trajectories）</strong>；上下文管理、稳定化及领域知识导入方法</td>
-					<td style="text-align: left">综合多种技术提升根因报告质量</td>
-			</tr>
-	</tbody>
-</table>
-<h3 id="auto-remediation-自动修复">
-  auto remediation 自动修复
-  <a class="heading-link" href="#auto-remediation-%e8%87%aa%e5%8a%a8%e4%bf%ae%e5%a4%8d">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h3>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">文献</th>
+        <th style="text-align: left">方法</th>
+        <th style="text-align: left">数据源</th>
+        <th style="text-align: left">技术细节</th>
+        <th style="text-align: left">特点/创新点</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><strong>Zhang et al.</strong></td>
+        <td style="text-align: left"><strong>上下文学习（in-context learning）</strong></td>
+        <td style="text-align: left">—</td>
+        <td style="text-align: left">基于 <strong>GPT-4</strong></td>
+        <td style="text-align: left"><strong>无需微调（fine-tuning-free）</strong></td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Drishti et al.</strong></td>
+        <td style="text-align: left"><strong>检索增强生成（RAG）</strong></td>
+        <td style="text-align: left"><strong>软件开发生命周期（SDLC）</strong>不同阶段的数据</td>
+        <td style="text-align: left"><strong>In-Context Examples Retrieval</strong> 方法</td>
+        <td style="text-align: left">增强 LLM 生成<strong>根因报告</strong>的能力</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>RCAgent</strong></td>
+        <td style="text-align: left"><strong>工具增强（tool-augmented）</strong>技术</td>
+        <td style="text-align: left">—</td>
+        <td style="text-align: left">工具增强技术提升 LLM 生成的根因报告质量；引入<strong>动作轨迹自一致性（Self-Consistency for action trajectories）</strong>；上下文管理、稳定化及领域知识导入方法</td>
+        <td style="text-align: left">综合多种技术提升根因报告质量</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="auto-remediation-自动修复">auto remediation 自动修复</h3>
 <p>在有LLM只后，软件维护就是然软件系统、错误时间、工程师和LLM4个实体的交互了。</p>
 <p>由自动化程度的高低分成5种方法：
 Assitanted Questioning, Mitigation Solution Generation, Command Recommendation, Script Generation, and Automatic Execution.</p>
-<h4 id="assisted-questioning-辅助提问">
-  Assisted Questioning 辅助提问
-  <a class="heading-link" href="#assisted-questioning-%e8%be%85%e5%8a%a9%e6%8f%90%e9%97%ae">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
+<h4 id="assisted-questioning-辅助提问">Assisted Questioning 辅助提问</h4>
 <p>由工程师向LLM提问，LLM根据系统状态和故障信息提供答案，帮助工程师理解问题并指导修复过程，并且可以自动生成指令查询系统。</p>
-<table>
-	<thead>
-			<tr>
-					<th>方法类别</th>
-					<th>代表工作</th>
-					<th>核心模型/技术</th>
-					<th>主要应用场景</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>基于微调的方法</strong></td>
-					<td>OWL</td>
-					<td>LLaMA + 监督微调 + 混合适配器调优</td>
-					<td>知识查询</td>
-			</tr>
-			<tr>
-					<td></td>
-					<td>Gijun et al.</td>
-					<td>kullm-polyglot-12.8b-v2（微调后）</td>
-					<td>IT 运维部署管理、微服务行为分析、性能瓶颈诊断、问题预防</td>
-			</tr>
-			<tr>
-					<td><strong>基于提示的方法</strong></td>
-					<td>DB-GPT</td>
-					<td>RAG + 自适应学习 + SMMF 多模型框架</td>
-					<td>数据库自然语言查询、上下文感知响应</td>
-			</tr>
-			<tr>
-					<td></td>
-					<td>OpsEval</td>
-					<td>零样本学习、思维链、少样本上下文学习</td>
-					<td>AIOps 任务基准测试、LLM 技术效果评估</td>
-			</tr>
-	</tbody>
-</table>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>方法类别</th>
+        <th>代表工作</th>
+        <th>核心模型/技术</th>
+        <th>主要应用场景</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>基于微调的方法</strong></td>
+        <td>OWL</td>
+        <td>LLaMA + 监督微调 + 混合适配器调优</td>
+        <td>知识查询</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>Gijun et al.</td>
+        <td>kullm-polyglot-12.8b-v2（微调后）</td>
+        <td>IT 运维部署管理、微服务行为分析、性能瓶颈诊断、问题预防</td>
+      </tr>
+      <tr>
+        <td><strong>基于提示的方法</strong></td>
+        <td>DB-GPT</td>
+        <td>RAG + 自适应学习 + SMMF 多模型框架</td>
+        <td>数据库自然语言查询、上下文感知响应</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>OpsEval</td>
+        <td>零样本学习、思维链、少样本上下文学习</td>
+        <td>AIOps 任务基准测试、LLM 技术效果评估</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <p>技术特点:</p>
-<table>
-	<thead>
-			<tr>
-					<th>工作</th>
-					<th>技术核心</th>
-					<th>关键创新点</th>
-					<th>输出/目标</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>OWL</strong></td>
-					<td>混合适配器调优</td>
-					<td>在 LLaMA 上结合监督微调与多适配器混合机制</td>
-					<td>训练专门用于知识查询的 LLM 集群</td>
-			</tr>
-			<tr>
-					<td><strong>Gijun et al.</strong></td>
-					<td>领域专用微调</td>
-					<td>针对 IT 运维场景微调的交互式助手架构</td>
-					<td>实时运维洞察、瓶颈识别、主动故障预防</td>
-			</tr>
-			<tr>
-					<td><strong>DB-GPT</strong></td>
-					<td>RAG + 多模型框架</td>
-					<td>检索增强生成知识系统、用户反馈驱动的自适应学习、服务导向多模型框架 (SMMF)</td>
-					<td>自然语言数据库交互、数据驱动智能体服务</td>
-			</tr>
-			<tr>
-					<td><strong>OpsEval</strong></td>
-					<td>提示工程综合评估</td>
-					<td>面向 AIOps 的综合性任务基准</td>
-					<td>量化不同提示策略（零样本/思维链/少样本）对 AIOps 性能的影响</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="migation-solution-generation-缓解方案生成">
-  migation solution generation 缓解方案生成
-  <a class="heading-link" href="#migation-solution-generation-%e7%bc%93%e8%a7%a3%e6%96%b9%e6%a1%88%e7%94%9f%e6%88%90">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">作者</th>
-					<th style="text-align: left">核心贡献</th>
-					<th style="text-align: left">技术方法</th>
-					<th></th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>Toufique et al.</strong></td>
-					<td style="text-align: left">首个大规模实证研究</td>
-					<td style="text-align: left">评估 LLM 在辅助工程师进行根因分析和生产事故缓解中的有效性</td>
-					<td></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Drishti et al.</strong></td>
-					<td style="text-align: left">利用软件全生命周期数据</td>
-					<td style="text-align: left">结合上下文示例检索 + 检索增强生成（RAG）提升 LLM 生成缓解方案的能力</td>
-					<td></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Pouya et al.</strong></td>
-					<td style="text-align: left">模拟 OCE 自然思维过程</td>
-					<td style="text-align: left">三模块 LLM Agent 框架：假设形成器（hypothesis former）、假设验证器（hypothesis tester）、缓解规划器（mitigation planner）</td>
-					<td></td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Wang et al.</strong></td>
-					<td style="text-align: left">网络流量控制策略生成</td>
-					<td style="text-align: left">NetLM 框架：通过不同抽象层次逐步细化意图（intent refinement）</td>
-					<td></td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="command-recommendation-命令推荐">
-  command recommendation 命令推荐
-  <a class="heading-link" href="#command-recommendation-%e5%91%bd%e4%bb%a4%e6%8e%a8%e8%8d%90">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">方法类型</th>
-					<th style="text-align: left">交互模式</th>
-					<th style="text-align: left">代表工作</th>
-					<th style="text-align: left">核心机制</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>序列推荐型</strong></td>
-					<td style="text-align: left">输入前一个命令 → 推荐下一个命令</td>
-					<td style="text-align: left"><strong>ShellGPT [116]</strong></td>
-					<td style="text-align: left">基于 GPT 系列模型，在 shell 语言与自然语言对齐的语料上训练，针对 shell 语言理解的命令推荐任务微调</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>任务驱动型</strong></td>
-					<td style="text-align: left">输入待完成任务 → 推荐可执行该任务的命令</td>
-					<td style="text-align: left"><strong>DB-GPT [137]</strong></td>
-					<td style="text-align: left">采用检索增强生成（RAG）理解自然语言查询，提供上下文感知响应，生成精确复杂的 SQL 查询</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="sript-generation-脚本生成">
-  Sript Generation 脚本生成
-  <a class="heading-link" href="#sript-generation-%e8%84%9a%e6%9c%ac%e7%94%9f%e6%88%90">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">作者</th>
-					<th style="text-align: left">核心贡献</th>
-					<th style="text-align: left">技术特点</th>
-					<th style="text-align: left">应用领域</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>Xpert</strong></td>
-					<td style="text-align: left">定制化 KQL 查询生成</td>
-					<td style="text-align: left">• 利用历史事故数据 + LLM<!-- raw HTML omitted -->• 提取表结构、模板等常见模式<!-- raw HTML omitted -->• 提出 Xcore 评估指标（三维度综合评估）</td>
-					<td style="text-align: left">Microsoft 事故管理（Kusto Query Language）</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Komal et al.</strong></td>
-					<td style="text-align: left">基于指标数据的自动修复</td>
-					<td style="text-align: left">• 零样本提示工程识别根因<!-- raw HTML omitted -->• 代码生成模型（LLaMA/Codex/GPT）<!-- raw HTML omitted -->• 面向自适应性微服务架构（SMA）</td>
-					<td style="text-align: left">微服务自动修复</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Marco et al.</strong></td>
-					<td style="text-align: left">LLM 程序生成先驱研究</td>
-					<td style="text-align: left">• 首次探索 LLM 在服务导向计算中的程序生成潜力</td>
-					<td style="text-align: left">服务组合脚本生成</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Pesl et al.</strong></td>
-					<td style="text-align: left">服务组合场景实证研究</td>
-					<td style="text-align: left">• 识别文献中 6 类典型服务组合场景<!-- raw HTML omitted -->• 实验验证 ChatGPT 和 GPT-4</td>
-					<td style="text-align: left">服务组合（实证分析）</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>ChatOps4Msa</strong></td>
-					<td style="text-align: left">面向微服务的 ChatOps 机制</td>
-					<td style="text-align: left">• 基于 GPT-3.5<!-- raw HTML omitted -->• 提出 ChatOps 查询语言（CQL）低代码语法<!-- raw HTML omitted -->• 生成完整服务恢复脚本代码</td>
-					<td style="text-align: left">微服务架构（MSA）运维</td>
-			</tr>
-	</tbody>
-</table>
-<h4 id="automatic-execution-自动执行">
-  automatic execution 自动执行
-  <a class="heading-link" href="#automatic-execution-%e8%87%aa%e5%8a%a8%e6%89%a7%e8%a1%8c">
-    <i class="fa-solid fa-link" aria-hidden="true" title="链接到标题"></i>
-    <span class="sr-only">链接到标题</span>
-  </a>
-</h4>
-<table>
-	<thead>
-			<tr>
-					<th style="text-align: left">作者</th>
-					<th style="text-align: left">核心贡献</th>
-					<th style="text-align: left">技术实现</th>
-					<th style="text-align: left">关键能力</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td style="text-align: left"><strong>Charles et al.</strong></td>
-					<td style="text-align: left">Linux 服务器管理自动化</td>
-					<td style="text-align: left">GPT-based AI Agent</td>
-					<td style="text-align: left">• 150 项任务 / 9 大类别<!-- raw HTML omitted -->• 文件操作到编程编译<!-- raw HTML omitted -->• 自主执行 + 反馈适应</td>
-			</tr>
-			<tr>
-					<td style="text-align: left"><strong>Pitikorn et al.</strong></td>
-					<td style="text-align: left">自愈系统集成生成式 AI</td>
-					<td style="text-align: left">GPT-4</td>
-					<td style="text-align: left">• 故障感知<!-- raw HTML omitted -->• 代码生成<!-- raw HTML omitted -->• 调试<!-- raw HTML omitted -->• 报告自动生成<!-- raw HTML omitted -->• Python 代码补全<!-- raw HTML omitted -->• 故障组件自动修复</td>
-			</tr>
-	</tbody>
-</table>
-
-      </div>
-
-
-      <footer>
-        
-
-
-        
-        
-        
-        
-        
-        
-        
-      </footer>
-    </article>
-
-    
-  </section>
-
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>工作</th>
+        <th>技术核心</th>
+        <th>关键创新点</th>
+        <th>输出/目标</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>OWL</strong></td>
+        <td>混合适配器调优</td>
+        <td>在 LLaMA 上结合监督微调与多适配器混合机制</td>
+        <td>训练专门用于知识查询的 LLM 集群</td>
+      </tr>
+      <tr>
+        <td><strong>Gijun et al.</strong></td>
+        <td>领域专用微调</td>
+        <td>针对 IT 运维场景微调的交互式助手架构</td>
+        <td>实时运维洞察、瓶颈识别、主动故障预防</td>
+      </tr>
+      <tr>
+        <td><strong>DB-GPT</strong></td>
+        <td>RAG + 多模型框架</td>
+        <td>检索增强生成知识系统、用户反馈驱动的自适应学习、服务导向多模型框架 (SMMF)</td>
+        <td>自然语言数据库交互、数据驱动智能体服务</td>
+      </tr>
+      <tr>
+        <td><strong>OpsEval</strong></td>
+        <td>提示工程综合评估</td>
+        <td>面向 AIOps 的综合性任务基准</td>
+        <td>量化不同提示策略（零样本/思维链/少样本）对 AIOps 性能的影响</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h4 id="migation-solution-generation-缓解方案生成">migation solution generation 缓解方案生成</h4>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">作者</th>
+        <th style="text-align: left">核心贡献</th>
+        <th style="text-align: left">技术方法</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><strong>Toufique et al.</strong></td>
+        <td style="text-align: left">首个大规模实证研究</td>
+        <td style="text-align: left">评估 LLM 在辅助工程师进行根因分析和生产事故缓解中的有效性</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Drishti et al.</strong></td>
+        <td style="text-align: left">利用软件全生命周期数据</td>
+        <td style="text-align: left">结合上下文示例检索 + 检索增强生成（RAG）提升 LLM 生成缓解方案的能力</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Pouya et al.</strong></td>
+        <td style="text-align: left">模拟 OCE 自然思维过程</td>
+        <td style="text-align: left">三模块 LLM Agent 框架：假设形成器（hypothesis former）、假设验证器（hypothesis tester）、缓解规划器（mitigation planner）</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Wang et al.</strong></td>
+        <td style="text-align: left">网络流量控制策略生成</td>
+        <td style="text-align: left">NetLM 框架：通过不同抽象层次逐步细化意图（intent refinement）</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h4 id="command-recommendation-命令推荐">command recommendation 命令推荐</h4>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">方法类型</th>
+        <th style="text-align: left">交互模式</th>
+        <th style="text-align: left">代表工作</th>
+        <th style="text-align: left">核心机制</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><strong>序列推荐型</strong></td>
+        <td style="text-align: left">输入前一个命令 → 推荐下一个命令</td>
+        <td style="text-align: left"><strong>ShellGPT [116]</strong></td>
+        <td style="text-align: left">基于 GPT 系列模型，在 shell 语言与自然语言对齐的语料上训练，针对 shell 语言理解的命令推荐任务微调</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>任务驱动型</strong></td>
+        <td style="text-align: left">输入待完成任务 → 推荐可执行该任务的命令</td>
+        <td style="text-align: left"><strong>DB-GPT [137]</strong></td>
+        <td style="text-align: left">采用检索增强生成（RAG）理解自然语言查询，提供上下文感知响应，生成精确复杂的 SQL 查询</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h4 id="sript-generation-脚本生成">Sript Generation 脚本生成</h4>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">作者</th>
+        <th style="text-align: left">核心贡献</th>
+        <th style="text-align: left">技术特点</th>
+        <th style="text-align: left">应用领域</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><strong>Xpert</strong></td>
+        <td style="text-align: left">定制化 KQL 查询生成</td>
+        <td style="text-align: left">• 利用历史事故数据 + LLM<br>• 提取表结构、模板等常见模式<br>• 提出 Xcore 评估指标（三维度综合评估）</td>
+        <td style="text-align: left">Microsoft 事故管理（Kusto Query Language）</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Komal et al.</strong></td>
+        <td style="text-align: left">基于指标数据的自动修复</td>
+        <td style="text-align: left">• 零样本提示工程识别根因<br>• 代码生成模型（LLaMA/Codex/GPT）<br>• 面向自适应性微服务架构（SMA）</td>
+        <td style="text-align: left">微服务自动修复</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Marco et al.</strong></td>
+        <td style="text-align: left">LLM 程序生成先驱研究</td>
+        <td style="text-align: left">• 首次探索 LLM 在服务导向计算中的程序生成潜力</td>
+        <td style="text-align: left">服务组合脚本生成</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Pesl et al.</strong></td>
+        <td style="text-align: left">服务组合场景实证研究</td>
+        <td style="text-align: left">• 识别文献中 6 类典型服务组合场景<br>• 实验验证 ChatGPT 和 GPT-4</td>
+        <td style="text-align: left">服务组合（实证分析）</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>ChatOps4Msa</strong></td>
+        <td style="text-align: left">面向微服务的 ChatOps 机制</td>
+        <td style="text-align: left">• 基于 GPT-3.5<br>• 提出 ChatOps 查询语言（CQL）低代码语法<br>• 生成完整服务恢复脚本代码</td>
+        <td style="text-align: left">微服务架构（MSA）运维</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h4 id="automatic-execution-自动执行">automatic execution 自动执行</h4>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th style="text-align: left">作者</th>
+        <th style="text-align: left">核心贡献</th>
+        <th style="text-align: left">技术实现</th>
+        <th style="text-align: left">关键能力</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: left"><strong>Charles et al.</strong></td>
+        <td style="text-align: left">Linux 服务器管理自动化</td>
+        <td style="text-align: left">GPT-based AI Agent</td>
+        <td style="text-align: left">• 150 项任务 / 9 大类别<br>• 文件操作到编程编译<br>• 自主执行 + 反馈适应</td>
+      </tr>
+      <tr>
+        <td style="text-align: left"><strong>Pitikorn et al.</strong></td>
+        <td style="text-align: left">自愈系统集成生成式 AI</td>
+        <td style="text-align: left">GPT-4</td>
+        <td style="text-align: left">• 故障感知<br>• 代码生成<br>• 调试<br>• 报告自动生成<br>• Python 代码补全<br>• 故障组件自动修复</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div><div data-pagefind-ignore><div class="post-footer" id="post-footer">
+    <div class="post-info">
+        <div class="post-info-line">
+            <div class="post-info-mod">
+                <span>更新于 2026-04-01</span>
+            </div></div>
+        <div class="post-info-line">
+            <div class="post-info-md"></div>
+            <div class="post-info-share">
+                <span></span>
+            </div>
+        </div>
     </div>
 
-    <footer class="footer">
-  <section class="container">
-    ©
-    
-    2026
-     UOGOG 
-    ·
-    
-    技术支持 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
-    
-  </section>
-</footer>
+    <div class="post-info-more">
+        <section class="post-tags"><i class="fas fa-tags" aria-hidden="true"></i>&nbsp;<a href="/tags/aiops/">AIOps</a>,&nbsp;<a href="/tags/llm/">LLM</a>,&nbsp;<a href="/tags/%E8%AE%BA%E6%96%87/">论文</a>,&nbsp;<a href="/tags/%E7%BB%BC%E8%BF%B0/">综述</a></section>
+        <section>
+            <span><button type="button" class="link-like" onclick="window.history.back();">返回</button></span>&nbsp;|&nbsp;<span><a href="/">主页</a></span>
+        </section>
+    </div>
 
-  </main>
+    <div class="post-nav"><a href="/posts/docker_net/" class="prev" rel="prev" title="Docker 网络学习"><i class="fas fa-angle-left" aria-hidden="true"></i>Docker 网络学习</a>
+            <a href="/posts/docker_compose/" class="next" rel="next" title="Docker Compose 学习">Docker Compose 学习<i class="fas fa-angle-right" aria-hidden="true"></i></a></div>
+</div>
+</div><div data-pagefind-ignore></div>
+    </article></div>
+            </main><footer class="footer">
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.170.1">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.1"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
+                </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright" aria-hidden="true"></i><span itemprop="copyrightYear">2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="https://github.com/uogog/" target="_blank">UOGOG</a></span></div>
+        </div>
+    </footer></div>
 
-  
+        <div id="fixed-buttons"><a href="#" id="back-to-top" class="fixed-button" title="回到顶部">
+                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+            </a>
+        </div>
 
-  
-  
-  <script src="/js/coder.min.6ae284be93d2d19dad1f02b0039508d9aab3180a12a06dcc71b0b0ef7825a317.js" integrity="sha256-auKEvpPS0Z2tHwKwA5UI2aqzGAoSoG3McbCw73gloxc="></script>
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-</body>
-
+        <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="查看评论">
+                <i class="fas fa-comment" aria-hidden="true"></i>
+            </a>
+        </div><script src="/lib/autocomplete/autocomplete.min.js"></script><script src="/lib/lazysizes/lazysizes.min.js"></script><script src="/lib/twemoji/twemoji.min.js"></script><script src="/lib/clipboard/clipboard.min.js"></script><script>window.config={"comment":{},"search":{"fuseIndexURL":"/index.json","fuseOpts":{"distance":100,"findAllMatches":false,"ignoreLocation":false,"isCaseSensitive":false,"location":0,"minMatchCharLength":2,"threshold":0.3},"fuseURL":"/lib/fuse/fuse.min.js","highlightTag":"em","maxResultLength":10,"noResultsFound":"没有找到结果","snippetLength":30,"type":"fuse"},"twemoji":true};</script><script src="/js/theme.js"></script></body>
 </html>
