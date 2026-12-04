@@ -4,10 +4,10 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
-        <title>ROS2 学习 - UOG的BLOG</title><meta name="Description" content="ROS2 workspace 与 package 构建笔记"><meta property="og:url" content="https://uogog.github.io/posts/ros2/">
+        <title>ROS2 学习 - UOG的BLOG</title><meta name="Description" content="ROS2 环境、workspace 构建与 node/topic 常用命令笔记"><meta property="og:url" content="https://uogog.github.io/posts/ros2/">
     <meta property="og:site_name" content="UOG的BLOG">
     <meta property="og:title" content="ROS2 学习">
-    <meta property="og:description" content="ROS2 workspace 与 package 构建笔记">
+    <meta property="og:description" content="ROS2 环境、workspace 构建与 node/topic 常用命令笔记">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:type" content="article">
         <meta property="article:section" content="posts">
@@ -21,12 +21,12 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://uogog.github.io/images/avatar.jpg">
     <meta name="twitter:title" content="ROS2 学习">
-    <meta name="twitter:description" content="ROS2 workspace 与 package 构建笔记">
+    <meta name="twitter:description" content="ROS2 环境、workspace 构建与 node/topic 常用命令笔记">
 <meta name="application-name" content="UOG的BLOG">
 <meta name="apple-mobile-web-app-title" content="UOG的BLOG">
 <meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#212121"><meta name="msapplication-TileColor" content="#ffffff"><link rel="canonical" href="https://uogog.github.io/posts/ros2/" /><link rel="prev" href="https://uogog.github.io/posts/cpp_io/" /><link rel="next" href="https://uogog.github.io/posts/design_pattern/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="/lib/fontawesome-free/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="/lib/fontawesome-free/css/all.min.css"></noscript><link rel="preload" href="/lib/animate/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="/lib/animate/animate.min.css"></noscript><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"UOGOG"},"dateModified":"2026-08-06T21:09:25+08:00","datePublished":"2026-08-06T21:09:25+08:00","description":"ROS2 workspace 与 package 构建笔记","genre":"posts","headline":"ROS2 学习","image":["https://uogog.github.io/images/avatar.jpg"],"inLanguage":"zh-CN","keywords":"ros2, 机器人, 工具","mainEntityOfPage":{"@id":"https://uogog.github.io/posts/ros2/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":"https://uogog.github.io/images/avatar.jpg","name":"UOGOG"},"url":"https://uogog.github.io/posts/ros2/","wordCount":343}</script></head>
+        <noscript><link rel="stylesheet" href="/lib/animate/animate.min.css"></noscript><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"UOGOG"},"dateModified":"2026-08-06T21:09:25+08:00","datePublished":"2026-08-06T21:09:25+08:00","description":"ROS2 环境、workspace 构建与 node/topic 常用命令笔记","genre":"posts","headline":"ROS2 学习","image":["https://uogog.github.io/images/avatar.jpg"],"inLanguage":"zh-CN","keywords":"ros2, 机器人, 工具","mainEntityOfPage":{"@id":"https://uogog.github.io/posts/ros2/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":"https://uogog.github.io/images/avatar.jpg","name":"UOGOG"},"url":"https://uogog.github.io/posts/ros2/","wordCount":1607}</script></head>
     <body data-header-desktop="fixed" data-header-mobile="auto"><script>
           const query = window.matchMedia('(prefers-color-scheme: dark)');
           function applyTheme() {
@@ -107,8 +107,8 @@
             <div class="toc-content" id="toc-content-auto"></div>
         </div><article class="page single" data-pagefind-body><h1 class="single-title animate__animated animate__flipInX" data-pagefind-meta="title[data-title]" data-title="ROS2 学习">ROS2 学习</h1><div class="post-meta" data-pagefind-ignore>
             <div class="post-meta-line"><span class="post-author"><a href="https://github.com/uogog/" title="Author" target="_blank" rel="noopener noreferrer author" class="author"><i class="fas fa-user-circle" aria-hidden="true"></i>UOGOG</a></span>&nbsp;<span class="post-category">收录于 <a href="/categories/%E5%B7%A5%E5%85%B7%E4%B8%8E%E8%BD%AF%E4%BB%B6/"><i class="far fa-folder" aria-hidden="true"></i>工具与软件</a></span></div>
-            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-08-06">2026-08-06</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 343 字&nbsp;
-                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 1 分钟&nbsp;</div>
+            <div class="post-meta-line"><i class="far fa-calendar-alt" aria-hidden="true"></i>&nbsp;<time datetime="2026-08-06">2026-08-06</time>&nbsp;<i class="fas fa-pencil-alt" aria-hidden="true"></i>&nbsp;约 1607 字&nbsp;
+                <i class="far fa-clock" aria-hidden="true"></i>&nbsp;预计阅读 4 分钟&nbsp;</div>
         </div><div class="details toc" id="toc-static" data-pagefind-ignore data-kept="">
                 <div class="details-summary toc-title">
                     <span>目录</span>
@@ -116,38 +116,227 @@
                 </div>
                 <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
   <ul>
-    <li><a href="#项目结构">项目结构</a></li>
-    <li><a href="#创建-workspace-流程">创建 workspace 流程</a></li>
-    <li><a href="#package-构建">package 构建</a></li>
+    <li><a href="#版本选择">版本选择</a></li>
+    <li><a href="#环境准备">环境准备</a>
+      <ul>
+        <li><a href="#source-环境">source 环境</a></li>
+        <li><a href="#项目结构">项目结构</a></li>
+      </ul>
+    </li>
+    <li><a href="#构建流程">构建流程</a>
+      <ul>
+        <li><a href="#1-安装依赖">1. 安装依赖</a></li>
+        <li><a href="#2-构建">2. 构建</a></li>
+        <li><a href="#3-加载-overlay">3. 加载 overlay</a></li>
+        <li><a href="#创建-package">创建 package</a></li>
+      </ul>
+    </li>
+    <li><a href="#核心概念">核心概念</a>
+      <ul>
+        <li><a href="#node">Node</a></li>
+        <li><a href="#topic-与消息类型">Topic 与消息类型</a></li>
+        <li><a href="#remap">remap</a></li>
+      </ul>
+    </li>
+    <li><a href="#常用命令">常用命令</a>
+      <ul>
+        <li><a href="#node-1">node</a></li>
+        <li><a href="#topic">topic</a></li>
+        <li><a href="#service">service</a></li>
+        <li><a href="#service-1">service</a></li>
+        <li><a href="#rqt_graph">rqt_graph</a></li>
+      </ul>
+    </li>
   </ul>
 </nav></div>
-            </div><div class="content" id="content"><h2 id="项目结构">项目结构</h2>
-<p>一般项目结构：
-.
-├── build<br>
-├── install<br>
-├── log<br>
-└── src<br>
-只有src是自己要写的，其他都是colcon构建的，不要随便改动</p>
-<h2 id="创建-workspace-流程">创建 workspace 流程</h2>
-<p>一般创建workspace流程
-先用
-rosdep install -i &ndash;from-path src &ndash;rosdistro lyrical -y
-保证src里的依赖没问题</p>
-<p>然后
-colcon build
-&ndash;packages-up-to builds the package you want, plus all its dependencies, but not the whole workspace (saves time)
-&ndash;symlink-install saves you from having to rebuild every time you tweak python scripts
-&ndash;event-handlers console_direct+ shows console output while building (can otherwise be found in the log directory)
-&ndash;executor sequential processes the packages one by one instead of using parallelism
-构建workspcae</p>
-<p>构建好后就要，在shell中使用overlay的workspace了
-source install/local_setup.bash</p>
-<p>注意，假如更改src后，需要重新colcon build时，一定不要在overlay workspace（就是刚刚构建的workspace上），要在更低一层的workspace里构建</p>
-<h2 id="package-构建">package 构建</h2>
-<p>package构建,在src下
-ros2 pkg create &ndash;build-type ament_cmake &ndash;license Apache-2.0 &lt;package_name&gt;
-记得修改package.xml好发布</p>
+            </div><div class="content" id="content"><h2 id="版本选择">版本选择</h2>
+<p>先确认自己的 Ubuntu 版本，再选对应的 ROS2 版本：</p>
+<ul>
+<li>Ubuntu 24 → jazzy</li>
+<li>Ubuntu 26 → lyrical（以官方文档为准）</li>
+</ul>
+<h2 id="环境准备">环境准备</h2>
+<h3 id="source-环境">source 环境</h3>
+<p>ROS2 依赖环境变量，使用前要先 source 一次 setup 脚本，这也是 workspace 概念的基础：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nb">source</span> /opt/ros/lyrical/setup.bash</span></span></code></pre></div></div>
+<h3 id="项目结构">项目结构</h3>
+<p>colcon 构建后的 workspace 一般长这样：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-text">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">.
+</span></span><span class="line"><span class="cl">├── build     # 构建中间产物
+</span></span><span class="line"><span class="cl">├── install   # 安装结果
+</span></span><span class="line"><span class="cl">├── log       # 构建日志
+</span></span><span class="line"><span class="cl">└── src       # 自己写的代码</span></span></code></pre></div></div>
+<p>只有 <code>src</code> 需要自己维护，其余三个目录由 colcon 生成，不要手动改动。</p>
+<h2 id="构建流程">构建流程</h2>
+<h3 id="1-安装依赖">1. 安装依赖</h3>
+<p>进入 workspace 根目录，先补齐 <code>src</code> 中声明的依赖：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">rosdep install -i --from-path src --rosdistro &lt;你的版本&gt; -y</span></span></code></pre></div></div>
+<h3 id="2-构建">2. 构建</h3>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">colcon build</span></span></code></pre></div></div>
+<p>常用选项：</p>
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>选项</th>
+        <th>作用</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>--packages-up-to &lt;pkg&gt;</code></td>
+        <td>只构建目标包及其依赖，不构建整个 workspace，省时间</td>
+      </tr>
+      <tr>
+        <td><code>--symlink-install</code></td>
+        <td>用软链接安装，改 Python 脚本后无需重新构建</td>
+      </tr>
+      <tr>
+        <td><code>--event-handlers console_direct+</code></td>
+        <td>构建时直接打印输出（否则只写进 log 目录）</td>
+      </tr>
+      <tr>
+        <td><code>--executor sequential</code></td>
+        <td>逐个串行构建，不使用并行</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="3-加载-overlay">3. 加载 overlay</h3>
+<p>构建完成后，在 shell 中 source 当前 workspace：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nb">source</span> install/local_setup.bash</span></span></code></pre></div></div>
+<p>注意：修改 <code>src</code> 后需要重新构建时，不要在已 source 的 overlay workspace 里执行，要到更底层的 workspace 中构建。</p>
+<h3 id="创建-package">创建 package</h3>
+<p>在 <code>src</code> 目录下创建 package：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ros2 pkg create --build-type ament_cmake --license Apache-2.0 &lt;package_name&gt;</span></span></code></pre></div></div>
+<p>创建后记得修改 <code>package.xml</code>，才能正常发布。</p>
+<h2 id="核心概念">核心概念</h2>
+<p>所有的名字都是/开始的，是为了分级的搞法。但是parameter不是，他是依附于node的，不是/开头</p>
+<h3 id="node">Node</h3>
+<p>节点是 ROS2 的逻辑构建块，一个功能点构成一个节点。一般来说一个 node 就是一个进程，但也有多个节点跑在同一进程里的情况。</p>
+<h3 id="topic-与消息类型">Topic 与消息类型</h3>
+<p>topic 是节点之间传递数据的通道，消息的格式叫 type，可以类比成 C 里的 <code>struct</code>。QoS（quality of service）描述订阅的可靠性等策略，用 <code>ros2 topic info --verbose</code> 可以看到具体配置。</p>
+<h3 id="remap">remap</h3>
+<p>remap 用来给节点订阅或发布的信息换名字。例如启动时把某个话题映射成另一个名字：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ros2 run &lt;package_name&gt; &lt;executable_name&gt; --ros-args --remap from:<span class="o">=</span>to</span></span></code></pre></div></div>
+<h2 id="常用命令">常用命令</h2>
+<h3 id="node-1">node</h3>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ros2 run &lt;package_name&gt; &lt;executable_name&gt;   <span class="c1"># 运行一个可执行文件</span>
+</span></span><span class="line"><span class="cl">ros2 node list                              <span class="c1"># 列出所有 node（service、action 同理）</span>
+</span></span><span class="line"><span class="cl">ros2 node info &lt;node_name&gt;                  <span class="c1"># 查看某个 node 的具体配置，如 /my_turtle</span></span></span></code></pre></div></div>
+<h3 id="topic">topic</h3>
+<p>topic,可以多发多收，A，B向里面写A1，B2，C，D收。C会有A1，B2，D也是这两个消息.</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ros2 topic list -t              <span class="c1"># 列出所有 topic，-t 同时显示对应的 topic type</span>
+</span></span><span class="line"><span class="cl">ros2 topic <span class="nb">echo</span> &lt;topic_name&gt;    <span class="c1"># 打印 topic 当前的数据，相当于起一个接收并打印的 node</span>
+</span></span><span class="line"><span class="cl">ros2 topic info &lt;topic_name&gt;    <span class="c1"># 查看 topic 的发布者、订阅者数量和 type</span>
+</span></span><span class="line"><span class="cl">ros2 topic info &lt;topic_name&gt; --verbose  <span class="c1"># 详细信息：谁在发布/订阅，以及 QoS</span>
+</span></span><span class="line"><span class="cl">ros2 interface show &lt;type&gt;      <span class="c1"># 查看 type 的具体结构，类似看 struct 的成员</span>
+</span></span><span class="line"><span class="cl">ros2 topic hz &lt;topic_name&gt;      <span class="c1"># 查看 topic 实际的数据发送频率（每秒次数）</span>
+</span></span><span class="line"><span class="cl">ros2 topic bw &lt;topic_name&gt;      <span class="c1"># 查看 topic 的数据流量（kB 为单位）</span></span></span></code></pre></div></div>
+<p>发布数据：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ros2 topic pub &lt;topic_name&gt; &lt;msg_type&gt; <span class="s1">&#39;&lt;args&gt;&#39;</span></span></span></code></pre></div></div>
+<p>这个命令的参数很难写，一般写成脚本使用。示例：</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ros2 topic pub /turtle1/cmd_vel geometry_msgs/msg/Twist <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="s2">&#34;{linear: {x: 2.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 1.8}}&#34;</span></span></span></code></pre></div></div>
+<p>可以只写部分字段，如 <code>'{linear: {x: 2}'</code>，但 YAML 格式要求冒号后必须有空格。加 <code>--once</code> 只发一次，加 <code>--rate 1</code> 则按 1Hz 持续发送。</p>
+<h3 id="service">service</h3>
+<p>service就是很直观的，client请求就返回给那个client一个消息。注意的是只有一个servicer，就是一个service
+一般不会有k8s里那种多个pod支持一个service的情况</p>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ros2 service list -t
+</span></span><span class="line"><span class="cl">ros2 service <span class="nb">type</span> <span class="c1"># 查看service 的type ,这个topic其实也能用</span>
+</span></span><span class="line"><span class="cl">ros2 service info &lt;service_name&gt; <span class="c1"># 和topic差不多</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 假如你想找一个特定type 的service</span>
+</span></span><span class="line"><span class="cl">ros2 service find &lt;type_name&gt; 
+</span></span><span class="line"><span class="cl">ros2 interface show &lt;type_name&gt; <span class="c1"># 这里和topic差不多，但会同时给你response的structure</span>
+</span></span><span class="line"><span class="cl">ros2 service call &lt;service_name&gt; &lt;service_type&gt; &lt;args&gt; <span class="c1"># 这就是service 的pub，用法和pub很像,这里的arg是传给server的data</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">ros2 service <span class="nb">echo</span> &lt;service_name <span class="p">|</span> service_type &gt; &lt;args&gt; <span class="c1"># 这个和topic很不一样，这里的arg是命令的参数</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># echo是看client和server沟通的data的，默认是不允许的，要用</span>
+</span></span><span class="line"><span class="cl">ros2 param <span class="nb">set</span> &lt;node_name&gt; service_configure_introspection contents <span class="c1"># 来设置server</span>
+</span></span><span class="line"><span class="cl">ros2 param <span class="nb">set</span> &lt;node_name&gt; client_configure_introspection contents <span class="c1"># 来设置client</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 然后</span>
+</span></span><span class="line"><span class="cl">ros2 service <span class="nb">echo</span> --flow-style &lt;service_name&gt; <span class="c1"># 流式看沟通数据</span></span></span></code></pre></div></div>
+<h3 id="service-1">service</h3>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ros2 param list <span class="c1"># 列出所有node的所有配置</span>
+</span></span><span class="line"><span class="cl">ros2 param get &lt;node_name&gt; &lt;param_name&gt; <span class="c1"># 看配置的值</span>
+</span></span><span class="line"><span class="cl">ros2 param <span class="nb">set</span> &lt;node_name&gt; &lt;parameter_name&gt; &lt;value&gt; <span class="c1"># 设置值,只是这个实例的，重启会恢复</span>
+</span></span><span class="line"><span class="cl">ros2 param dump &lt;node_name&gt; &gt; &lt;**.yaml&gt; <span class="c1"># 看看node 的所有配置并导出来</span>
+</span></span><span class="line"><span class="cl">ros2 param load &lt;node_name&gt; &lt;**.yaml&gt; <span class="c1"># 导入配置,有readonly的配置，所以会报一点错，无所谓的</span>
+</span></span><span class="line"><span class="cl">ros2 run &lt;pkg_name&gt; &lt;executable_name&gt; --ros-args --params-file &lt;file_name&gt; <span class="c1"># 这个就可以改readonly的配置</span></span></span></code></pre></div></div>
+<h3 id="rqt_graph">rqt_graph</h3>
+<div class="code-block code-line-numbers open" style="counter-reset: code-block 0">
+    <div class="code-header language-bash">
+        <span class="code-title"><i class="arrow fas fa-angle-right" aria-hidden="true"></i></span>
+        <span class="ellipses"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></span>
+        <span class="copy" title="复制到剪贴板"><i class="far fa-copy" aria-hidden="true"></i></span>
+    </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ros2 run rqt_graph rqt_graph</span></span></code></pre></div></div>
+<p>启动后在菜单里选 <code>Plugin &gt; Introspection &gt; Node Graph</code> 查看节点图。</p>
 </div><div data-pagefind-ignore><div class="post-footer" id="post-footer">
     <div class="post-info">
         <div class="post-info-line">
@@ -175,7 +364,7 @@ ros2 pkg create &ndash;build-type ament_cmake &ndash;license Apache-2.0 &lt;pack
 </div><div data-pagefind-ignore></div>
     </article></div>
             </main><footer class="footer">
-        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.170.1">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.1"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
+        <div class="footer-container"><div class="footer-line">由 <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer" title="Hugo 0.171.0">Hugo</a> 强力驱动 | 主题 - <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreferrer" title="LoveIt 0.4.1"><i class="far fa-kiss-wink-heart" aria-hidden="true"></i> LoveIt</a>
                 </div><div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork"><i class="far fa-copyright" aria-hidden="true"></i><span itemprop="copyrightYear">2026</span><span class="author" itemprop="copyrightHolder">&nbsp;<a href="https://github.com/uogog/" target="_blank">UOGOG</a></span></div>
         </div>
     </footer></div>

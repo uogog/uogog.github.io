@@ -9,19 +9,15 @@
     <pubDate>Thu, 06 Aug 2026 21:09:25 &#43;0800</pubDate>
     <author>UOGOG</author>
     <guid>https://uogog.github.io/posts/ros2/</guid>
-    <description><![CDATA[<h2 id="项目结构">项目结构</h2>
-<p>一般项目结构：
-.
-├── build<br>
-├── install<br>
-├── log<br>
-└── src<br>
-只有src是自己要写的，其他都是colcon构建的，不要随便改动</p>
-<h2 id="创建-workspace-流程">创建 workspace 流程</h2>
-<p>一般创建workspace流程
-先用
-rosdep install -i &ndash;from-path src &ndash;rosdistro lyrical -y
-保证src里的依赖没问题</p>]]></description>
+    <description><![CDATA[<h2 id="版本选择">版本选择</h2>
+<p>先确认自己的 Ubuntu 版本，再选对应的 ROS2 版本：</p>
+<ul>
+<li>Ubuntu 24 → jazzy</li>
+<li>Ubuntu 26 → lyrical（以官方文档为准）</li>
+</ul>
+<h2 id="环境准备">环境准备</h2>
+<h3 id="source-环境">source 环境</h3>
+<p>ROS2 依赖环境变量，使用前要先 source 一次 setup 脚本，这也是 workspace 概念的基础：</p>]]></description>
 </item>
 <item>
     <title>GDB 调试</title>
